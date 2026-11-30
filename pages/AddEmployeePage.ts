@@ -83,11 +83,6 @@ export class AddEmployeePage {
         return this.page.locator('.oxd-input-group').filter({ has: this.photoInput() });
     }
 
-    // Dòng lỗi đỏ dưới khung ảnh đại diện.
-    photoError() {
-        return this.photoBox().locator('.oxd-input-field-error-message');
-    }
-
     // Dấu * của OrangeHRM là class oxd-input-field-required trên label (CSS vẽ dấu *), không phải chữ.
     requiredMarker(fieldName: string) {
         if (this.isNameField(fieldName)) {
@@ -341,7 +336,8 @@ export class AddEmployeePage {
     }
 
     async expectPhotoError(message: string) {
-        await expect(this.photoError()).toHaveText(message);
+        // OrangeHRM hiển thị lỗi ảnh bên dưới khung preview; dùng text locator như trang Profile Picture.
+        await expect(this.page.getByText(message, { exact: true })).toBeVisible();
     }
 
     // Form Add Employee không hiển thị (vd. khi chưa đăng nhập).
