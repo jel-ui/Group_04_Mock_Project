@@ -4,8 +4,8 @@ Feature: Add Employee form
   Background:
     Given I am logged in and on the Add Employee page
 
-@AE_P01 @smoke
-  Scenario: AE_P01 - Add an employee with the generated Employee Id
+@AE_017 @smoke
+  Scenario: AE_017 - Add an employee with the generated Employee Id
     When I enter employee details:
       | First Name  | QAHung |
       | Middle Name | M      |
@@ -14,15 +14,15 @@ Feature: Add Employee form
     Then the success toast is shown
     And the employee profile shows the submitted details
 
-  @AE_N01 @validation
-  Scenario: AE_N01 - Require First Name and Last Name
+  @AE_020 @validation
+  Scenario: AE_020 - Require First Name and Last Name
     When I save the employee
     Then the "First Name" field shows the "Required" error
     And the "Last Name" field shows the "Required" error
     And the employee form remains unsaved
 
-  @AE_N06 @positive
-  Scenario: AE_N06 - Allow saving an employee with an empty Employee Id
+  @AE_039 @positive
+  Scenario: AE_039 - Allow saving an employee with an empty Employee Id
     When I enter employee details:
       | First Name | QAEmptyID |
       | Last Name  | Test      |
@@ -31,8 +31,8 @@ Feature: Add Employee form
     Then the employee profile shows the submitted details
     And the "Employee Id" field has the value ""
 
-  @AE_N07 @positive
-  Scenario: AE_N07 - Allow duplicate names when Employee Id is empty
+  @AE_040 @positive
+  Scenario: AE_040 - Allow duplicate names when Employee Id is empty
     Given I have an unused Employee Id
     When I enter employee details:
       | First Name | QAEmptyID |
@@ -57,20 +57,20 @@ Feature: Add Employee form
     Then the fields "<Error Fields>" show the "<Message>" error
     And the employee form remains unsaved
 
-    @AE_N02
+    @AE_021
     Examples:
       | TC ID  | Case                                     | First Name | Last Name | Employee Id | Error Fields          | Message  |
-      | AE_N02 | First and last names contain only spaces | "   "      | "   "     | ""          | First Name, Last Name | Required |
+      | AE_021 | First and last names contain only spaces | "   "      | "   "     | ""          | First Name, Last Name | Required |
 
-    @AE_N03
+    @AE_030
     Examples:
       | TC ID  | Case                                     | First Name | Last Name | Employee Id | Error Fields          | Message  |
-      | AE_N03 | Last Name is empty                       | "QAOnly"   | ""        | ""          | Last Name             | Required |
+      | AE_030 | Last Name is empty                       | "QAOnly"   | ""        | ""          | Last Name             | Required |
 
-    @AE_N04
+    @AE_025
     Examples:
       | TC ID  | Case                                     | First Name | Last Name | Employee Id | Error Fields          | Message  |
-      | AE_N04 | First Name is empty                      | ""         | "QAOnly"  | ""          | First Name            | Required |
+      | AE_025 | First Name is empty                      | ""         | "QAOnly"  | ""          | First Name            | Required |
 
   @validation @boundary
   Scenario Outline: <TC ID> - <Case>
@@ -79,20 +79,20 @@ Feature: Add Employee form
     Then the fields "<Error Fields>" show the "<Message>" error
     And the employee form remains unsaved
 
-    @AE_B02
+    @AE_027
     Examples:
       | TC ID  | Case                         | First Name                        | Last Name                         | Employee Id | Error Fields | Message                         |
-      | AE_B02 | First Name has 31 characters | "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" | "Len"                             | ""          | First Name   | Should not exceed 30 characters |
+      | AE_027 | First Name has 31 characters | "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" | "Len"                             | ""          | First Name   | Should not exceed 30 characters |
 
-    @AE_B06
+    @AE_032
     Examples:
       | TC ID  | Case                         | First Name                        | Last Name                         | Employee Id | Error Fields | Message                         |
-      | AE_B06 | Last Name has 31 characters  | "QALast"                          | "ccccccccccccccccccccccccccccccc" | ""          | Last Name    | Should not exceed 30 characters |
+      | AE_032 | Last Name has 31 characters  | "QALast"                          | "ccccccccccccccccccccccccccccccc" | ""          | Last Name    | Should not exceed 30 characters |
 
 #---------- Giao diện form ----------
   # Giữ đúng Expected của TC: nếu DOM khác thì scenario FAIL và thông báo lỗi ghi rõ khác biệt.
-  @ui @AE_U01
-  Scenario: AE_U01 - Show the form layout, defaults and photo hint
+  @ui @AE_002
+  Scenario: AE_002 - Show the form layout, defaults and photo hint
     Then the profile photo picker is shown
     And the suggested Employee Id is filled in
     And Create Login Details is turned off
@@ -101,9 +101,9 @@ Feature: Add Employee form
     And the text "Accepts jpg, .png, .gif up to 1MB. Recommended dimensions: 200px X 200px" is shown
     And the fields "First Name, Middle Name, Last Name, Employee Id" are visible
 
-  # Tự tạo nhân viên có Middle Name (dữ liệu của AE_P01) để chạy độc lập.
-  @ui @AE_U05
-  Scenario: AE_U05 - Show only First Name and Last Name in the profile heading
+  # Tự tạo nhân viên có Middle Name (dữ liệu của AE_017) để chạy độc lập.
+  @ui @AE_022
+  Scenario: AE_022 - Show only First Name and Last Name in the profile heading
     Given I have an unused Employee Id
     When I enter employee details:
       | First Name  | QAHung |
@@ -113,8 +113,8 @@ Feature: Add Employee form
     Then the profile heading is "QAHung Le"
     And the "Middle Name" field has the value "M"
 
-  @ui @AE_U06
-  Scenario: AE_U06 - Keep the valid input after a failed save
+  @ui @AE_064
+  Scenario: AE_064 - Keep the valid input after a failed save
     When I enter employee details:
       | First Name | Le |
     And I save the employee
@@ -134,23 +134,23 @@ Feature: Add Employee form
     And I save the employee
     Then the employee profile shows the submitted details
 
-    @AE_P02
+    @AE_023
     Examples:
       | TC ID  | Case                                   | First Name | Middle Name | Last Name |
-      | AE_P02 | First Name contains digits and symbols | An123@#    |             | Test      |
+      | AE_023 | First Name contains digits and symbols | An123@#    |             | Test      |
 
-    @AE_P03
+    @AE_024
     Examples:
       | TC ID  | Case                                   | First Name | Middle Name | Last Name |
-      | AE_P03 | First Name contains a space            | wang ming  |             | Test      |
+      | AE_024 | First Name contains a space            | wang ming  |             | Test      |
 
-    @AE_P04
+    @AE_019
     Examples:
       | TC ID  | Case                                   | First Name | Middle Name | Last Name |
-      | AE_P04 | Names contain Vietnamese diacritics    | Lê Minh    |             | Hưng      |
+      | AE_019 | Names contain Vietnamese diacritics    | Lê Minh    |             | Hưng      |
 
 # ---------- Giới hạn 30 ký tự của họ tên ----------
-  # AE_B02 và AE_B06 kiểm tra trường hợp vượt giới hạn; AE_B01, AE_B03 và AE_B05 kiểm tra đúng 30 ký tự.
+  # AE_027 và AE_032 kiểm tra trường hợp vượt giới hạn; AE_026, AE_028 và AE_031 kiểm tra đúng 30 ký tự.
   @boundary
   Scenario Outline: <TC ID> - <Case>
     Given I have an unused Employee Id
@@ -161,23 +161,23 @@ Feature: Add Employee form
     And I save the employee
     Then the employee profile shows the submitted details
 
-    @AE_B01
+    @AE_026
     Examples:
       | TC ID  | Case                             | First Name                     | Middle Name                    | Last Name                      |
-      | AE_B01 | First Name has exactly 30 chars  | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa |                                | Len                            |
+      | AE_026 | First Name has exactly 30 chars  | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa |                                | Len                            |
 
-    @AE_B03
+    @AE_028
     Examples:
       | TC ID  | Case                             | First Name                     | Middle Name                    | Last Name                      |
-      | AE_B03 | Middle Name has exactly 30 chars | Le                             | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb | Trung                          |
+      | AE_028 | Middle Name has exactly 30 chars | Le                             | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb | Trung                          |
 
-    @AE_B05
+    @AE_031
     Examples:
       | TC ID  | Case                             | First Name                     | Middle Name                    | Last Name                      |
-      | AE_B05 | Last Name has exactly 30 chars   | Nguyen                         |                                | cccccccccccccccccccccccccccccc |
+      | AE_031 | Last Name has exactly 30 chars   | Nguyen                         |                                | cccccccccccccccccccccccccccccc |
 
-  @boundary @AE_B04
-  Scenario: AE_B04 - Show the 30-character error for a 31-character Middle Name
+  @boundary @AE_029
+  Scenario: AE_029 - Show the 30-character error for a 31-character Middle Name
     When I enter employee details:
       | First Name  | QAMid                           |
       | Middle Name | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |

@@ -3,6 +3,7 @@ import type { BrowserContext, Page } from '@playwright/test';
 import { AddEmployeePage } from '../pages/AddEmployeePage';
 import { DashboardPage } from '../pages/DashboardPage';
 import { EmployeeListPage } from '../pages/EmployeeListPage';
+import { EmployeeJobPage } from '../pages/EmployeeJobPage';
 import { LoginPage } from '../pages/LoginPage';
 import { PersonalDetailsPage } from '../pages/PersonalDetailsPage';
 import { SystemUsersPage } from '../pages/SystemUsersPage';
@@ -22,12 +23,13 @@ export class CustomWorld extends World {
     dashboardPage!: DashboardPage;
     addEmployeePage!: AddEmployeePage;
     employeeListPage!: EmployeeListPage;
+    employeeJobPage!: EmployeeJobPage;
     systemUsersPage!: SystemUsersPage;
     // Bảng kết quả được ghi lại để kiểm tra không đổi (EL_16, EL_22, EL_24).
     notedResults?: { records: string; ids: string[]; searchCount: () => number };
     employeeUnderTest?: EmployeeRecord;
     createdLoginDetails?: { username: string; password: string };
-    // Employee Id gợi ý được ghi lại trước khi lưu (AE_P07).
+    // Employee Id gợi ý được ghi lại trước khi lưu (AE_034).
     notedEmployeeId?: string;
     personalDetailsPage!: PersonalDetailsPage;
     scenarioData: Record<string, string> = {};
@@ -41,6 +43,7 @@ export class CustomWorld extends World {
         this.dashboardPage = new DashboardPage(page);
         this.addEmployeePage = new AddEmployeePage(page);
         this.employeeListPage = new EmployeeListPage(page);
+        this.employeeJobPage = new EmployeeJobPage(page);
         this.systemUsersPage = new SystemUsersPage(page);
         this.personalDetailsPage = new PersonalDetailsPage(page);
     }

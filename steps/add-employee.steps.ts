@@ -150,7 +150,7 @@ Given('I have an unused Employee Id', async function (this: CustomWorld) {
     await this.addEmployeePage.enterEmployeeId(employeeId);
 });
 
-// ---------- Giao diện form (AE_U01 - AE_U06) ----------
+// ---------- Giao diện form (AE_002 - AE_064) ----------
 
 // Bảng: | Field | Required |, Required là yes/no.
 // Kiểm tra hết các dòng rồi mới báo lỗi, để báo cáo thấy đủ mọi field lệch với test case.

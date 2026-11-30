@@ -1,7 +1,7 @@
 import { Then } from '@cucumber/cucumber';
 import { CustomWorld } from '../support/world';
 
-// Kiểm tra Status của tài khoản ở Admin > User Management (AE_P11, AE_P12, AE_B09).
+// Kiểm tra Status của tài khoản ở Admin > User Management (AE_054, AE_055, AE_049).
 Then('the user {string} has status {string} in User Management', async function (
     this: CustomWorld,
     username: string,

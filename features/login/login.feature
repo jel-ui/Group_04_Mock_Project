@@ -24,7 +24,7 @@ Feature: Login and open Add Employee
     Given I am logged in and on the Add Employee page
     Then the Add Employee page is visible
 
-  @addEmployee @AE_L01
+  @addEmployee @AE_065
   Scenario: Redirect to Login when opening Add Employee without signing in
     When I open the Add Employee page URL without signing in
     Then the OrangeHRM login page is shown

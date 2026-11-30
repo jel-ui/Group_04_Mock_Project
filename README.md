@@ -94,14 +94,14 @@ Before hook ghi Test Case ID vào report HTML: Scenario thường lấy ID từ 
 
 Các trường hợp có cùng luồng được gom bằng `Scenario Outline` và một bảng `Examples`. Mỗi dòng có cột `TC ID`; Cucumber chạy từng dòng thành một scenario riêng, ID được đưa vào tên scenario và report. Các Scenario thường vẫn giữ tag ID.
 
-| Nhóm | File | Test case |
+| Nhóm | File | ID hiện theo Excel |
 | --- | --- | --- |
-| Form, họ tên và hiển thị hồ sơ | `add-employee/add-employee-form.feature` | AE_P01–AE_P04, AE_N01–AE_N04, AE_N06–AE_N07, AE_B01–AE_B06, AE_U01, AE_U05–AE_U06 |
-| Employee Id | `add-employee/employee-id.feature` | AE_N05, AE_P06–AE_P09, AE_B07–AE_B08 |
-| Login Details | `add-employee/login-details.feature` | AE_U02–AE_U03, AE_P11–AE_P12, AE_P19, AE_N16–AE_N21, AE_B09–AE_B13, AE_L02–AE_L04 |
-| Ảnh đại diện | `add-employee/profile-photo.feature` | AE_N08–AE_N15, AE_P13–AE_P18 |
-| Điều hướng và Employee List | `add-employee/employee-navigation.feature` | AE_U04, AE_P05, AE_P10, AE_P20, AE_N22 |
-| Chưa đăng nhập mở Add Employee | `login/login.feature` | AE_L01 |
+| Form, tên và hiển thị hồ sơ | `add-employee/add-employee-form.feature` | AE_002, AE_017, AE_019–AE_032, AE_039–AE_040, AE_064 |
+| Employee Id | `add-employee/employee-id.feature` | AE_033–AE_036, AE_038, AE_041–AE_042 |
+| Login Details | `add-employee/login-details.feature` | AE_043–AE_061 |
+| Ảnh đại diện | `add-employee/profile-photo.feature` | AE_003–AE_016 |
+| Điều hướng và Employee List | `add-employee/employee-navigation.feature` | AE_001, AE_018, AE_037, AE_062–AE_063 |
+| Chưa đăng nhập mở Add Employee | `login/login.feature` | AE_065 |
 
 Dữ liệu test cố định lấy theo test case. Để chạy lại nhiều lần trên demo dùng chung, scenario nào tạo Employee Id hoặc Username cố định sẽ dọn trước bằng step `Given no employee uses Employee Id "..."` / `Given no user account uses Username "..."` (tìm và xoá bản ghi trùng ngay trên giao diện: PIM > Employee List hoặc Admin > System Users). Ảnh và file mẫu dùng cho các case upload nằm trong `test-data/photos/`.
 
@@ -123,14 +123,14 @@ Chạy theo nhóm (chỉ trong Add Employee):
 
 Mỗi dòng `Examples` có tag ID riêng, nên lọc được như scenario thường:
 
-    npx cucumber-js --tags "@AE_N02"
+    npx cucumber-js --tags "@AE_021"
 
 ## Sprint 2: Personal Details
 
 | Feature | Phạm vi |
 | --- | --- |
-| `personal-details/personal-details.feature` | Personal Details: ED_01–02 và ED_20–136 |
-| `personal-details/profile-picture.feature` | Ảnh đại diện: ED_03–19 |
+| `personal-details/personal-details.feature` | Personal Details: ED_001–ED_002 và ED_020–ED_136 |
+| `personal-details/profile-picture.feature` | Ảnh đại diện: ED_003–ED_019 |
 
 Trong `personal-details.feature`, các khu vực được nhóm bằng `Rule`: Employee Name/Id, Other Id, License, Nationality/Marital Status, Date of Birth, Gender/Attachments và trạng thái lưu/truy cập.
 
@@ -145,21 +145,14 @@ Tag `@personalDetails` lọc toàn bộ testcase của màn này; có thể lọ
 
 | Feature | Phạm vi |
 | --- | --- |
-| `employee-list/employee-list.feature` | Employee Name, Employee Id, Employment Status, Include mặc định: EL_01–EL_12 |
-| `employee-list/employee-list.feature` | Include, Reset, Supervisor Name: EL_13, EL_15–EL_20, EL_22–EL_24 |
+| `employee-list/employee-list.feature` | Employee List, EL_001–EL_064 theo workbook Sprint 3 mới nhất |
 
-Tag `@employeeList` lọc toàn bộ testcase của màn này; lọc theo chức năng bằng `@employee-name`, `@employee-id`, `@employment-status`, `@include`, `@supervisor-name`, hoặc theo ID như `@EL_04`.
+Tag `@employeeList` chạy toàn bộ testcase màn Employee List; có thể lọc theo chức năng bằng `@employee-name`, `@employee-id`, `@employment-status`, `@include`, `@supervisor-name`, `@job-title`, hoặc theo ID như `@EL_026`.
 
-- Mỗi scenario bắt đầu bằng `Given I am logged in and on the Employee List page`.
-- Không gọi API: dữ liệu test và các số dùng để đối chiếu đều lấy bằng thao tác UI.
-- Scenario có tag `@employee-list-data` chạy Before hook trong `support/employeeListData.ts`. Lần đầu trong mỗi lần chạy, hook mở một trình duyệt riêng, xoá các nhân viên có Employee Id trùng rồi tạo lại bằng form Add Employee và các tab Job, Report-to:
-  - `56420` Shii Hoshino, Employment Status Full-Time Permanent (EL_02–EL_05, EL_09).
-  - `56421` Shii Yorukawa, đã nghỉ việc (EL_12, EL_13, EL_15, EL_16).
-  - `56422` Shii Senpai là Supervisor của `56423` Shii Kouhai (EL_19, EL_20, EL_22).
-- Scenario fail thì lần retry tạo lại dữ liệu từ đầu. AfterAll xoá các nhân viên này bằng nút xoá ở Employee List; xoá lỗi chỉ in cảnh báo, lần chạy sau vẫn xoá theo Employee Id trước khi tạo.
-- EL_06 xoá (bằng UI) mọi nhân viên mà ô Employee Id tìm ra với `99999999` trước khi tìm.
-- Step `the Records Found count equals the number of "..." employees in PIM` đếm lại ở tab mới với hai lựa chọn Include còn lại (Current and Past = Current + Past). Demo dùng chung nên số có thể đổi giữa các lần đếm; lệch thì tìm lại tối đa 3 lần.
-- EL_04: BA (US-02 AC3, VR-01) yêu cầu báo "Invalid" khi gõ tên mà không chọn gợi ý, nhưng OrangeHRM 5.9 tìm theo phần tên đã gõ; scenario theo Expected Output của test case.
-- EL_14 và EL_21 không có Automation Feasibility trong file test case nên không viết scenario.
-- EL_16, EL_22, EL_24 ghi lại bảng kết quả trước khi thao tác, sau đó kiểm tra số bản ghi, cột Id không đổi và không có request tìm kiếm nào được gửi.
-- EL_22, EL_24 theo BA VR-02: gõ Supervisor Name mà không chọn gợi ý thì báo "Invalid", viền đỏ và không tìm kiếm. EL_24 thử số, ký tự đặc biệt và tên có nhiều khoảng trắng.
+- Test data được khai báo trong `support/testData.ts`; hook ở `support/employeeListData.ts` tạo và dọn các employee test bằng giao diện OrangeHRM.
+- Nhân viên `12345` Joseph Evans dùng cho tìm kiếm theo tên và Employee Id; `56420` Shii Hoshino có Employment Status Full-Time Permanent; `56422` Shii Senpai là Supervisor của `56423` Shii Kouhai.
+- Các scenario cần nhân viên đã nghỉ việc gắn tag `@employee-list-past-data`; hook tạo `56421` trước scenario và xóa sau scenario.
+- EL_020 theo workbook yêu cầu môi trường không có nhân viên đã nghỉ việc ngoài dữ liệu test. Nếu tenant có sẵn nhân viên đã nghỉ, kết quả testcase sẽ khác expected.
+- EL_011 nhập 2 triệu ký tự và được gắn `@slow`.
+- EL_037–EL_064 bổ sung lọc Job Title/Sub Unit, cập nhật Job tab, Reset, thêm/sửa/xóa nhân viên và sắp xếp 7 cột. Các fixture dùng Employee Id 56420–56430, được tạo bằng UI và dọn ở hook. EL_048 xóa riêng nhân viên mới sau scenario.
+- Workbook có một khác biệt phạm vi: các case EL_038–EL_039 và EL_044–EL_045 yêu cầu sửa Job tab, EL_048 yêu cầu Add Employee; BA Sprint 3 ghi các thao tác này ngoài phạm vi. Project đang theo các testcase Automatable trong workbook mới nhất.

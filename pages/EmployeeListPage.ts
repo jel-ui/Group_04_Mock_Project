@@ -219,6 +219,35 @@ export class EmployeeListPage {
         return row.locator('button').filter({ has: this.page.locator('.bi-trash') });
     }
 
+    editButtonInRow(row: Locator) {
+        return row.locator('button').filter({ has: this.page.locator('.bi-pencil-fill') });
+    }
+
+    addButton() {
+        return this.page.getByText('Add', { exact: true });
+    }
+
+    async openEmployeeEdit(employeeId: string) {
+        await this.searchAllByEmployeeId(employeeId);
+        const row = this.rowsForEmployeeId(employeeId).first();
+        await expect(row).toBeVisible({ timeout: PAGE_LOAD_TIMEOUT });
+        await this.editButtonInRow(row).click();
+    }
+
+    async clickSortColumn(column: string, direction: 'Ascending' | 'Descending') {
+        const headers = (await this.page.locator('.oxd-table-header .oxd-table-header-cell').allInnerTexts())
+            .map((text) => text.trim());
+        const index = headers.indexOf(column);
+        if (index < 0) throw new Error(`Column "${column}" not found. Columns: ${headers.join(', ')}`);
+        const header = this.page.locator('.oxd-table-header .oxd-table-header-cell').nth(index);
+        await header.locator('.oxd-table-header-sort-icon').click();
+        const option = header.locator('.oxd-table-header-sort-dropdown-item').filter({ hasText: direction });
+        await expect(option).toBeVisible();
+        const request = this.page.waitForResponse(isResultListResponse, { timeout: PAGE_LOAD_TIMEOUT });
+        await option.click();
+        await this.waitForResults(await request);
+    }
+
     confirmDeleteButton() {
         return this.page.getByRole('button', { name: 'Yes, Delete' });
     }
@@ -274,6 +303,15 @@ export class EmployeeListPage {
             remaining--;
             await expect(rows).toHaveCount(remaining, { timeout: 30000 });
         }
+    }
+
+    async expectLayoutVisible() {
+        for (const name of ['Add', 'Reset', 'Search']) {
+            await expect(this.page.getByRole('button', { name, exact: true })).toBeVisible();
+        }
+        const headers = (await this.page.locator('.oxd-table-header .oxd-table-header-cell').allInnerTexts()).map((text) => text.trim());
+        expect(headers.slice(1)).toEqual(['Id', 'First (& Middle) Name', 'Last Name', 'Job Title', 'Employment Status', 'Sub Unit', 'Supervisor', 'Actions']);
+        await expect(this.recordsLabel()).toBeVisible();
     }
 
     async expectVisible() {

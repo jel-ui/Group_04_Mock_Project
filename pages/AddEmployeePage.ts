@@ -139,7 +139,7 @@ export class AddEmployeePage {
         await this.expectVisible();
     }
 
-    // Chỉ mở URL, không kiểm tra form (dùng khi chưa đăng nhập, AE_L01).
+    // Chỉ mở URL, không kiểm tra form (dùng khi chưa đăng nhập, AE_065).
     async openUrl() {
         await this.page.goto('/web/index.php/pim/addEmployee');
     }
@@ -275,7 +275,7 @@ export class AddEmployeePage {
             await expect(this.requiredMarker(fieldName), `Field "${fieldName}" should not show "*"`).toHaveCount(0);
             return;
         }
-        // Ghi rõ khác biệt với DOM để báo cáo FAIL dễ đọc (AE_U01: TC ghi First/Last có *, BA 4.2 ghi "Employee Full Name*").
+        // Ghi rõ khác biệt với DOM để báo cáo FAIL dễ đọc (AE_002: TC ghi First/Last có *, BA 4.2 ghi "Employee Full Name*").
         const domNote = this.isNameField(fieldName) && (await this.fullNameRequiredMarker().count()) > 0
             ? ' Actual DOM: "*" is only on the group label "Employee Full Name".'
             : '';

@@ -36,6 +36,41 @@ export class EmployeeJobPage {
         await expect(this.page.locator('.oxd-toast')).toContainText('Successfully Updated', { timeout: PAGE_LOAD_TIMEOUT });
     }
 
+    async setJobTitle(title: string) {
+        await this.selectOption(this.form(), 'Job Title', title);
+        await this.saveChanges();
+    }
+
+    async setSubUnit(subUnit: string) {
+        await this.selectOption(this.form(), 'Sub Unit', subUnit);
+        await this.saveChanges();
+    }
+
+    async typeInDropdown(label: string, key: string) {
+        await this.dropdown(this.form(), label).click();
+        await this.page.keyboard.press(key);
+    }
+
+    async selectedValue(label: string) {
+        return (await this.dropdown(this.form(), label).innerText()).trim();
+    }
+
+    async expectSelectedValue(label: string, value: string) {
+        await expect(this.dropdown(this.form(), label)).toHaveText(value);
+    }
+
+    async saveChanges() {
+        await this.form().getByRole('button', { name: 'Save' }).click();
+        await expect(this.page.locator('.oxd-toast')).toContainText('Successfully Updated', { timeout: PAGE_LOAD_TIMEOUT });
+    }
+
+    async reload() {
+        await this.page.reload();
+        await waitForPageLoad(this.page, /\/pim\/viewJobDetails\/empNumber\/\d+$/, 'Job');
+        await expect(this.page.getByRole('heading', { name: 'Job Details', exact: true })).toBeVisible({ timeout: PAGE_LOAD_TIMEOUT });
+        await expect(this.page.locator('.oxd-form-loader')).toHaveCount(0, { timeout: PAGE_LOAD_TIMEOUT });
+    }
+
     // Ngày nghỉ việc chọn "Today" trên lịch để không phụ thuộc định dạng ngày của demo.
     async terminateEmployment(reason = 'Other') {
         await this.page.getByRole('button', { name: 'Terminate Employment' }).click();

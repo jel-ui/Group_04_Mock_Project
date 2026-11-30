@@ -103,6 +103,16 @@ When('I click Search', async function (this: CustomWorld) {
     await this.employeeListPage.clickSearch();
 });
 
+When('I fill {int} copies of {string} in the {string} filter', async function (
+    this: CustomWorld,
+    count: number,
+    character: string,
+    label: string
+) {
+    const value = character.repeat(count);
+    await this.employeeListPage.filterInput(label).fill(value, { timeout: count > 100000 ? 120000 : 30000 });
+});
+
 // ---------- Kiểm tra bộ lọc ----------
 
 Then('the Employee Information filter shows the fields:', async function (this: CustomWorld, table: DataTable) {
@@ -137,6 +147,40 @@ Then('the {string} filter has the value {string}', async function (this: CustomW
 
 Then('the {string} filter shows no validation error', async function (this: CustomWorld, label: string) {
     await expect(this.employeeListPage.validationError(label)).toHaveCount(0);
+});
+
+Then('the {string} filter has {int} characters', async function (this: CustomWorld, label: string, length: number) {
+    await expect.poll(async () => (await this.employeeListPage.filterInput(label).inputValue()).length, {
+        timeout: length > 100000 ? 120000 : 30000
+    }).toBe(length);
+});
+
+Then('the {string} filter shows the error {string}', async function (this: CustomWorld, label: string, message: string) {
+    await expect(this.employeeListPage.validationError(label)).toContainText(message, { timeout: 30000 });
+});
+
+Then('the {string} suggestion list shows {string}', async function (this: CustomWorld, label: string, message: string) {
+    const dropdown = this.employeeListPage.autocompleteWrapper(label).locator('.oxd-autocomplete-dropdown');
+    await expect(dropdown).toContainText(message, { timeout: 30000 });
+});
+
+Then('the page displays the message {string}', async function (this: CustomWorld, message: string) {
+    await expect(this.page.getByText(message, { exact: true }).first()).toBeVisible({ timeout: 30000 });
+});
+
+Then('the Employee List layout is visible', async function (this: CustomWorld) {
+    await this.employeeListPage.expectLayoutVisible();
+});
+
+Then('the Job Title options are sorted alphabetically and can be scrolled', async function (this: CustomWorld) {
+    const options = (await this.employeeListPage.dropdownOptions().allInnerTexts()).map((text) => text.trim());
+    expect(options[0]).toBe('-- Select --');
+    const titles = options.slice(1);
+    expect(titles).toEqual([...titles].sort((a, b) => a.localeCompare(b)));
+    const menu = this.page.locator('.oxd-select-dropdown');
+    await menu.hover();
+    await this.page.mouse.wheel(0, 600);
+    await expect(this.page.getByRole('option', { name: 'VP - Sales & Marketing', exact: true })).toBeVisible();
 });
 
 Then('the {string} suggestions include {string}', async function (this: CustomWorld, _label: string, suggestion: string) {
@@ -208,6 +252,13 @@ Then('every result has a name containing {string}', async function (this: Custom
     expect(names.filter((name) => !name.toLowerCase().includes(text.toLowerCase())), `Names without "${text}"`).toEqual([]);
 });
 
+Then('the results include a name containing {string}', async function (this: CustomWorld, text: string) {
+    const firstNames = await this.employeeListPage.columnValues('First (& Middle) Name');
+    const lastNames = await this.employeeListPage.columnValues('Last Name');
+    const names = firstNames.map((firstName, index) => `${firstName} ${lastNames[index]}`);
+    expect(names.some((name) => name.toLowerCase().includes(text.toLowerCase()))).toBe(true);
+});
+
 Then('no result is marked {string}', async function (this: CustomWorld, marker: string) {
     await expect(this.employeeListPage.resultRows().first(), 'The result list should not be empty').toBeVisible();
     await expect(this.employeeListPage.resultRows().filter({ hasText: marker })).toHaveCount(0);
@@ -228,6 +279,134 @@ Then('the Records Found count equals the number of {string} employees in PIM', a
         if (attempt < 3) await this.employeeListPage.clickSearch();
     }
     expect(shown, `Records Found should equal the number of "${include}" employees`).toBe(expected);
+});
+
+
+// ---------- Job Title / Sub Unit, employee actions, and sorting (EL_037-EL_064) ----------
+
+When('I open employee {string} on the Job tab', async function (this: CustomWorld, employeeId: string) {
+    await this.employeeListPage.openEmployeeEdit(employeeId);
+    await this.personalDetailsPage.expectVisible(employeeId);
+    await this.employeeJobPage.open();
+});
+
+When('I select {string} in the Job tab {string} dropdown', async function (this: CustomWorld, value: string, label: string) {
+    if (label === 'Job Title') await this.employeeJobPage.setJobTitle(value);
+    else if (label === 'Sub Unit') await this.employeeJobPage.setSubUnit(value);
+    else throw new Error(`Unsupported Job tab dropdown: ${label}`);
+});
+
+When('I type {string} in the Job tab {string} dropdown without choosing an option', async function (
+    this: CustomWorld, key: string, label: string
+) {
+    await this.employeeJobPage.typeInDropdown(label, key);
+});
+
+When('I save the Job tab changes and reload the page', async function (this: CustomWorld) {
+    await this.employeeJobPage.saveChanges();
+    await this.employeeJobPage.reload();
+});
+
+When('I reload the Job tab', async function (this: CustomWorld) {
+    await this.employeeJobPage.reload();
+});
+
+Then('the Job tab {string} dropdown shows {string}', async function (this: CustomWorld, label: string, value: string) {
+    await this.employeeJobPage.expectSelectedValue(label, value);
+});
+
+Then('every result has a {string} value in:', async function (this: CustomWorld, column: string, table: DataTable) {
+    const allowed = table.raw().flat();
+    const values = await this.employeeListPage.columnValues(column);
+    expect(values.length, 'The result list should not be empty').toBeGreaterThan(0);
+    expect(values.filter((value) => !allowed.includes(value)), `Unexpected ${column} values`).toEqual([]);
+});
+
+Then('the Sub Unit dropdown shows the hierarchy:', async function (this: CustomWorld, table: DataTable) {
+    const rows = table.raw();
+    const options = this.employeeListPage.dropdownOptions();
+    const names = (await options.allInnerTexts()).map((name) => name.trim());
+    for (const [name] of rows) expect(names, `Missing Sub Unit option: ${name}`).toContain(name);
+    const indentByLevel = new Map<number, number>();
+    for (const [name, rawLevel] of rows) {
+        const level = Number(rawLevel);
+        const option = this.page.getByRole('option', { name, exact: true });
+        const indent = await option.evaluate((element) => Number.parseFloat(getComputedStyle(element).paddingLeft) || 0);
+        const priorIndent = indentByLevel.get(level);
+        if (priorIndent !== undefined) expect(indent, `${name} should use the same indentation as another level ${level} option`).toBe(priorIndent);
+        const parentIndent = indentByLevel.get(level - 1);
+        if (parentIndent !== undefined) expect(indent, `${name} should be indented below its parent`).toBeGreaterThan(parentIndent);
+        indentByLevel.set(level, indent);
+    }
+});
+
+When('I click Reset after typing {string} in the {string} dropdown', async function (this: CustomWorld, key: string, label: string) {
+    await this.employeeListPage.openFilterDropdown(label);
+    await this.page.keyboard.press(key);
+    await this.employeeListPage.clickReset();
+});
+
+When('I click Add and create an employee with first name {string} and last name {string}', async function (
+    this: CustomWorld, firstName: string, lastName: string
+) {
+    await this.employeeListPage.addButton().click();
+    await this.addEmployeePage.expectVisible();
+    await this.addEmployeePage.enterFirstName(firstName);
+    await this.addEmployeePage.enterLastName(lastName);
+    const employeeId = await this.addEmployeePage.getEmployeeId();
+    if (!employeeId) throw new Error('OrangeHRM did not generate an Employee Id for the new employee.');
+    this.scenarioData['created-employee-id'] = employeeId;
+    await this.addEmployeePage.clickSave();
+});
+
+Then('the employee save success message is displayed', async function (this: CustomWorld) {
+    await this.addEmployeePage.expectSuccessToast();
+});
+
+When('I edit employee {string} to first name {string} and last name {string}', async function (
+    this: CustomWorld, employeeId: string, firstName: string, lastName: string
+) {
+    await this.employeeListPage.openEmployeeEdit(employeeId);
+    await this.personalDetailsPage.expectVisible(employeeId);
+    await this.personalDetailsPage.fillField('First Name', firstName);
+    await this.personalDetailsPage.fillField('Last Name', lastName);
+    await this.personalDetailsPage.clickSave();
+    await this.personalDetailsPage.expectToast('Successfully Updated');
+});
+
+Then('the deletion success message is displayed', async function (this: CustomWorld) {
+    await expect(this.employeeListPage.deletedToast()).toBeVisible();
+});
+
+When('I delete employee {string} from the results', async function (this: CustomWorld, employeeId: string) {
+    await this.employeeListPage.searchAllByEmployeeId(employeeId);
+    const row = this.employeeListPage.rowsForEmployeeId(employeeId).first();
+    await expect(row).toBeVisible();
+    await this.employeeListPage.deleteButtonInRow(row).click();
+    await this.employeeListPage.confirmDeleteButton().click();
+});
+
+Then('the employee {string} is no longer in the results', async function (this: CustomWorld, employeeId: string) {
+    await expect(this.employeeListPage.rowsForEmployeeId(employeeId)).toHaveCount(0);
+});
+
+When('I sort the {string} column in {string} order', async function (
+    this: CustomWorld, column: string, direction: string
+) {
+    if (direction !== 'Ascending' && direction !== 'Descending') throw new Error(`Unsupported sort direction: ${direction}`);
+    await this.employeeListPage.clickSortColumn(column, direction);
+});
+
+Then('the {string} column is sorted in {string} order', async function (
+    this: CustomWorld, column: string, direction: string
+) {
+    const values = await this.employeeListPage.columnValues(column);
+    const nonEmpty = values.filter(Boolean);
+    const blanks = values.filter((value) => !value);
+    const sorted = [...nonEmpty].sort((left, right) => left.localeCompare(right, undefined, { sensitivity: 'base' }));
+    if (direction === 'Descending') sorted.reverse();
+    const expected = direction === 'Ascending' ? [...blanks, ...sorted] : [...sorted, ...blanks];
+    expect(values, `${column} should be sorted ${direction.toLowerCase()}`).toEqual(expected);
 });
 
 // ---------- Include, Reset, Supervisor Name (EL_13-EL_24) ----------
