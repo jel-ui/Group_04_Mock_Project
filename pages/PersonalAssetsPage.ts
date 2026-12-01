@@ -204,16 +204,6 @@ export class PersonalAssetsPage {
         });
     }
 
-    async expectAttachmentSaveMessage() {
-        await expect(this.page.locator('.oxd-toast').filter({ hasText: 'Successfully Saved' }))
-            .toBeVisible({ timeout: PAGE_LOAD_TIMEOUT });
-    }
-
-    async expectAttachmentDeleteMessage() {
-        await expect(this.page.locator('.oxd-toast').filter({ hasText: 'Successfully Deleted' }))
-            .toBeVisible({ timeout: PAGE_LOAD_TIMEOUT });
-    }
-
     async attachmentCount() {
         await expect(this.attachmentSection().getByText(/Records? Found/)).toBeVisible({ timeout: PAGE_LOAD_TIMEOUT });
         return this.attachmentRows().count();

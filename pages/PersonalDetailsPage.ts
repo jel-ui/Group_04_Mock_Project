@@ -1,6 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import { PAGE_LOAD_TIMEOUT, waitForPageLoad } from '../support/pageLoad';
 import { openUrl } from '../support/session';
+import { expectToast, selectOption, toast } from './Form';
 
 // Tên field trên màn hình -> thuộc tính name của input họ tên.
 const NAME_INPUTS: Record<string, string> = {
@@ -69,10 +70,6 @@ export class PersonalDetailsPage {
         return this.form().getByRole('button', { name: 'Save' });
     }
 
-    toast() {
-        return this.page.locator('.oxd-toast');
-    }
-
     formLoader() {
         return this.page.locator('.oxd-form-loader');
     }
@@ -121,9 +118,7 @@ export class PersonalDetailsPage {
     }
 
     async selectOption(label: string, option: string) {
-        await this.dropdown(label).click();
-        await this.page.getByRole('option', { name: option, exact: true }).click();
-        await expect(this.dropdown(label)).toHaveText(option);
+        await selectOption(this.page, this.dropdown(label), option);
     }
 
     async typeLetterInDropdown(label: string, letter: string) {
@@ -168,11 +163,11 @@ export class PersonalDetailsPage {
     // ---------- Kiểm tra ----------
 
     async expectToast(message: string) {
-        await expect(this.toast().filter({ hasText: message })).toBeVisible({ timeout: PAGE_LOAD_TIMEOUT });
+        await expectToast(this.page, message);
     }
 
     async expectNoSuccessToast() {
-        await expect(this.toast().filter({ hasText: 'Successfully Updated' })).toHaveCount(0);
+        await expect(toast(this.page, 'Successfully Updated')).toHaveCount(0);
     }
 
     async expectFieldError(label: string, message: string) {

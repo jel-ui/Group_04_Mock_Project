@@ -2,11 +2,11 @@ import { Then, When } from '@cucumber/cucumber';
 import { CustomWorld } from '../support/world';
 
 When('I cancel the employee form', async function (this: CustomWorld) {
-    await this.addEmployeePage.clickCancel();
+    await this.addEmployeePage.cancelButton().click();
 });
 
 When('I double-click Save', async function (this: CustomWorld) {
-    await this.addEmployeePage.doubleClickSave();
+    await this.addEmployeePage.saveButton().dblclick({ delay: 50 });
 });
 
 Then('the Employee List has {int} record(s) for the employee under test', async function (

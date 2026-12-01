@@ -5,7 +5,7 @@ import { randomEmployeeId } from '../support/testData';
 import { CustomWorld } from '../support/world';
 
 When('I save the employee', async function (this: CustomWorld) {
-    await this.addEmployeePage.clickSave();
+    await this.addEmployeePage.saveButton().click();
 });
 
 Then('the employee profile shows the submitted details', async function (this: CustomWorld) {
@@ -64,9 +64,9 @@ When('I enter First Name {string}, Last Name {string} and Employee Id {string}',
     lastName: string,
     employeeId: string
 ) {
-    if (firstName) await this.addEmployeePage.enterFirstName(firstName);
-    if (lastName) await this.addEmployeePage.enterLastName(lastName);
-    if (employeeId) await this.addEmployeePage.enterEmployeeId(employeeId);
+    if (firstName) await this.addEmployeePage.firstNameInput().fill(firstName);
+    if (lastName) await this.addEmployeePage.lastNameInput().fill(lastName);
+    if (employeeId) await this.addEmployeePage.employeeIdInput().fill(employeeId);
 });
 
 When('I enter login details:', async function (this: CustomWorld, table: DataTable) {
@@ -76,7 +76,7 @@ When('I enter login details:', async function (this: CustomWorld, table: DataTab
 });
 
 When('I clear the Employee Id', async function (this: CustomWorld) {
-    await this.addEmployeePage.clearEmployeeId();
+    await this.addEmployeePage.employeeIdInput().fill('');
     if (this.employeeUnderTest) this.employeeUnderTest.employeeId = '';
 });
 When('I note the suggested Employee Id', async function (this: CustomWorld) {
@@ -123,7 +123,7 @@ Given('I have an unused Employee Id', async function (this: CustomWorld) {
         if ((await empNumberOf(candidate)) === undefined) employeeId = candidate;
     }
     if (!employeeId) throw new Error('Could not find an unused Employee Id after 3 attempts.');
-    await this.addEmployeePage.enterEmployeeId(employeeId);
+    await this.addEmployeePage.employeeIdInput().fill(employeeId);
 });
 
 // ---------- Giao diện form (AE_002 - AE_064) ----------

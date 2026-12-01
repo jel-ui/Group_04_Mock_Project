@@ -2,6 +2,7 @@ import path from 'path';
 import { expect, type Page } from '@playwright/test';
 import { waitForPageLoad } from '../support/pageLoad';
 import { openUrl } from '../support/session';
+import { fieldBox } from './Form';
 
 export class AddEmployeePage {
     constructor(private readonly page: Page) {}
@@ -25,7 +26,7 @@ export class AddEmployeePage {
     }
 
     private fieldBox(label: string) {
-        return this.page.locator('.oxd-input-group').filter({ has: this.page.getByText(label, { exact: true }) });
+        return fieldBox(this.page, label);
     }
 
     employeeIdInput() {
@@ -145,27 +146,6 @@ export class AddEmployeePage {
         await this.page.getByRole('link', { name: 'Add Employee' }).click();
     }
 
-    async enterFirstName(firstName: string) {
-        await this.firstNameInput().fill(firstName);
-    }
-
-    async enterMiddleName(middleName: string) {
-        await this.middleNameInput().fill(middleName);
-    }
-
-    async enterLastName(lastName: string) {
-        await this.lastNameInput().fill(lastName);
-    }
-
-    // fill() tự xóa Employee Id gợi ý trước khi nhập.
-    async enterEmployeeId(employeeId: string) {
-        await this.employeeIdInput().fill(employeeId);
-    }
-
-    async clearEmployeeId() {
-        await this.employeeIdInput().fill('');
-    }
-
     async getEmployeeId() {
         await expect(this.employeeIdInput()).not.toHaveValue('');
         return this.employeeIdInput().inputValue();
@@ -185,22 +165,10 @@ export class AddEmployeePage {
         await expect(this.usernameInput()).toBeHidden();
     }
 
-    async enterUsername(username: string) {
-        await this.usernameInput().fill(username);
-    }
-
     // status: 'Enabled' hoặc 'Disabled'
     async selectStatus(status: string) {
         await this.statusOption(status).click();
         await expect(this.statusRadio(status)).toBeChecked();
-    }
-
-    async enterPassword(password: string) {
-        await this.passwordInput().fill(password);
-    }
-
-    async enterConfirmPassword(confirmPassword: string) {
-        await this.confirmPasswordInput().fill(confirmPassword);
     }
 
     async addEmployee(firstName: string, lastName: string, employeeId: string) {
@@ -210,18 +178,6 @@ export class AddEmployeePage {
         await this.saveButton().click();
     }
 
-    async clickSave() {
-        await this.saveButton().click();
-    }
-
-    async doubleClickSave() {
-        await this.saveButton().dblclick({ delay: 50 });
-    }
-
-    async clickCancel() {
-        await this.cancelButton().click();
-    }
-
     // fileName là tên file trong thư mục test-data/photos, ví dụ 'F06_document.pdf'.
     async uploadPhoto(fileName: string) {
         await this.photoInput().setInputFiles(path.join(process.cwd(), 'test-data', 'photos', fileName));
@@ -229,19 +185,19 @@ export class AddEmployeePage {
 
     // Nhận bảng data từ feature. Cột nào không có hoặc để trống thì bỏ qua ô đó.
     async enterEmployeeDetails(details: Record<string, string>) {
-        if (details['First Name']) await this.enterFirstName(details['First Name']);
-        if (details['Middle Name']) await this.enterMiddleName(details['Middle Name']);
-        if (details['Last Name']) await this.enterLastName(details['Last Name']);
-        if (details['Employee Id']) await this.enterEmployeeId(details['Employee Id']);
+        if (details['First Name']) await this.firstNameInput().fill(details['First Name']);
+        if (details['Middle Name']) await this.middleNameInput().fill(details['Middle Name']);
+        if (details['Last Name']) await this.lastNameInput().fill(details['Last Name']);
+        if (details['Employee Id']) await this.employeeIdInput().fill(details['Employee Id']);
     }
 
     // Bật Create Login Details rồi nhập phần login.
     async enterLoginDetails(details: Record<string, string>) {
         await this.turnOnCreateLoginDetails();
-        await this.enterUsername(details['Username']);
+        await this.usernameInput().fill(details['Username']);
         if (details['Status']) await this.selectStatus(details['Status']);
-        await this.enterPassword(details['Password']);
-        await this.enterConfirmPassword(details['Confirm Password']);
+        await this.passwordInput().fill(details['Password']);
+        await this.confirmPasswordInput().fill(details['Confirm Password']);
     }
 
     //---------- Expect ----------

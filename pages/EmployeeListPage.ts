@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page, type Request, type Response } from '@playwright/test';
 import { PAGE_LOAD_TIMEOUT, waitForPageLoad } from '../support/pageLoad';
 import { openUrl } from '../support/session';
+import { fieldBox, selectOption } from './Form';
 
 function isResultListRequest(request: Request) {
     return request.method() === 'GET' && /\/api\/v2\/pim\/employees\?.*model=detailed/.test(request.url());
@@ -22,7 +23,7 @@ export class EmployeeListPage {
     }
 
     private fieldBox(label: string) {
-        return this.page.locator('.oxd-input-group').filter({ has: this.page.getByText(label, { exact: true }) });
+        return fieldBox(this.page, label);
     }
 
 
@@ -262,9 +263,7 @@ export class EmployeeListPage {
     }
 
     async selectInclude(option: string) {
-        await this.includeSelect().click();
-        await this.page.getByRole('option', { name: option, exact: true }).click();
-        await expect(this.includeSelect()).toHaveText(option);
+        await selectOption(this.page, this.includeSelect(), option);
     }
 
     async searchAllByEmployeeId(employeeId: string) {

@@ -53,7 +53,7 @@ Given('employee {string} exists', async function (otherEmployeeId: string) {
 // vì step mở Personal Details tìm nhân viên test theo Employee Id.
 When('I change the Employee Id to {string}', async function (this: CustomWorld, employeeId: string) {
     if (!this.employeeId) {
-        await this.addEmployeePage.enterEmployeeId(employeeId);
+        await this.addEmployeePage.employeeIdInput().fill(employeeId);
         if (this.employeeUnderTest) this.employeeUnderTest.employeeId = employeeId;
         return;
     }

@@ -1,5 +1,6 @@
-import { expect, type Locator, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { PAGE_LOAD_TIMEOUT, waitForPageLoad } from '../support/pageLoad';
+import { expectToast, fieldBox, selectOption } from './Form';
 
 export class EmployeeJobPage {
     constructor(private readonly page: Page) {}
@@ -8,14 +9,8 @@ export class EmployeeJobPage {
         return this.page.locator('.orangehrm-edit-employee-content form').first();
     }
 
-    private dropdown(container: Locator, label: string) {
-        return container.locator('.oxd-input-group').filter({ has: this.page.getByText(label, { exact: true }) }).locator('.oxd-select-text');
-    }
-
-    private async selectOption(container: Locator, label: string, option: string) {
-        await this.dropdown(container, label).click();
-        await this.page.getByRole('option', { name: option, exact: true }).click();
-        await expect(this.dropdown(container, label)).toHaveText(option);
+    private dropdown(label: string) {
+        return fieldBox(this.form(), label).locator('.oxd-select-text');
     }
 
     async open() {
@@ -26,27 +21,27 @@ export class EmployeeJobPage {
     }
 
     async setJobTitle(title: string) {
-        await this.selectOption(this.form(), 'Job Title', title);
+        await selectOption(this.page, this.dropdown('Job Title'), title);
         await this.saveChanges();
     }
 
     async setSubUnit(subUnit: string) {
-        await this.selectOption(this.form(), 'Sub Unit', subUnit);
+        await selectOption(this.page, this.dropdown('Sub Unit'), subUnit);
         await this.saveChanges();
     }
 
     async typeInDropdown(label: string, key: string) {
-        await this.dropdown(this.form(), label).click();
+        await this.dropdown(label).click();
         await this.page.keyboard.type(key.toLowerCase());
     }
 
     async expectSelectedValue(label: string, value: string) {
-        await expect(this.dropdown(this.form(), label)).toHaveText(value);
+        await expect(this.dropdown(label)).toHaveText(value);
     }
 
     async saveChanges() {
         await this.form().getByRole('button', { name: 'Save' }).click();
-        await expect(this.page.locator('.oxd-toast')).toContainText('Successfully Updated', { timeout: PAGE_LOAD_TIMEOUT });
+        await expectToast(this.page, 'Successfully Updated');
     }
 
     async reload() {

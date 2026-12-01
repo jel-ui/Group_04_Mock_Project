@@ -3,6 +3,7 @@ import { Given, Then, When } from '@cucumber/cucumber';
 import { PersonalAssetsPage } from '../pages/PersonalAssetsPage';
 import { addAttachmentIfMissing, deleteAttachments } from '../support/pimApi';
 import { CustomWorld } from '../support/world';
+import { expectToast } from '../pages/Form';
 
 When('I open the profile picture editor', async function (this: CustomWorld) {
     await new PersonalAssetsPage(this.page).openProfilePictureEditor();
@@ -141,11 +142,11 @@ When('I enter {int} spaces as the attachment comment', async function (this: Cus
 });
 
 Then('the attachment save message is shown', async function (this: CustomWorld) {
-    await new PersonalAssetsPage(this.page).expectAttachmentSaveMessage();
+    await expectToast(this.page, 'Successfully Saved');
 });
 
 Then('the attachment deletion message is shown', async function (this: CustomWorld) {
-    await new PersonalAssetsPage(this.page).expectAttachmentDeleteMessage();
+    await expectToast(this.page, 'Successfully Deleted');
 });
 
 Then('the attachment upload shows the {string} error', async function (this: CustomWorld, message: string) {

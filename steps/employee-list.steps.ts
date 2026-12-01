@@ -152,13 +152,13 @@ When('I click Add and create an employee with first name {string} and last name 
 ) {
     await this.employeeListPage.addButton().click();
     await this.addEmployeePage.expectVisible();
-    await this.addEmployeePage.enterFirstName(firstName);
-    await this.addEmployeePage.enterLastName(lastName);
+    await this.addEmployeePage.firstNameInput().fill(firstName);
+    await this.addEmployeePage.lastNameInput().fill(lastName);
     const created = this.page.waitForResponse(
         (response) => response.request().method() === 'POST' && /\/api\/v2\/pim\/employees$/.test(response.url()),
         { timeout: PAGE_LOAD_TIMEOUT }
     );
-    await this.addEmployeePage.clickSave();
+    await this.addEmployeePage.saveButton().click();
     deleteAfterScenario((await (await created).json()).data.empNumber);
 });
 
