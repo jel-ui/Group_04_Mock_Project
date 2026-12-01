@@ -9,20 +9,46 @@ on:
       run_name:
         description: Run name
         required: false
-      screen:
-        description: Screen
-        type: choice
-        options: [ all, smoke, login, add-employee, personal-details, employee-list ]
-        default: all
+      smoke:
+        description: Smoke (1 scenario per screen)
+        type: boolean
+      login:
+        description: Login
+        type: boolean
+      add-employee:
+        description: Add Employee
+        type: boolean
+      personal-details:
+        description: Personal Details
+        type: boolean
+      employee-list:
+        description: Employee List
+        type: boolean
 jobs:
+  screens:
+    runs-on: ubuntu-latest
+    outputs:
+      csv: ${{ steps.pick.outputs.csv }}
+      list: ${{ steps.pick.outputs.list }}
+    steps:
+      - id: pick
+        env:
+          PICKED: ${{ inputs.smoke && 'smoke' || '' }},${{ inputs.login && 'login' || '' }},${{ inputs['add-employee'] && 'add-employee' || '' }},${{ inputs['personal-details'] && 'personal-details' || '' }},${{ inputs['employee-list'] && 'employee-list' || '' }}
+        run: |
+          csv=$(echo "$PICKED" | tr ',' '\n' | grep . | paste -sd, -)
+          [ -z "$csv" ] && csv=login,add-employee,personal-details,employee-list
+          echo "csv=$csv" >> "$GITHUB_OUTPUT"
+          echo "list=$(echo "$csv" | jq -Rc 'split(",")')" >> "$GITHUB_OUTPUT"
+
   test:
+    needs: screens
     name: test (${{ matrix.screen }})
     timeout-minutes: 60
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        screen: ${{ fromJSON(inputs.screen && inputs.screen != 'all' && format('["{0}"]', inputs.screen) || '["login","add-employee","personal-details","employee-list"]') }}
+        screen: ${{ fromJSON(needs.screens.outputs.list) }}
     env:
       FEATURES: ${{ matrix.screen == 'smoke' && 'features/**/*.feature' || format('features/{0}/**/*.feature', matrix.screen) }}
       TRACE_ON_FAILURE: 'true'
@@ -55,7 +81,7 @@ jobs:
           retention-days: 30
 
   report:
-    needs: test
+    needs: [screens, test]
     if: ${{ always() && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     permissions:
@@ -83,7 +109,7 @@ jobs:
           fi
       - name: Build report page
         env:
-          SCREENS: ${{ inputs.screen && inputs.screen != 'all' && inputs.screen || 'login,add-employee,personal-details,employee-list' }}
+          SCREENS: ${{ needs.screens.outputs.csv }}
           RUN_NUMBER: ${{ github.run_number }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
           RUN_NAME: ${{ inputs.run_name || github.event.head_commit.message || 'Manual run' }}

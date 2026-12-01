@@ -75,7 +75,7 @@ Chạy một test case theo mã trong tên scenario:
 
     npx cucumber-js --name "ED_022"
 
-Tag chỉ còn `@positive`, `@boundary`, `@known-defect` và `@smoke`. Trên GitHub Actions, chọn Screen = `smoke` để chạy nhanh các scenario `@smoke`.
+Tag chỉ còn `@positive`, `@boundary`, `@known-defect` và `@smoke`. Trên GitHub Actions, tick ô Smoke để chạy nhanh các scenario `@smoke`.
 
 Scenario gắn `@known-defect` (lỗi của site, ED_047, EL_047) không chạy mặc định. Mỗi scenario fail được chạy lại 1 lần.
 
@@ -98,7 +98,7 @@ Sau mỗi lượt chạy trên `main` hoặc chạy tay, job `report` cập nh�
 - Danh sách 30 lượt chạy gần nhất: tên, phạm vi, ngày giờ (GMT+7), kết quả, thời gian chạy, link report từng màn hình.
 - Trang chi tiết từng lượt: số liệu, kết quả theo màn hình, scenario fail kèm lỗi, ảnh chụp và trace (mở bằng Trace Viewer, chỉ giữ cho 10 lượt gần nhất).
 
-Chạy tay: tab **Actions > Cucumber and Playwright Tests > Run workflow**, nhập tên lượt chạy và chọn màn hình.
+Chạy tay: tab **Actions > Cucumber and Playwright Tests > Run workflow**, nhập tên lượt chạy và tick các màn hình cần chạy (tick nhiều ô được; không tick ô nào thì chạy cả 4 màn).
 
 Cài đặt một lần (admin repo):
 
