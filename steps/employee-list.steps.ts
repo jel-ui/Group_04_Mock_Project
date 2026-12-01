@@ -373,7 +373,8 @@ Then('the {string} column is sorted in {string} order', async function (this: Cu
         return column === 'First (& Middle) Name' ? key.split(/\s+/)[0] : key;
     }).filter((key) => key === '' || /^[\p{L}\p{N}]/u.test(key));
     const sign = direction === 'Ascending' ? 1 : -1;
-    const compare = (a: string, b: string) => (a.toUpperCase() > b.toUpperCase() ? 1 : a.toUpperCase() < b.toUpperCase() ? -1 : 0);
+    const sortKey = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
+    const compare = (a: string, b: string) => (sortKey(a) > sortKey(b) ? 1 : sortKey(a) < sortKey(b) ? -1 : 0);
     const unsorted = keys.slice(1).flatMap((key, index) =>
         sign * compare(keys[index], key) > 0 ? [`"${keys[index]}" before "${key}"`] : []
     );
