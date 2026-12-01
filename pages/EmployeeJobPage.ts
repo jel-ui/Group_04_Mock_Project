@@ -8,10 +8,6 @@ export class EmployeeJobPage {
         return this.page.locator('.orangehrm-edit-employee-content form').first();
     }
 
-    private dialog() {
-        return this.page.locator('.oxd-dialog-sheet');
-    }
-
     private dropdown(container: Locator, label: string) {
         return container.locator('.oxd-input-group').filter({ has: this.page.getByText(label, { exact: true }) }).locator('.oxd-select-text');
     }
@@ -22,18 +18,11 @@ export class EmployeeJobPage {
         await expect(this.dropdown(container, label)).toHaveText(option);
     }
 
-    // Mở tab Job từ thanh tab của nhân viên đang mở.
     async open() {
         await this.page.locator('.orangehrm-tabs').getByRole('link', { name: 'Job', exact: true }).click();
         await waitForPageLoad(this.page, /\/pim\/viewJobDetails\/empNumber\/\d+$/, 'Job');
         await expect(this.page.getByRole('heading', { name: 'Job Details', exact: true })).toBeVisible({ timeout: PAGE_LOAD_TIMEOUT });
         await expect(this.page.locator('.oxd-form-loader')).toHaveCount(0, { timeout: PAGE_LOAD_TIMEOUT });
-    }
-
-    async setEmploymentStatus(status: string) {
-        await this.selectOption(this.form(), 'Employment Status', status);
-        await this.form().getByRole('button', { name: 'Save' }).click();
-        await expect(this.page.locator('.oxd-toast')).toContainText('Successfully Updated', { timeout: PAGE_LOAD_TIMEOUT });
     }
 
     async setJobTitle(title: string) {
@@ -48,11 +37,7 @@ export class EmployeeJobPage {
 
     async typeInDropdown(label: string, key: string) {
         await this.dropdown(this.form(), label).click();
-        await this.page.keyboard.press(key);
-    }
-
-    async selectedValue(label: string) {
-        return (await this.dropdown(this.form(), label).innerText()).trim();
+        await this.page.keyboard.type(key.toLowerCase());
     }
 
     async expectSelectedValue(label: string, value: string) {
@@ -69,15 +54,5 @@ export class EmployeeJobPage {
         await waitForPageLoad(this.page, /\/pim\/viewJobDetails\/empNumber\/\d+$/, 'Job');
         await expect(this.page.getByRole('heading', { name: 'Job Details', exact: true })).toBeVisible({ timeout: PAGE_LOAD_TIMEOUT });
         await expect(this.page.locator('.oxd-form-loader')).toHaveCount(0, { timeout: PAGE_LOAD_TIMEOUT });
-    }
-
-    // Ngày nghỉ việc chọn "Today" trên lịch để không phụ thuộc định dạng ngày của demo.
-    async terminateEmployment(reason = 'Other') {
-        await this.page.getByRole('button', { name: 'Terminate Employment' }).click();
-        await this.dialog().locator('.oxd-date-input-icon').click();
-        await this.page.locator('.oxd-date-input-link').getByText('Today', { exact: true }).click();
-        await this.selectOption(this.dialog(), 'Termination Reason', reason);
-        await this.dialog().getByRole('button', { name: 'Save' }).click();
-        await expect(this.page.getByRole('button', { name: 'Activate Employment' })).toBeVisible({ timeout: PAGE_LOAD_TIMEOUT });
     }
 }

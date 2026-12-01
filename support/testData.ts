@@ -22,24 +22,13 @@ export interface EmployeeListEmployee {
     employmentStatus?: string;
     jobTitle?: string;
     subUnit?: string;
-    // Tên Supervisor như hiện trong ô gợi ý.
     supervisor?: string;
     past?: boolean;
 }
 
-// Nhân viên test của Employee List (Sprint 3), tạo bằng UI trước các scenario @employee-list-data và xoá khi chạy xong.
-// Họ hiếm để tìm theo tên chỉ ra đúng một người. Senpai đứng trước Kouhai để có Supervisor trước khi gán.
 export const employeeListEmployees: Record<string, EmployeeListEmployee> = {
-    '12345': { firstName: 'Joseph', lastName: 'Evans' },
-    '56420': { firstName: 'Shii', lastName: 'Hoshino', employmentStatus: 'Full-Time Permanent', jobTitle: 'Account Assistant', subUnit: 'Development' },
+    '12345': { firstName: 'Joseph', lastName: 'Evans', employmentStatus: 'Full-Time Permanent', jobTitle: 'Account Assistant', subUnit: 'Development' },
+    '56420': { firstName: 'Shii', lastName: 'Kouhai', jobTitle: 'QA Engineer', subUnit: 'Quality Assurance', supervisor: '12345' },
     '56421': { firstName: 'Shii', lastName: 'Yorukawa', past: true },
-    '56422': { firstName: 'Shii', lastName: 'Senpai' },
-    '56423': { firstName: 'Shii', lastName: 'Kouhai', supervisor: 'Shii Senpai', jobTitle: 'QA Engineer', subUnit: 'Quality Assurance' },
-    '56424': { firstName: '2Shii', lastName: '2Kouhai', employmentStatus: 'Part-Time Contract', jobTitle: 'QA Engineer', subUnit: 'TechOps' },
-    '56425': { firstName: 'Shii', lastName: 'JobChoice' },
-    '56426': { firstName: 'Shii', lastName: 'JobTyping' },
-    '56427': { firstName: 'Shii', lastName: 'UnitChoice', subUnit: 'Development' },
-    '56428': { firstName: 'Shii', lastName: 'UnitTyping' },
-    '56429': { firstName: 'Truong', lastName: 'Nhut' },
-    '56430': { firstName: 'Delete', lastName: 'Employee' }
+    '56422': { firstName: 'Shii', lastName: 'Mochi' }
 };

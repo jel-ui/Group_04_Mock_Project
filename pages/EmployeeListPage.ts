@@ -1,7 +1,6 @@
 import { expect, type Locator, type Page, type Request, type Response } from '@playwright/test';
 import { PAGE_LOAD_TIMEOUT, waitForPageLoad } from '../support/pageLoad';
 
-// Request lấy danh sách của bảng kết quả (có model=detailed); ô gợi ý tên gọi cùng API nhưng không có tham số này.
 function isResultListRequest(request: Request) {
     return request.method() === 'GET' && /\/api\/v2\/pim\/employees\?.*model=detailed/.test(request.url());
 }
@@ -25,7 +24,6 @@ export class EmployeeListPage {
         return this.page.locator('.oxd-input-group').filter({ has: this.page.getByText(label, { exact: true }) });
     }
 
-    // ---------- Bộ lọc Employee Information (Sprint 3) ----------
 
     filterLabel(label: string) {
         return this.fieldBox(label).locator('label');
@@ -35,7 +33,6 @@ export class EmployeeListPage {
         return this.fieldBox(label).locator('input');
     }
 
-    // Ô gợi ý (Employee Name, Supervisor Name) có class oxd-autocomplete-wrapper.
     autocompleteWrapper(label: string) {
         return this.fieldBox(label).locator('.oxd-autocomplete-wrapper');
     }
@@ -48,7 +45,6 @@ export class EmployeeListPage {
         return this.fieldBox(label).locator('.oxd-input-field-error-message');
     }
 
-    // Viền đỏ của ô gợi ý khi báo lỗi.
     autocompleteErrorBorder(label: string) {
         return this.fieldBox(label).locator('.oxd-autocomplete-text-input--error');
     }
@@ -65,7 +61,6 @@ export class EmployeeListPage {
         return this.page.locator('.oxd-select-dropdown').getByRole('option');
     }
 
-    // Lựa chọn đang được chọn trong dropdown đang mở.
     selectedDropdownOption() {
         return this.page.locator('.oxd-select-dropdown .oxd-select-option.--selected');
     }
@@ -78,7 +73,6 @@ export class EmployeeListPage {
         await this.filterInput(label).fill(text);
     }
 
-    // Chờ ô gợi ý trả kết quả (hết "Searching....") rồi đọc danh sách gợi ý.
     async autocompleteSuggestions(expectedSuggestion?: string) {
         const dropdown = this.page.locator('.oxd-autocomplete-dropdown');
         await expect(dropdown).toBeVisible({ timeout: 30000 });
@@ -96,7 +90,6 @@ export class EmployeeListPage {
         await this.expectAutocompleteValue(label, suggestion);
     }
 
-    // Nhân viên không có Middle Name thì ô hiển thị "First  Last" (2 dấu cách), nên so khớp bỏ qua số dấu cách.
     async expectAutocompleteValue(label: string, name: string) {
         const words = name.trim().split(/\s+/).map(escapeRegExp);
         await expect(this.filterInput(label)).toHaveValue(new RegExp(`^\\s*${words.join('\\s+')}\\s*$`));
@@ -113,10 +106,7 @@ export class EmployeeListPage {
         await expect(this.filterSelect(label)).toHaveText(option);
     }
 
-    // Nhấn Search rồi chờ bảng hiển thị đúng kết quả server trả về.
-    // Nếu bộ lọc báo lỗi (ví dụ "Invalid") thì không có request tìm kiếm, chỉ chờ lỗi hiện ra.
     async clickSearch() {
-        // Chỉ nhận request gửi sau khi nhấn Search, không nhận nhầm kết quả của lần tải trước.
         const searched = this.page
             .waitForRequest(isResultListRequest, { timeout: PAGE_LOAD_TIMEOUT })
             .then((request) => request.response())
@@ -141,7 +131,6 @@ export class EmployeeListPage {
         await this.waitForResults(await loaded);
     }
 
-    // Đếm số lần bảng kết quả gọi tìm kiếm kể từ lúc bắt đầu theo dõi.
     watchResultRequests() {
         let count = 0;
         this.page.on('request', (request) => {
@@ -150,7 +139,6 @@ export class EmployeeListPage {
         return () => count;
     }
 
-    // Chờ bảng kết quả lần đầu sau khi vào trang, để lần Search sau không nhận nhầm kết quả này.
     async loadResults(openPage: () => Promise<void>) {
         const loaded = this.page.waitForResponse(isResultListResponse, { timeout: PAGE_LOAD_TIMEOUT });
         await openPage();
@@ -161,7 +149,6 @@ export class EmployeeListPage {
         await this.loadResults(() => this.open());
     }
 
-    // Tải lại trang (bộ lọc về mặc định) và chờ bảng kết quả của lần tải mới.
     async reload() {
         const loaded = this.page.waitForResponse(isResultListResponse, { timeout: PAGE_LOAD_TIMEOUT });
         await this.page.reload();
@@ -175,7 +162,6 @@ export class EmployeeListPage {
         await expect(this.page.locator('.oxd-table-loader, .oxd-loading-spinner')).toHaveCount(0, { timeout: PAGE_LOAD_TIMEOUT });
     }
 
-    // Số trong "(N) Records Found"; "No Records Found" là 0.
     async recordsFoundCount() {
         await expect(this.recordsLabel()).toBeVisible({ timeout: PAGE_LOAD_TIMEOUT });
         const text = (await this.recordsLabel().innerText()).trim();
@@ -185,13 +171,19 @@ export class EmployeeListPage {
         return Number(count);
     }
 
-    // Giá trị của một cột ở các dòng trên trang hiện tại.
     async columnValues(column: string) {
         const headers = (await this.page.locator('.oxd-table-header .oxd-table-header-cell').allInnerTexts()).map((text) => text.trim());
         const index = headers.indexOf(column);
         if (index < 0) throw new Error(`Column "${column}" not found. Columns: ${headers.join(', ')}`);
         const rows = await this.resultRows().all();
         return Promise.all(rows.map(async (row) => (await row.locator('.oxd-table-cell').nth(index).innerText()).trim()));
+    }
+
+    async columnTexts(column: string) {
+        const headers = (await this.page.locator('.oxd-table-header .oxd-table-header-cell').allInnerTexts()).map((text) => text.trim());
+        const index = headers.indexOf(column);
+        if (index < 0) throw new Error(`Column "${column}" not found. Columns: ${headers.join(', ')}`);
+        return this.resultRows().locator(`.oxd-table-cell:nth-child(${index + 1})`).allTextContents();
     }
 
     employeeIdFilter() {
@@ -210,7 +202,6 @@ export class EmployeeListPage {
         return this.fieldBox('Include').locator('.oxd-select-text');
     }
 
-    // Dòng "(N) Records Found" / "No Records Found" phía trên bảng.
     recordsLabel() {
         return this.page.locator('span.oxd-text').filter({ hasText: /Records? Found/ });
     }
@@ -279,7 +270,6 @@ export class EmployeeListPage {
         await expect(this.includeSelect()).toHaveText(option);
     }
 
-    // Tìm theo Employee Id trong cả nhân viên hiện tại và đã nghỉ (Id của người đã nghỉ vẫn bị tính là trùng).
     async searchAllByEmployeeId(employeeId: string) {
         await expect(this.recordsLabel()).toBeVisible({ timeout: PAGE_LOAD_TIMEOUT });
         await this.selectInclude('Current and Past Employees');
@@ -292,7 +282,6 @@ export class EmployeeListPage {
         return this.rowsForEmployeeId(employeeId).count();
     }
 
-    // Xoá từng dòng có Employee Id này bằng nút thùng rác. Tài khoản đăng nhập gắn với nhân viên cũng bị xoá theo.
     async deleteEmployeesWithId(employeeId: string) {
         const rows = this.rowsForEmployeeId(employeeId);
         let remaining = await this.countEmployeesWithId(employeeId);
@@ -306,12 +295,23 @@ export class EmployeeListPage {
     }
 
     async expectLayoutVisible() {
-        for (const name of ['Add', 'Reset', 'Search']) {
+        for (const name of ['Reset', 'Search']) {
             await expect(this.page.getByRole('button', { name, exact: true })).toBeVisible();
         }
         const headers = (await this.page.locator('.oxd-table-header .oxd-table-header-cell').allInnerTexts()).map((text) => text.trim());
         expect(headers.slice(1)).toEqual(['Id', 'First (& Middle) Name', 'Last Name', 'Job Title', 'Employment Status', 'Sub Unit', 'Supervisor', 'Actions']);
-        await expect(this.recordsLabel()).toBeVisible();
+        await expect(this.addButton()).toBeVisible();
+        const headerCells = this.page.locator('.oxd-table-header .oxd-table-header-cell');
+        for (let index = 1; index < headers.length - 1; index++) {
+            await expect(headerCells.nth(index).locator('.oxd-table-header-sort-icon'), `${headers[index]} sort icon`).toBeVisible();
+        }
+        await expect(headerCells.last().locator('.oxd-table-header-sort-icon')).toHaveCount(0);
+        await expect(this.page.locator('.oxd-table-filter-header-options button')).toBeVisible();
+        await expect(this.recordsLabel()).toHaveText(/^\s*\(\d+\) Records? Found$/);
+        const firstRow = this.resultRows().first();
+        await expect(firstRow.locator('.oxd-checkbox-input')).toBeVisible();
+        await expect(this.editButtonInRow(firstRow)).toBeVisible();
+        await expect(this.deleteButtonInRow(firstRow)).toBeVisible();
     }
 
     async expectVisible() {
