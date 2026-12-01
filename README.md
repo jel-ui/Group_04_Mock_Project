@@ -23,7 +23,7 @@ Framework kiểm thử UI cho OrangeHRM dùng Cucumber (Gherkin) + Playwright + 
 - support/
   - `config.ts`: đọc URL, browser, headless, tài khoản từ biến môi trường.
   - `world.ts`: CustomWorld, khởi tạo các Page Object, mở Personal Details theo Employee Id.
-  - `hooks.ts`: mở/đóng browser, đăng nhập một lần rồi dùng lại phiên (`test-results/auth.json`), chụp ảnh cuối mỗi scenario, ghi Test Case ID (`AE_...`, `ED_...`) vào report.
+  - `hooks.ts`: mở/đóng browser, đăng nhập một lần rồi dùng lại phiên (`test-results/auth.json`), chụp ảnh cuối mỗi scenario.
   - `session.ts`: đăng nhập bằng UI, mở trang theo URL (bị đẩy về Login thì đăng nhập lại).
   - `pageLoad.ts`: chờ trang load xong trước khi kiểm tra.
   - `testData.ts`: Employee Id ngẫu nhiên và nhân viên test của Personal Details, Employee List.
@@ -62,20 +62,21 @@ Tạo file `.env` từ mẫu rồi điền tài khoản:
 ## Chạy kiểm thử
 
     npm test                        # chạy tất cả
-    npm run test:smoke              # chỉ các scenario @smoke
-    npm run test:login              # đăng nhập
-    npm run test:add-employee       # màn Add Employee
-    npm run test:personal-details   # màn Personal Details
-    npm run test:employee-list      # màn Employee List
+    npm run test:smoke              # 1 scenario chính mỗi màn, kiểm tra nhanh demo còn chạy
     npm run test:dry                # kiểm tra step đã được định nghĩa đủ, không mở browser
     npm run typecheck               # kiểm tra lỗi TypeScript
 
-Chạy theo tag hoặc theo ID:
+Chạy một màn hình (PowerShell):
 
-    npx cucumber-js --tags "@license-expiry and @validation"
-    npx cucumber-js --tags "@ED_71"
+    $env:FEATURES="features/personal-details/**/*.feature"; npm test
 
-Scenario gắn `@known-defect` (lỗi của site, hiện là ED_47) không chạy mặc định. Mỗi scenario fail được chạy lại 1 lần.
+Chạy một test case theo mã trong tên scenario:
+
+    npx cucumber-js --name "ED_022"
+
+Tag chỉ còn `@positive`, `@boundary`, `@known-defect` và `@smoke`. Trên GitHub Actions, chọn Screen = `smoke` để chạy nhanh các scenario `@smoke`.
+
+Scenario gắn `@known-defect` (lỗi của site, ED_047, EL_047) không chạy mặc định. Mỗi scenario fail được chạy lại 1 lần.
 
     npx cucumber-js -p known-defect
 
@@ -108,11 +109,9 @@ Dựng thử trang trên máy từ các thư mục `artifacts/cucumber-report-<m
 
     $env:RUN_NUMBER=1; npm run report
 
-Before hook ghi Test Case ID vào report HTML: Scenario thường lấy ID từ tag (`@AE_...`, `@ED_...`, `@EL_...`), còn Scenario Outline lấy ID từ tên scenario đã nội suy.
-
 ## Sprint 1: Add Employee
 
-Các trường hợp có cùng luồng được gom bằng `Scenario Outline` và một bảng `Examples`. Mỗi dòng có cột `TC ID`; Cucumber chạy từng dòng thành một scenario riêng, ID được đưa vào tên scenario và report. Các Scenario thường vẫn giữ tag ID.
+Các trường hợp có cùng luồng được gom bằng `Scenario Outline` và một bảng `Examples`. Mỗi dòng có cột `TC ID`; Cucumber chạy từng dòng thành một scenario riêng, ID được đưa vào tên scenario và report.
 
 | Nhóm | File | ID hiện theo Excel |
 | --- | --- | --- |
@@ -127,24 +126,6 @@ Dữ liệu test cố định lấy theo test case. Để chạy lại nhiều l
 
 Test case không ghi Employee Id thì giữ Id gợi ý, nhưng trước khi nhập sẽ chạy `Given the suggested Employee Id is not used yet`: nếu Id gợi ý đã có người dùng thì tải lại form lấy Id mới (tối đa 3 lần).
 
-Chạy toàn bộ Add Employee:
-
-    npm run test:add-employee
-
-Chạy theo nhóm (chỉ trong Add Employee):
-
-    npm run test:validation
-    npm run test:employee-id
-    npm run test:login-details
-    npm run test:photo
-    npm run test:ui
-    npm run test:positive
-    npm run test:boundary
-
-Mỗi dòng `Examples` có tag ID riêng, nên lọc được như scenario thường:
-
-    npx cucumber-js --tags "@AE_021"
-
 ## Sprint 2: Personal Details
 
 | Feature | Phạm vi |
@@ -153,8 +134,6 @@ Mỗi dòng `Examples` có tag ID riêng, nên lọc được như scenario thư
 | `personal-details/profile-picture.feature` | Ảnh đại diện: ED_003–ED_019 |
 
 Trong `personal-details.feature`, các khu vực được nhóm bằng `Rule`: Employee Name/Id, Other Id, License, Nationality/Marital Status, Date of Birth, Gender/Attachments và trạng thái lưu/truy cập.
-
-Tag `@personalDetails` lọc toàn bộ testcase của màn này; có thể lọc theo tag chức năng như `@license-expiry`, `@nationality`, `@date-of-birth`, `@attachments`, hoặc theo ID như `@ED_131`. Ảnh đại diện lọc bằng `@profile-picture`.
 
 - Mỗi `Rule` bắt đầu bằng `Given I am logged in and on the Personal Details page of employee "..."` với nhân viên test `56412`, `56414` hoặc `56415` (khai báo trong `support/testData.ts`). Nhân viên bị xoá trên demo sẽ được tạo lại.
 - ED_02 tạo nhân viên mới với Employee Id tự sinh.
@@ -166,8 +145,6 @@ Tag `@personalDetails` lọc toàn bộ testcase của màn này; có thể lọ
 | Feature | Phạm vi |
 | --- | --- |
 | `employee-list/employee-list.feature` | Employee List, EL_001–EL_064 theo workbook Sprint 3 mới nhất |
-
-Tag `@employeeList` chạy toàn bộ testcase màn Employee List. Trong feature chỉ dùng thêm `@positive`, `@boundary` và `@known-defect` (EL_047).
 
 - Scenario cần dữ liệu có bước `Given the test employee "..." exists` (tạo một lần cho cả lượt chạy) hoặc `Given a new test employee "..."` (tạo mới cho riêng scenario, xoá sau scenario). Dữ liệu tạo bằng API, phần cần kiểm tra vẫn thao tác trên giao diện.
 - Nhân viên test khai báo trong `support/testData.ts`: `56419` Joseph Evans (Full-Time Permanent, Account Assistant, Development), `56420` Shii Kouhai (QA Engineer, Quality Assurance, Supervisor là Joseph Evans), `56421` Shii Yorukawa (đã nghỉ việc), `56422` Shii Mochi (dùng cho sửa Job tab, sửa và xoá nhân viên).

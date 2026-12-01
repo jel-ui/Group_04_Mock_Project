@@ -6,20 +6,9 @@
   "scripts": {
     "test": "cucumber-js",
     "test:smoke": "cucumber-js --tags @smoke",
-    "test:login": "cucumber-js --tags @login",
     "test:dry": "cucumber-js --dry-run",
     "typecheck": "tsc --noEmit",
     "install:browsers": "playwright install chromium firefox webkit",
-    "test:add-employee": "cucumber-js --tags \"@addEmployee\"",
-    "test:validation": "cucumber-js --tags \"@addEmployee and @validation\"",
-    "test:employee-id": "cucumber-js --tags \"@addEmployee and @employee-id\"",
-    "test:login-details": "cucumber-js --tags \"@login-details\"",
-    "test:photo": "cucumber-js --tags \"@photo\"",
-    "test:ui": "cucumber-js --tags \"@ui\"",
-    "test:positive": "cucumber-js --tags \"@addEmployee and @positive\"",
-    "test:boundary": "cucumber-js --tags \"@addEmployee and @boundary\"",
-    "test:personal-details": "cucumber-js --tags \"@personalDetails\"",
-    "test:employee-list": "cucumber-js --tags \"@employeeList\"",
     "report": "tsx scripts/run-report.ts"
   },
   "devDependencies": {

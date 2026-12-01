@@ -12,7 +12,7 @@ on:
       screen:
         description: Screen
         type: choice
-        options: [ all, login, add-employee, personal-details, employee-list ]
+        options: [ all, smoke, login, add-employee, personal-details, employee-list ]
         default: all
 jobs:
   test:
@@ -24,7 +24,7 @@ jobs:
       matrix:
         screen: ${{ fromJSON(inputs.screen && inputs.screen != 'all' && format('["{0}"]', inputs.screen) || '["login","add-employee","personal-details","employee-list"]') }}
     env:
-      FEATURES: features/${{ matrix.screen }}/**/*.feature
+      FEATURES: ${{ matrix.screen == 'smoke' && 'features/**/*.feature' || format('features/{0}/**/*.feature', matrix.screen) }}
       TRACE_ON_FAILURE: 'true'
       BASE_URL: https://opensource-demo.orangehrmlive.com
       BROWSER: chromium
@@ -43,7 +43,7 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Run Cucumber scenarios
-        run: npm test
+        run: npm test -- ${{ matrix.screen == 'smoke' && '--tags @smoke' || '' }}
       - uses: actions/upload-artifact@v4
         if: ${{ always() }}
         with:
