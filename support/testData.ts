@@ -26,3 +26,18 @@ export const testEmployees: Record<string, TestEmployee> = {
     '56421': { firstName: 'Shii', lastName: 'Yorukawa', past: true },
     '56422': { firstName: 'Shii', lastName: 'Mochi' }
 };
+
+const workerIndex = Number(process.env.CUCUMBER_WORKER_ID ?? 0);
+const workerIds = ['56412', '56413', '56414', '56415', 'AB1234'];
+
+export function workerId(id: string) {
+    const trimmed = id.trim();
+    const key = trimmed.toUpperCase();
+    if (workerIndex === 0 || !workerIds.includes(key)) return id;
+    const shifted = key.startsWith('AB') ? 'AB' + (Number(key.slice(2)) + workerIndex) : String(Number(key) + 100 * workerIndex);
+    return id.replace(trimmed, trimmed === key ? shifted : shifted.toLowerCase());
+}
+
+export function baseId(id: string) {
+    return workerIds.find((key) => workerId(key) === id) ?? id;
+}

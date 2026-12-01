@@ -10,6 +10,7 @@ const API = '/web/index.php/api/v2';
 let session: Promise<APIRequestContext> | undefined;
 const sharedEmployees = new Map<string, Promise<number>>();
 const scenarioEmployees: number[] = [];
+const createdEmployees: number[] = [];
 
 async function login() {
     const context = await request.newContext({ baseURL: config.baseUrl });
@@ -81,10 +82,11 @@ export async function deleteEmployeeId(employeeId: string) {
 }
 
 export async function ensureSimpleEmployee(employeeId: string, firstName: string, lastName: string): Promise<number> {
-    return (
-        (await empNumberOf(employeeId)) ??
-        (await call('POST', '/pim/employees', { firstName, middleName: '', lastName, employeeId })).empNumber
-    );
+    const existing = await empNumberOf(employeeId);
+    if (existing) return existing;
+    const { empNumber } = await call('POST', '/pim/employees', { firstName, middleName: '', lastName, employeeId });
+    createdEmployees.push(empNumber);
+    return empNumber;
 }
 
 export async function deleteUsername(username: string) {
@@ -189,7 +191,10 @@ AfterAll(async function () {
     if (!session) return;
     try {
         const created = await Promise.allSettled([...sharedEmployees.values()]);
-        await deleteEmployees(created.flatMap((result) => (result.status === 'fulfilled' ? [result.value] : [])));
+        await deleteEmployees([
+            ...createdEmployees,
+            ...created.flatMap((result) => (result.status === 'fulfilled' ? [result.value] : []))
+        ]);
     } catch (error) {
         console.warn('Could not delete the Employee List test data:', (error as Error).message);
     } finally {

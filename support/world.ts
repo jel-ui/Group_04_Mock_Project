@@ -8,7 +8,7 @@ import { LoginPage } from '../pages/LoginPage';
 import { PersonalDetailsPage } from '../pages/PersonalDetailsPage';
 import { SystemUsersPage } from '../pages/SystemUsersPage';
 import { ensureSimpleEmployee } from './pimApi';
-import { testEmployees } from './testData';
+import { baseId, testEmployees, workerId } from './testData';
 
 export interface EmployeeRecord {
     firstName: string;
@@ -18,8 +18,9 @@ export interface EmployeeRecord {
 }
 
 export function ensureTestEmployee(employeeId: string) {
-    const employee = testEmployees[employeeId] ?? { firstName: 'Shii', lastName: employeeId };
-    return ensureSimpleEmployee(employeeId, employee.firstName, employee.lastName);
+    const id = workerId(employeeId);
+    const employee = testEmployees[baseId(id)] ?? { firstName: 'Shii', lastName: id };
+    return ensureSimpleEmployee(id, employee.firstName, employee.lastName);
 }
 
 export class CustomWorld extends World {
@@ -54,7 +55,8 @@ export class CustomWorld extends World {
         this.personalDetailsPage = new PersonalDetailsPage(page);
     }
 
-    async openPersonalDetails(employeeId: string) {
+    async openPersonalDetails(baseEmployeeId: string) {
+        const employeeId = workerId(baseEmployeeId);
         const empNumber = await ensureTestEmployee(employeeId);
         await this.personalDetailsPage.open(empNumber, employeeId);
         this.employeeId = employeeId;

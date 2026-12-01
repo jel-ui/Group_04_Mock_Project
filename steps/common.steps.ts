@@ -1,4 +1,5 @@
 import { After, Then, When } from '@cucumber/cucumber';
+import { workerId } from '../support/testData';
 import { CustomWorld } from '../support/world';
 import { expect } from '@playwright/test';
 import { PersonalDetailsPage } from '../pages/PersonalDetailsPage';
@@ -18,6 +19,7 @@ Then('the {string} field shows the {string} error', async function (
 });
 
 Then('the {string} field has the value {string}', async function (this: CustomWorld, label: string, value: string) {
+    value = workerId(value);
     if (!this.employeeId) return this.addEmployeePage.expectFieldValue(label, value);
     await this.personalDetailsPage.expectFieldValue(label, value);
 });
@@ -25,6 +27,7 @@ Then('the {string} field has the value {string}', async function (this: CustomWo
 // Ghi lại Employee Id gốc để After hook trả lại sau scenario,
 // vì step mở Personal Details tìm nhân viên test theo Employee Id.
 When('I change the Employee Id to {string}', async function (this: CustomWorld, employeeId: string) {
+    employeeId = workerId(employeeId);
     if (!this.employeeId) {
         await this.addEmployeePage.employeeIdInput().fill(employeeId);
         if (this.employeeUnderTest) this.employeeUnderTest.employeeId = employeeId;

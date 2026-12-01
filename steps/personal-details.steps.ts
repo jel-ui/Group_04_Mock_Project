@@ -1,4 +1,5 @@
 import { DataTable, Given, Then, When } from '@cucumber/cucumber';
+import { workerId } from '../support/testData';
 import { CustomWorld, ensureTestEmployee } from '../support/world';
 import { expect, type Page } from '@playwright/test';
 import path from 'node:path';
@@ -75,8 +76,8 @@ Given('employee {string} exists', async function (otherEmployeeId: string) {
 });
 
 Then('the Employee Id {string} is kept after reloading the page', async function (this: CustomWorld, employeeId: string) {
-    this.employeeId = employeeId;
-    await this.personalDetailsPage.reload(employeeId);
+    this.employeeId = workerId(employeeId);
+    await this.personalDetailsPage.reload(this.employeeId);
 });
 
 // ---------- Save thất bại (ED_102) ----------
@@ -94,7 +95,7 @@ Given('the {string} dropdown is saved as {string}', async function (this: Custom
 // ---------- Other Id, Driver's License Number ----------
 
 When('I enter {string} in the {string} field', async function (this: CustomWorld, value: string, label: string) {
-    await this.personalDetailsPage.fillField(label, value);
+    await this.personalDetailsPage.fillField(label, workerId(value));
 });
 
 When('I enter {int} {string} characters in the {string} field', async function (
@@ -125,7 +126,7 @@ Given('employee {string} has {string} saved as {string}', async function (
     const employeeId = this.currentEmployeeId();
 
     await this.openPersonalDetails(otherEmployeeId);
-    await this.personalDetailsPage.fillField(label, value);
+    await this.personalDetailsPage.fillField(label, workerId(value));
     await this.personalDetailsPage.clickSave();
     await this.personalDetailsPage.expectToast('Successfully Updated');
 
@@ -449,7 +450,7 @@ Then('there is exactly one employee with Employee Id {string}', async function (
     this: CustomWorld,
     employeeId: string
 ) {
-    expect(await this.employeeListPage.countEmployeesWithId(employeeId)).toBe(1);
+    expect(await this.employeeListPage.countEmployeesWithId(workerId(employeeId))).toBe(1);
 });
 
 When('I log out from a second browser tab', async function (this: CustomWorld) {
