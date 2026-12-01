@@ -8,7 +8,6 @@ import { LoginPage } from '../pages/LoginPage';
 import { PersonalDetailsPage } from '../pages/PersonalDetailsPage';
 import { SystemUsersPage } from '../pages/SystemUsersPage';
 import { ensureSimpleEmployee } from './pimApi';
-import { openUrl } from './session';
 import { testEmployees } from './testData';
 
 export interface EmployeeRecord {
@@ -57,8 +56,7 @@ export class CustomWorld extends World {
 
     async openPersonalDetails(employeeId: string) {
         const empNumber = await ensureTestEmployee(employeeId);
-        await openUrl(this.page, `/web/index.php/pim/viewPersonalDetails/empNumber/${empNumber}`);
-        await this.personalDetailsPage.expectVisible(employeeId);
+        await this.personalDetailsPage.open(empNumber, employeeId);
         this.employeeId = employeeId;
         this.empNumber = empNumber;
     }

@@ -1,5 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 import { PAGE_LOAD_TIMEOUT, waitForPageLoad } from '../support/pageLoad';
+import { openUrl } from '../support/session';
 
 // Tên field trên màn hình -> thuộc tính name của input họ tên.
 const NAME_INPUTS: Record<string, string> = {
@@ -77,6 +78,18 @@ export class PersonalDetailsPage {
     }
 
     // ---------- Thao tác ----------
+
+    async open(empNumber: number, employeeId: string) {
+        const loaded = this.page.waitForResponse(
+            (response) =>
+                response.request().method() === 'GET' &&
+                response.url().split('?')[0].endsWith(`/pim/employees/${empNumber}/personal-details`),
+            { timeout: PAGE_LOAD_TIMEOUT }
+        );
+        await openUrl(this.page, `/web/index.php/pim/viewPersonalDetails/empNumber/${empNumber}`);
+        await loaded;
+        await this.expectVisible(employeeId);
+    }
 
     async expectVisible(employeeId: string) {
         await waitForPageLoad(this.page, /\/pim\/viewPersonalDetails\/empNumber\/\d+$/, 'Personal Details');
