@@ -76,13 +76,17 @@ export class PersonalDetailsPage {
 
     // ---------- Thao tác ----------
 
-    async open(empNumber: number, employeeId: string) {
-        const loaded = this.page.waitForResponse(
+    private detailsLoaded(empNumber: number | string) {
+        return this.page.waitForResponse(
             (response) =>
                 response.request().method() === 'GET' &&
                 response.url().split('?')[0].endsWith(`/pim/employees/${empNumber}/personal-details`),
             { timeout: PAGE_LOAD_TIMEOUT }
         );
+    }
+
+    async open(empNumber: number, employeeId: string) {
+        const loaded = this.detailsLoaded(empNumber);
         await openUrl(this.page, `/web/index.php/pim/viewPersonalDetails/empNumber/${empNumber}`);
         await loaded;
         await this.expectVisible(employeeId);
@@ -96,7 +100,9 @@ export class PersonalDetailsPage {
     }
 
     async reload(employeeId: string) {
+        const loaded = this.detailsLoaded(this.page.url().match(/empNumber\/(\d+)/)?.[1] ?? '');
         await this.page.reload();
+        await loaded;
         await this.expectVisible(employeeId);
     }
 
