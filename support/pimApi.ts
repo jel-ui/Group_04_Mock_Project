@@ -20,9 +20,20 @@ async function login() {
     return context;
 }
 
-async function call(method: string, path: string, data?: object) {
+async function send(method: string, path: string, data?: object) {
     session ??= login();
-    const response = await (await session).fetch(API + path, { method, data });
+    const current = session;
+    const response = await (await current).fetch(API + path, { method, data });
+    if (response.status() !== 401) return response;
+    if (session === current) {
+        session = login();
+        current.then((context) => context.dispose()).catch(() => undefined);
+    }
+    return (await session).fetch(API + path, { method, data });
+}
+
+async function call(method: string, path: string, data?: object) {
+    const response = await send(method, path, data);
     if (!response.ok()) throw new Error(`[API] ${method} ${path}: HTTP ${response.status()} ${(await response.text()).slice(0, 200)}`);
     return (await response.json()).data;
 }
@@ -85,8 +96,7 @@ async function createEmployee(employeeId: string) {
 }
 
 async function exists(empNumber: number) {
-    session ??= login();
-    return (await (await session).get(`${API}/pim/employees/${empNumber}`)).ok();
+    return (await send('GET', `/pim/employees/${empNumber}`)).ok();
 }
 
 export async function ensureEmployee(employeeId: string): Promise<number> {
