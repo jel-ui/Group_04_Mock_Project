@@ -15,11 +15,11 @@ Framework kiểm thử UI cho OrangeHRM dùng Cucumber (Gherkin) + Playwright + 
   - `employee-list/`: `employee-list`.
 - steps/: step definitions (`*.steps.ts`).
   - `login.steps.ts`: các bước đăng nhập.
-  - `employee.steps.ts`, `add-employee.steps.ts`, `login-details.steps.ts`, `profile-photo.steps.ts`, `employee-navigation.steps.ts`, `system-users.steps.ts`: Add Employee.
-  - `personal-details.steps.ts`, `name-employee-id.steps.ts`, `other-details.steps.ts`, `personal-assets.steps.ts`, `employee-state.steps.ts`: Personal Details.
+  - `add-employee.steps.ts`: Add Employee.
+  - `personal-details.steps.ts`: Personal Details.
   - `employee-list.steps.ts`: Employee List.
-  - Các step có ở cả hai màn (`the "..." field shows the "..." error`, `the "..." field has the value "..."`, `I change the Employee Id to "..."`) chỉ định nghĩa một lần: đã mở Personal Details thì kiểm tra trên Personal Details, chưa thì trên form Add Employee.
-- pages/: Page Objects (`LoginPage`, `DashboardPage`, `EmployeeListPage`, `AddEmployeePage`, `SystemUsersPage`, `PersonalDetailsPage`, `PersonalAssetsPage`, `EmployeeJobPage`).
+  - `common.steps.ts`: các step có ở nhiều màn (`the "..." field shows the "..." error`, `the "..." field has the value "..."`, `I change the Employee Id to "..."`, `the message "..." is shown/displayed`), định nghĩa một lần: đã mở Personal Details thì kiểm tra trên Personal Details, chưa thì trên form Add Employee.
+- pages/: Page Objects (`LoginPage`, `DashboardPage`, `EmployeeListPage`, `AddEmployeePage`, `SystemUsersPage`, `PersonalDetailsPage`, `PersonalAssetsPage`, `EmployeeJobPage`) và `Form.ts` (hàm dùng chung: field, dropdown, toast).
 - support/
   - `config.ts`: đọc URL, browser, headless, tài khoản từ biến môi trường.
   - `world.ts`: CustomWorld, khởi tạo các Page Object, mở Personal Details theo Employee Id.

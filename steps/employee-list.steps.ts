@@ -250,10 +250,6 @@ Then('the page displays the message {string}', async function (this: CustomWorld
     await expect(this.page.getByText(message, { exact: true }).first()).toBeVisible();
 });
 
-Then('the message {string} is displayed', async function (this: CustomWorld, message: string) {
-    await expect(this.page.locator('.oxd-toast').filter({ hasText: message })).toBeVisible({ timeout: PAGE_LOAD_TIMEOUT });
-});
-
 Then('the employee save success message is displayed', async function (this: CustomWorld) {
     await this.addEmployeePage.expectSuccessToast();
 });

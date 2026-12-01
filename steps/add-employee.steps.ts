@@ -1,8 +1,61 @@
 import { DataTable, Given, Then, When } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
+import { openContext } from '../support/hooks';
+import { openUrl } from '../support/session';
+import { CustomWorld } from '../support/world';
 import { deleteEmployeeId, deleteUsername, empNumberOf, ensureSimpleEmployee } from '../support/pimApi';
 import { randomEmployeeId } from '../support/testData';
-import { CustomWorld } from '../support/world';
+import { DashboardPage } from '../pages/DashboardPage';
+import { LoginPage } from '../pages/LoginPage';
+import { config } from '../support/config';
+
+Given('I am logged in and on the Add Employee page', async function (this: CustomWorld) {
+    await openUrl(this.page, '/web/index.php/pim/addEmployee');
+    await this.addEmployeePage.expectVisible();
+});
+
+When('I open PIM > Add Employee', async function (this: CustomWorld) {
+    await this.dashboardPage.openPIM();
+    await this.addEmployeePage.openFromPimMenu();
+});
+
+Then('the Add Employee page is visible', async function (this: CustomWorld) {
+    await this.addEmployeePage.expectVisible();
+});
+
+// ---------- Tab PIM (AE_001) ----------
+
+When('I open the PIM menu', async function (this: CustomWorld) {
+    await this.dashboardPage.openPIM();
+});
+
+When('I open the PIM tab {string}', async function (this: CustomWorld, tabName: string) {
+    await this.dashboardPage.openPimTab(tabName);
+});
+
+Then('the PIM tab {string} is selected and shows the {string} heading', async function (
+    this: CustomWorld,
+    tabName: string,
+    heading: string
+) {
+    await this.dashboardPage.expectPimTabSelected(tabName, heading);
+});
+
+// ---------- Chưa đăng nhập (AE_065) ----------
+
+When('I open the Add Employee page URL without signing in', async function (this: CustomWorld) {
+    await openContext(this, false);
+    await this.addEmployeePage.openUrl();
+});
+
+Then('the OrangeHRM login page is shown', async function (this: CustomWorld) {
+    await expect(this.page).toHaveURL(/\/auth\/login$/);
+    await this.loginPage.expectVisible();
+});
+
+Then('the Add Employee form is not shown', async function (this: CustomWorld) {
+    await this.addEmployeePage.expectFormHidden();
+});
 
 When('I save the employee', async function (this: CustomWorld) {
     await this.addEmployeePage.saveButton().click();
@@ -197,4 +250,119 @@ Then('the password hint mentions {string}', async function (this: CustomWorld, t
 
 Then('the profile heading is {string}', async function (this: CustomWorld, name: string) {
     await this.addEmployeePage.expectProfileHeading(name);
+});
+
+When('I cancel the employee form', async function (this: CustomWorld) {
+    await this.addEmployeePage.cancelButton().click();
+});
+
+When('I double-click Save', async function (this: CustomWorld) {
+    await this.addEmployeePage.saveButton().dblclick({ delay: 50 });
+});
+
+Then('the Employee List has {int} record(s) for the employee under test', async function (
+    this: CustomWorld,
+    expectedCount: number
+) {
+    const employeeId = this.employeeUnderTest?.employeeId;
+    if (!employeeId) throw new Error('Employee Id was not captured before checking the Employee List.');
+
+    if (expectedCount === 0) {
+        await this.employeeListPage.expectVisible();
+    } else {
+        await this.employeeListPage.open();
+    }
+    await this.employeeListPage.searchByEmployeeId(employeeId);
+    await this.employeeListPage.expectEmployeeCount(employeeId, expectedCount);
+});
+Then('the employee is found in Employee List by Employee Name {string}', async function (this: CustomWorld, searchName: string) {
+    const employee = this.employeeUnderTest;
+    if (!employee) throw new Error('Employee details were not captured before checking the Employee List.');
+    await this.employeeListPage.open();
+    await this.employeeListPage.searchByEmployeeName(searchName);
+    await this.employeeListPage.expectEmployeeVisibleByName(employee.firstName, employee.middleName, employee.lastName);
+});
+
+Then('the employee is absent from Employee List when searched by Employee Name {string}', async function (this: CustomWorld, searchName: string) {
+    await this.employeeListPage.open();
+    await this.employeeListPage.searchByEmployeeNameWithoutSelection(searchName);
+    await this.employeeListPage.expectNoEmployeeNameMatch(searchName);
+});
+
+When('I turn off Create Login Details', async function (this: CustomWorld) {
+    await this.addEmployeePage.turnOffCreateLoginDetails();
+});
+
+Then('the Login Details fields are hidden', async function (this: CustomWorld) {
+    await this.addEmployeePage.expectCreateLoginDetailsOff();
+});
+
+Then('the created employee account login result is {string}', async function (
+    this: CustomWorld,
+    expectedResult: string
+) {
+    const credentials = this.createdLoginDetails;
+    if (!credentials) throw new Error('Login details were not captured before account verification.');
+
+    const browser = this.context.browser();
+    if (!browser) throw new Error('Could not access the browser to verify the employee account.');
+
+    const verificationContext = await browser.newContext({ baseURL: config.baseUrl });
+    try {
+        const page = await verificationContext.newPage();
+        const loginPage = new LoginPage(page);
+        await loginPage.open();
+        await loginPage.login(credentials.username, credentials.password);
+
+        if (expectedResult === 'signed in') {
+            const dashboardPage = new DashboardPage(page);
+            await dashboardPage.expectVisible();
+            if (this.employeeUnderTest) {
+                await dashboardPage.expectUserName(
+                    `${this.employeeUnderTest.firstName} ${this.employeeUnderTest.lastName}`
+                );
+            }
+            return;
+        }
+        if (expectedResult === 'not signed in') {
+            await loginPage.expectBlocked();
+            return;
+        }
+        await loginPage.expectErrorMessage(expectedResult);
+        await expect(page).toHaveURL(/\/auth\/login$/);
+    } finally {
+        await verificationContext.close();
+    }
+});
+
+Then('the user account {string} is absent in User Management', async function (
+    this: CustomWorld,
+    username: string
+) {
+    await this.systemUsersPage.open();
+    await this.systemUsersPage.searchByUsername(username);
+    await this.systemUsersPage.expectUserAbsent(username);
+});
+
+When('I upload a profile photo if provided {string}', async function (this: CustomWorld, fileName: string) {
+    if (fileName !== 'NONE') await this.addEmployeePage.uploadPhoto(fileName);
+});
+
+Then('the profile photo preview is {string} for {string}', async function (this: CustomWorld, state: string, fileName: string) {
+    await this.addEmployeePage.expectPhotoPreviewState(state, fileName);
+});
+
+Then('the saved employee photo is shown', async function (this: CustomWorld) {
+    await this.addEmployeePage.expectSavedProfilePhotoShown();
+});
+
+// Kiểm tra Status của tài khoản ở Admin > User Management (AE_054, AE_055, AE_049).
+Then('the user {string} has status {string} in User Management', async function (
+    this: CustomWorld,
+    username: string,
+    status: string
+) {
+    await this.systemUsersPage.open();
+    await this.systemUsersPage.searchByUsername(username);
+    await this.systemUsersPage.expectUserStatus(username, status);
 });
