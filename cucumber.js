@@ -1,3 +1,5 @@
+require('dotenv').config({ quiet: true });
+
 const common = {
   // FEATURES=features/login/**/*.feature để chạy riêng một màn hình
   paths: [process.env.FEATURES || 'features/**/*.feature'],

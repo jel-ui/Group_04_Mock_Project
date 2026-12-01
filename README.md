@@ -23,7 +23,7 @@ Framework kiểm thử UI cho OrangeHRM dùng Cucumber (Gherkin) + Playwright + 
 - support/
   - `config.ts`: đọc URL, browser, headless, tài khoản từ biến môi trường.
   - `world.ts`: CustomWorld, khởi tạo các Page Object, mở Personal Details theo Employee Id.
-  - `hooks.ts`: mở/đóng browser, đăng nhập một lần rồi dùng lại phiên (`test-results/auth.json`), chụp ảnh cuối mỗi scenario.
+  - `hooks.ts`: mở/đóng browser, đăng nhập một lần rồi dùng lại phiên (`test-results/auth-<worker>.json`), chụp ảnh cuối mỗi scenario.
   - `session.ts`: đăng nhập bằng UI, mở trang theo URL (bị đẩy về Login thì đăng nhập lại).
   - `pageLoad.ts`: chờ trang load xong trước khi kiểm tra.
   - `testData.ts`: Employee Id ngẫu nhiên và nhân viên test của Personal Details, Employee List.
@@ -48,7 +48,8 @@ Tạo file `.env` từ mẫu rồi điền tài khoản:
 | BROWSER | chromium / firefox / webkit | chromium |
 | HEADLESS | true = chạy ẩn, false = mở trình duyệt | false (true trên CI) |
 | FEATURES | Chỉ chạy các file feature này, ví dụ `features/login/**/*.feature` | tất cả |
-| STEP_TIMEOUT, ACTION_TIMEOUT, NAVIGATION_TIMEOUT, PAGE_LOAD_TIMEOUT | Thời gian chờ (ms) | 120000, 30000, 60000, 60000 |
+| WORKERS | Số worker chạy song song (CI: 3 cho Add Employee và Personal Details, 1 cho Login và Employee List) | 1 |
+| STEP_TIMEOUT, ACTION_TIMEOUT, NAVIGATION_TIMEOUT, PAGE_LOAD_TIMEOUT | Thời gian chờ (ms) | 90000, 30000, 60000, 60000 |
 | TRACE_ON_FAILURE | true = lưu trace của scenario fail vào `test-results/traces` | false (true trên CI) |
 
 ## Quản lý thông tin đăng nhập
@@ -135,7 +136,9 @@ Test case không ghi Employee Id thì giữ Id gợi ý, nhưng trước khi nh�
 
 Trong `personal-details.feature`, các khu vực được nhóm bằng `Rule`: Employee Name/Id, Other Id, License, Nationality/Marital Status, Date of Birth, Gender/Attachments và trạng thái lưu/truy cập.
 
-- Mỗi `Rule` bắt đầu bằng `Given I am logged in and on the Personal Details page of employee "..."` với nhân viên test `56412`, `56414` hoặc `56415` (khai báo trong `support/testData.ts`). Nhân viên bị xoá trên demo sẽ được tạo lại.
+- Mỗi `Rule` bắt đầu bằng `Given I am logged in and on the Personal Details page of employee "..."` với nhân viên test `56412`, `56414` hoặc `56415` (khai báo trong `support/testData.ts`). Nhân viên bị xoá trên demo sẽ được tạo lại bằng API.
+- Khi chạy song song, mỗi worker dùng bộ nhân viên riêng: worker 1 giữ Id gốc, worker sau cộng 100 (`56412` → `56512`, `56612`; `AB1234` → `AB1235`, `AB1236`). Nhân viên do worker tạo mới sẽ bị xoá khi chạy xong.
+- `login-details.feature` và `employee-id.feature` dùng chung Username/Employee Id cố định nên các scenario trong mỗi file không chạy cùng lúc với nhau.
 - ED_02 tạo nhân viên mới với Employee Id tự sinh.
 - ED_58 và ED_66 cần dữ liệu của nhân viên phụ để kiểm tra giá trị định danh trùng.
 - Data ngày trong feature theo định dạng testcase `yyyy-dd-mm`; `PersonalDetailsPage` đổi sang định dạng đang cấu hình trên OrangeHRM khi nhập và kiểm tra.

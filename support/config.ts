@@ -40,7 +40,7 @@ export const config = {
     baseUrl: (process.env.BASE_URL?.trim() || 'https://opensource-demo.orangehrmlive.com').replace(/\/+$/, ''),
     browser: browserName(),
     headless: headless(),
-    stepTimeout: milliseconds('STEP_TIMEOUT', 120_000),
+    stepTimeout: milliseconds('STEP_TIMEOUT', 90_000),
     actionTimeout: milliseconds('ACTION_TIMEOUT', 30_000),
     navigationTimeout: milliseconds('NAVIGATION_TIMEOUT', 60_000),
     pageLoadTimeout: milliseconds('PAGE_LOAD_TIMEOUT', 60_000),
