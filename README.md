@@ -19,14 +19,14 @@ Framework kiểm thử UI cho OrangeHRM dùng Cucumber (Gherkin) + Playwright + 
   - `personal-details.steps.ts`, `name-employee-id.steps.ts`, `other-details.steps.ts`, `personal-assets.steps.ts`, `employee-state.steps.ts`: Personal Details.
   - `employee-list.steps.ts`: Employee List.
   - Các step có ở cả hai màn (`the "..." field shows the "..." error`, `the "..." field has the value "..."`, `I change the Employee Id to "..."`) chỉ định nghĩa một lần: đã mở Personal Details thì kiểm tra trên Personal Details, chưa thì trên form Add Employee.
-- pages/: Page Objects (`LoginPage`, `DashboardPage`, `EmployeeListPage`, `AddEmployeePage`, `SystemUsersPage`, `PersonalDetailsPage`, `PersonalAssetsPage`, `EmployeeJobPage`, `ReportToPage`).
+- pages/: Page Objects (`LoginPage`, `DashboardPage`, `EmployeeListPage`, `AddEmployeePage`, `SystemUsersPage`, `PersonalDetailsPage`, `PersonalAssetsPage`, `EmployeeJobPage`).
 - support/
   - `config.ts`: đọc URL, browser, headless, tài khoản từ biến môi trường.
   - `world.ts`: CustomWorld, khởi tạo các Page Object, mở Personal Details theo Employee Id.
   - `hooks.ts`: mở/đóng browser, chụp ảnh cuối mỗi scenario, ghi Test Case ID (`AE_...`, `ED_...`) vào report.
   - `pageLoad.ts`: chờ trang load xong trước khi kiểm tra.
   - `testData.ts`: Employee Id ngẫu nhiên và nhân viên test của Personal Details, Employee List.
-  - `employeeListData.ts`: tạo nhân viên test bằng UI cho các scenario `@employee-list-data` và xoá khi chạy xong.
+  - `pimApi.ts`: tạo và xoá nhân viên test của Employee List bằng API.
 - test-data/: `photos/` (Add Employee), `attachments/` và `profile-pictures/` (Personal Details).
 - test-results/: báo cáo HTML sau khi chạy.
 
@@ -166,12 +166,13 @@ Tag `@personalDetails` lọc toàn bộ testcase của màn này; có thể lọ
 | --- | --- |
 | `employee-list/employee-list.feature` | Employee List, EL_001–EL_064 theo workbook Sprint 3 mới nhất |
 
-Tag `@employeeList` chạy toàn bộ testcase màn Employee List; có thể lọc theo chức năng bằng `@employee-name`, `@employee-id`, `@employment-status`, `@include`, `@supervisor-name`, `@job-title`, hoặc theo ID như `@EL_026`.
+Tag `@employeeList` chạy toàn bộ testcase màn Employee List. Trong feature chỉ dùng thêm `@positive`, `@boundary` và `@known-defect` (EL_047).
 
-- Test data được khai báo trong `support/testData.ts`; hook ở `support/employeeListData.ts` tạo và dọn các employee test bằng giao diện OrangeHRM.
-- Nhân viên `12345` Joseph Evans dùng cho tìm kiếm theo tên và Employee Id; `56420` Shii Hoshino có Employment Status Full-Time Permanent; `56422` Shii Senpai là Supervisor của `56423` Shii Kouhai.
-- Các scenario cần nhân viên đã nghỉ việc gắn tag `@employee-list-past-data`; hook tạo `56421` trước scenario và xóa sau scenario.
-- EL_020 theo workbook yêu cầu môi trường không có nhân viên đã nghỉ việc ngoài dữ liệu test. Nếu tenant có sẵn nhân viên đã nghỉ, kết quả testcase sẽ khác expected.
-- EL_011 nhập 2 triệu ký tự và được gắn `@slow`.
-- EL_037–EL_064 bổ sung lọc Job Title/Sub Unit, cập nhật Job tab, Reset, thêm/sửa/xóa nhân viên và sắp xếp 7 cột. Các fixture dùng Employee Id 56420–56430, được tạo bằng UI và dọn ở hook. EL_048 xóa riêng nhân viên mới sau scenario.
+- Scenario cần dữ liệu có bước `Given the test employee "..." exists` (tạo một lần cho cả lượt chạy) hoặc `Given a new test employee "..."` (tạo mới cho riêng scenario, xoá sau scenario). Dữ liệu tạo bằng API, phần cần kiểm tra vẫn thao tác trên giao diện.
+- Nhân viên test khai báo trong `support/testData.ts`: `12345` Joseph Evans (Full-Time Permanent, Account Assistant, Development), `56420` Shii Kouhai (QA Engineer, Quality Assurance, Supervisor là Joseph Evans), `56421` Shii Yorukawa (đã nghỉ việc), `56422` Shii Mochi (dùng cho sửa Job tab, sửa và xoá nhân viên).
+- EL_014, EL_020: demo dùng chung luôn có người dùng Freelance hoặc đã nghỉ việc nên lọc thêm Employee Id `12345`, kết quả phải là No Records Found.
+- EL_029: để trống Supervisor Name là nhập dấu cách, danh sách gợi ý hiện No Records Found.
+- EL_011 (2 triệu ký tự) không tự động hoá.
+- EL_048 tạo Truong Nhut bằng UI, xoá bằng API ngay sau scenario.
+- EL_051–EL_064 kiểm tra thứ tự sắp xếp trên trang đầu của kết quả.
 - Workbook có một khác biệt phạm vi: các case EL_038–EL_039 và EL_044–EL_045 yêu cầu sửa Job tab, EL_048 yêu cầu Add Employee; BA Sprint 3 ghi các thao tác này ngoài phạm vi. Project đang theo các testcase Automatable trong workbook mới nhất.
