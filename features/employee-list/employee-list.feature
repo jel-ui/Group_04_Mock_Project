@@ -153,7 +153,7 @@ Feature: Employee List
   Scenario: EL_021 - Show both current and past employees
     When I select "Current and Past Employees" in the "Include" filter
     And I click Search
-    Then the Records Found count is greater than zero
+    Then the Records Found count is greater than the number of "Current Employees Only" employees in PIM
     And the results include employee "56421"
 
   @include @positive @employee-list-data @employee-list-past-data @EL_022
