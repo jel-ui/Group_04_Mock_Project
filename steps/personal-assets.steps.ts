@@ -99,10 +99,6 @@ Then('the attachment with comment {string} is not displayed', async function (th
     await new PersonalAssetsPage(this.page).expectNoAttachmentWithComment(comment);
 });
 
-When('I select the attachment with comment {string}', async function (this: CustomWorld, comment: string) {
-    await new PersonalAssetsPage(this.page).selectAttachmentWithComment(comment);
-});
-
 When('I select all attachments', async function (this: CustomWorld) {
     await new PersonalAssetsPage(this.page).selectAllAttachments();
 });
@@ -138,10 +134,6 @@ Then('the Attachments form is closed', async function (this: CustomWorld) {
 Then('the attachment list has the same number of records as before adding', async function (this: CustomWorld) {
     const previousCount = Number(this.scenarioData['attachment-count-before']);
     await new PersonalAssetsPage(this.page).expectAttachmentListCount(previousCount);
-});
-
-Then('the Attachments section remains available', async function (this: CustomWorld) {
-    await new PersonalAssetsPage(this.page).expectAttachmentSectionAvailable();
 });
 
 When('I enter {int} spaces as the attachment comment', async function (this: CustomWorld, count: number) {

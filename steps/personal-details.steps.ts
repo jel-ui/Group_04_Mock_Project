@@ -8,10 +8,6 @@ Given('I am logged in and on the Personal Details page of employee {string}', as
     await this.openPersonalDetails(employeeId);
 });
 
-When('I open the Personal Details page of employee {string}', async function (this: CustomWorld, employeeId: string) {
-    await this.openPersonalDetails(employeeId);
-});
-
 When('I save the personal details', async function (this: CustomWorld) {
     await this.personalDetailsPage.clickSave();
 });

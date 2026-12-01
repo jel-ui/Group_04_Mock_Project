@@ -231,10 +231,6 @@ export class PersonalAssetsPage {
         await expect(this.rowsWithComment(comment)).toContainText(fileName, { timeout: PAGE_LOAD_TIMEOUT });
     }
 
-    async selectAttachmentWithComment(comment: string) {
-        await this.rowsWithComment(comment).first().locator('.oxd-checkbox-wrapper').click();
-    }
-
     async selectAllAttachments() {
         const rows = this.attachmentRows();
         const count = await rows.count();
@@ -271,9 +267,5 @@ export class PersonalAssetsPage {
 
     async expectAttachmentFormClosed() {
         await expect(this.addAttachmentHeading()).toHaveCount(0);
-    }
-
-    async expectAttachmentSectionAvailable() {
-        await expect(this.attachmentSection()).toBeVisible();
     }
 }
