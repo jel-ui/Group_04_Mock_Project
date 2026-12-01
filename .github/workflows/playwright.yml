@@ -68,7 +68,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: |
+          for attempt in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            sleep 15
+          done
+          npx playwright install chromium
       - name: Run Cucumber scenarios
         run: npm test -- ${{ matrix.screen == 'smoke' && '--tags @smoke' || '' }}
       - uses: actions/upload-artifact@v4
