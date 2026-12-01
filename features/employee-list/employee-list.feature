@@ -1,4 +1,3 @@
-@employeeList
 Feature: Employee List
 
   Background:
@@ -55,7 +54,7 @@ Feature: Employee List
     And I click Search
     Then the Records Found label shows "No Records Found"
 
-  @positive
+  @positive @smoke
   Scenario: EL_008 - Search by an existing Employee Id
     Given the test employee "56419" exists
     When I enter "56419" in the "Employee Id" filter
