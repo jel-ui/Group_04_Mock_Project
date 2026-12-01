@@ -36,14 +36,22 @@ export async function useOwnSession(world: CustomWorld) {
     await world.page.goto(url);
 }
 
-BeforeAll({ timeout: 120_000 }, async function () {
+BeforeAll({ timeout: 300_000 }, async function () {
     browser = await launchBrowser();
-    const context = await browser.newContext({ baseURL: config.baseUrl });
-    try {
-        await logIn(await context.newPage());
-        await context.storageState({ path: AUTH_FILE });
-    } finally {
-        await context.close();
+    for (let attempt = 1; ; attempt++) {
+        const context = await browser.newContext({ baseURL: config.baseUrl });
+        try {
+            const page = await context.newPage();
+            page.setDefaultTimeout(config.actionTimeout);
+            page.setDefaultNavigationTimeout(config.navigationTimeout);
+            await logIn(page);
+            await context.storageState({ path: AUTH_FILE });
+            return;
+        } catch (error) {
+            if (attempt === 3) throw error;
+        } finally {
+            await context.close();
+        }
     }
 });
 
