@@ -26,6 +26,7 @@ jobs:
     env:
       FEATURES: ${{ matrix.screen == 'smoke' && 'features/**/*.feature' || format('features/{0}/**/*.feature', matrix.screen) }}
       TRACE_ON_FAILURE: 'true'
+      WORKERS: ${{ (matrix.screen == 'add-employee' || matrix.screen == 'personal-details') && '3' || '1' }}
       BASE_URL: https://opensource-demo.orangehrmlive.com
       BROWSER: chromium
       HEADLESS: 'true'

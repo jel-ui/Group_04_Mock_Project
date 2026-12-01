@@ -1,4 +1,4 @@
-import { After, AfterAll, Before, BeforeAll, Status, setDefaultTimeout } from '@cucumber/cucumber';
+import { After, AfterAll, Before, BeforeAll, Status, setDefaultTimeout, setParallelCanAssign } from '@cucumber/cucumber';
 import { chromium, firefox, webkit, type Browser } from '@playwright/test';
 import { config } from './config';
 import { AUTH_FILE, logIn } from './session';
@@ -8,6 +8,14 @@ const browserTypes = { chromium, firefox, webkit };
 
 let browser: Browser | undefined;
 setDefaultTimeout(config.stepTimeout);
+
+const serialFeatures = ['login-details.feature', 'employee-id.feature'];
+const serialFeature = (uri: string) => serialFeatures.find((name) => uri.replace(/\\/g, '/').endsWith(name));
+
+setParallelCanAssign((pickle, running) => {
+    const feature = serialFeature(pickle.uri);
+    return !feature || !running.some((other) => serialFeature(other.uri) === feature);
+});
 
 export function launchBrowser() {
     return browserTypes[config.browser].launch({ headless: config.headless });

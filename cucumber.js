@@ -2,6 +2,7 @@ const common = {
   // FEATURES=features/login/**/*.feature để chạy riêng một màn hình
   paths: [process.env.FEATURES || 'features/**/*.feature'],
   retry: 1,
+  parallel: Number(process.env.WORKERS ?? 1),
   requireModule: ['tsx/cjs'],
   require: [
     'support/**/*.ts',

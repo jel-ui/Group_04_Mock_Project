@@ -3,7 +3,7 @@ import { LoginPage } from '../pages/LoginPage';
 import { config } from './config';
 import { PAGE_LOAD_TIMEOUT } from './pageLoad';
 
-export const AUTH_FILE = 'test-results/auth.json';
+export const AUTH_FILE = `test-results/auth-${process.env.CUCUMBER_WORKER_ID ?? 0}.json`;
 
 const isLoginUrl = (url: URL | string) => /\/auth\/login/.test(url.toString());
 
