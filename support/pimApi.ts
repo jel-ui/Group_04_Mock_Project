@@ -1,7 +1,9 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { After, AfterAll } from '@cucumber/cucumber';
 import { request, type APIRequestContext } from '@playwright/test';
 import { config } from './config';
-import { employeeListEmployees } from './testData';
+import { testEmployees } from './testData';
 
 const API = '/web/index.php/api/v2';
 
@@ -20,13 +22,21 @@ async function login() {
     return context;
 }
 
+function startSession() {
+    const started = login();
+    started.catch(() => {
+        if (session === started) session = undefined;
+    });
+    return started;
+}
+
 async function send(method: string, path: string, data?: object) {
-    session ??= login();
+    session ??= startSession();
     const current = session;
     const response = await (await current).fetch(API + path, { method, data });
     if (response.status() !== 401) return response;
     if (session === current) {
-        session = login();
+        session = startSession();
         current.then((context) => context.dispose()).catch(() => undefined);
     }
     return (await session).fetch(API + path, { method, data });
@@ -54,17 +64,64 @@ async function deleteEmployees(empNumbers: number[]) {
     if (empNumbers.length > 0) await call('DELETE', '/pim/employees', { ids: empNumbers });
 }
 
-export async function deleteEmployeeId(employeeId: string) {
+async function employeesWithId(employeeId: string) {
     const found: { empNumber: number; employeeId: string }[] = await call(
         'GET',
         `/pim/employees?limit=50&includeEmployees=currentAndPast&employeeId=${encodeURIComponent(employeeId)}`
     );
-    await deleteEmployees(found.filter((employee) => employee.employeeId === employeeId).map((employee) => employee.empNumber));
+    return found.filter((employee) => employee.employeeId === employeeId).map((employee) => employee.empNumber);
+}
+
+export async function empNumberOf(employeeId: string): Promise<number | undefined> {
+    return (await employeesWithId(employeeId))[0];
+}
+
+export async function deleteEmployeeId(employeeId: string) {
+    await deleteEmployees(await employeesWithId(employeeId));
+}
+
+export async function ensureSimpleEmployee(employeeId: string, firstName: string, lastName: string): Promise<number> {
+    return (
+        (await empNumberOf(employeeId)) ??
+        (await call('POST', '/pim/employees', { firstName, middleName: '', lastName, employeeId })).empNumber
+    );
+}
+
+export async function deleteUsername(username: string) {
+    const users: { id: number; userName: string }[] = await call(
+        'GET',
+        `/admin/users?limit=50&username=${encodeURIComponent(username)}`
+    );
+    const ids = users.filter((user) => user.userName.toLowerCase() === username.toLowerCase()).map((user) => user.id);
+    if (ids.length > 0) await call('DELETE', '/admin/users', { ids });
+}
+
+const attachmentsPath = (empNumber: number) => `/pim/employees/${empNumber}/screen/personal/attachments`;
+
+async function attachmentsMatching(empNumber: number, text: string) {
+    const items: { id: number; filename: string; description: string | null }[] = await call('GET', attachmentsPath(empNumber));
+    return items.filter((item) => item.filename.includes(text) || (item.description ?? '').includes(text)).map((item) => item.id);
+}
+
+export async function deleteAttachments(empNumber: number, text: string) {
+    const ids = await attachmentsMatching(empNumber, text);
+    if (ids.length > 0) await call('DELETE', attachmentsPath(empNumber), { ids });
+    return ids.length > 0;
+}
+
+export async function addAttachmentIfMissing(empNumber: number, filePath: string, description: string) {
+    if ((await attachmentsMatching(empNumber, description)).length > 0) return false;
+    const content = await readFile(filePath);
+    await call('POST', attachmentsPath(empNumber), {
+        description,
+        attachment: { name: path.basename(filePath), type: 'text/plain', size: content.length, base64: content.toString('base64') }
+    });
+    return true;
 }
 
 async function createEmployee(employeeId: string) {
-    const employee = employeeListEmployees[employeeId];
-    if (!employee) throw new Error(`Employee "${employeeId}" is not in employeeListEmployees (support/testData.ts).`);
+    const employee = testEmployees[employeeId];
+    if (!employee) throw new Error(`Employee "${employeeId}" is not in testEmployees (support/testData.ts).`);
     const supervisor = employee.supervisor ? await ensureEmployee(employee.supervisor) : undefined;
 
     await deleteEmployeeId(employeeId);
