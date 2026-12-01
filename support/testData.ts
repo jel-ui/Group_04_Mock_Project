@@ -27,8 +27,8 @@ export interface EmployeeListEmployee {
 }
 
 export const employeeListEmployees: Record<string, EmployeeListEmployee> = {
-    '12345': { firstName: 'Joseph', lastName: 'Evans', employmentStatus: 'Full-Time Permanent', jobTitle: 'Account Assistant', subUnit: 'Development' },
-    '56420': { firstName: 'Shii', lastName: 'Kouhai', jobTitle: 'QA Engineer', subUnit: 'Quality Assurance', supervisor: '12345' },
+    '56419': { firstName: 'Joseph', lastName: 'Evans', employmentStatus: 'Full-Time Permanent', jobTitle: 'Account Assistant', subUnit: 'Development' },
+    '56420': { firstName: 'Shii', lastName: 'Kouhai', jobTitle: 'QA Engineer', subUnit: 'Quality Assurance', supervisor: '56419' },
     '56421': { firstName: 'Shii', lastName: 'Yorukawa', past: true },
     '56422': { firstName: 'Shii', lastName: 'Mochi' }
 };

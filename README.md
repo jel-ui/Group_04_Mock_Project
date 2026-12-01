@@ -169,8 +169,8 @@ Tag `@personalDetails` lọc toàn bộ testcase của màn này; có thể lọ
 Tag `@employeeList` chạy toàn bộ testcase màn Employee List. Trong feature chỉ dùng thêm `@positive`, `@boundary` và `@known-defect` (EL_047).
 
 - Scenario cần dữ liệu có bước `Given the test employee "..." exists` (tạo một lần cho cả lượt chạy) hoặc `Given a new test employee "..."` (tạo mới cho riêng scenario, xoá sau scenario). Dữ liệu tạo bằng API, phần cần kiểm tra vẫn thao tác trên giao diện.
-- Nhân viên test khai báo trong `support/testData.ts`: `12345` Joseph Evans (Full-Time Permanent, Account Assistant, Development), `56420` Shii Kouhai (QA Engineer, Quality Assurance, Supervisor là Joseph Evans), `56421` Shii Yorukawa (đã nghỉ việc), `56422` Shii Mochi (dùng cho sửa Job tab, sửa và xoá nhân viên).
-- EL_014, EL_020: demo dùng chung luôn có người dùng Freelance hoặc đã nghỉ việc nên lọc thêm Employee Id `12345`, kết quả phải là No Records Found.
+- Nhân viên test khai báo trong `support/testData.ts`: `56419` Joseph Evans (Full-Time Permanent, Account Assistant, Development), `56420` Shii Kouhai (QA Engineer, Quality Assurance, Supervisor là Joseph Evans), `56421` Shii Yorukawa (đã nghỉ việc), `56422` Shii Mochi (dùng cho sửa Job tab, sửa và xoá nhân viên).
+- EL_014, EL_020: demo dùng chung luôn có người dùng Freelance hoặc đã nghỉ việc nên lọc thêm Employee Id `56419`, kết quả phải là No Records Found.
 - EL_029: để trống Supervisor Name là nhập dấu cách, danh sách gợi ý hiện No Records Found.
 - EL_011 (2 triệu ký tự) không tự động hoá.
 - EL_048 tạo Truong Nhut bằng UI, xoá bằng API ngay sau scenario.
