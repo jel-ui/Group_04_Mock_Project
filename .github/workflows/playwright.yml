@@ -4,6 +4,16 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      run_name:
+        description: Run name
+        required: false
+      screen:
+        description: Screen
+        type: choice
+        options: [ all, login, add-employee, personal-details, employee-list ]
+        default: all
 jobs:
   test:
     name: test (${{ matrix.screen }})
@@ -12,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        screen: [login, add-employee, personal-details, employee-list]
+        screen: ${{ fromJSON(inputs.screen && inputs.screen != 'all' && format('["{0}"]', inputs.screen) || '["login","add-employee","personal-details","employee-list"]') }}
     env:
       FEATURES: features/${{ matrix.screen }}/**/*.feature
       TRACE_ON_FAILURE: 'true'
@@ -35,10 +45,60 @@ jobs:
       - name: Run Cucumber scenarios
         run: npm test
       - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
+        if: ${{ always() }}
         with:
           name: cucumber-report-${{ matrix.screen }}
           path: |
             test-results/cucumber-report.html
             test-results/traces/
           retention-days: 30
+
+  report:
+    needs: test
+    if: ${{ always() && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: test-report-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cucumber-report-*
+          path: artifacts
+      - name: Get published report page
+        run: |
+          mkdir site
+          if git fetch --depth 1 origin gh-pages; then
+            git archive FETCH_HEAD | tar -x -C site
+          fi
+      - name: Build report page
+        env:
+          SCREENS: ${{ inputs.screen && inputs.screen != 'all' && inputs.screen || 'login,add-employee,personal-details,employee-list' }}
+          RUN_NUMBER: ${{ github.run_number }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          RUN_NAME: ${{ inputs.run_name || github.event.head_commit.message || 'Manual run' }}
+          RUN_EVENT: ${{ github.event_name }}
+          RUN_BRANCH: ${{ github.ref_name }}
+          RUN_SHA: ${{ github.sha }}
+          RUN_ACTOR: ${{ github.actor }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUN_REPOSITORY: ${{ github.repository }}
+        run: npm run report
+      - name: Publish to gh-pages
+        working-directory: site
+        run: |
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Test report for run #${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

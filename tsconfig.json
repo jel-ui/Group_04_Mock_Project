@@ -9,5 +9,5 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["features", "steps", "pages", "support"]
+  "include": ["features", "steps", "pages", "support", "scripts"]
 }

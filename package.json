@@ -19,7 +19,8 @@
     "test:positive": "cucumber-js --tags \"@addEmployee and @positive\"",
     "test:boundary": "cucumber-js --tags \"@addEmployee and @boundary\"",
     "test:personal-details": "cucumber-js --tags \"@personalDetails\"",
-    "test:employee-list": "cucumber-js --tags \"@employeeList\""
+    "test:employee-list": "cucumber-js --tags \"@employeeList\"",
+    "report": "tsx scripts/run-report.ts"
   },
   "devDependencies": {
     "@cucumber/cucumber": "^13.3.0",

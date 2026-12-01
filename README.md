@@ -88,6 +88,25 @@ Xem trace của scenario fail:
 
 Trên GitHub Actions, 4 màn hình login, add-employee, personal-details, employee-list chạy song song ở 4 job. Mỗi job có artifact `cucumber-report-<màn hình>` gồm báo cáo HTML và trace.
 
+## Trang tổng hợp các lượt chạy
+
+Sau mỗi lượt chạy trên `main` hoặc chạy tay, job `report` cập nhật trang https://jel-ui.github.io/Group_04_Mock_Project/ (nhánh `gh-pages`):
+
+- Danh sách 30 lượt chạy gần nhất: tên, phạm vi, ngày giờ (GMT+7), kết quả, thời gian chạy, link report từng màn hình.
+- Trang chi tiết từng lượt: số liệu, kết quả theo màn hình, scenario fail kèm lỗi, ảnh chụp và trace (mở bằng Trace Viewer, chỉ giữ cho 10 lượt gần nhất).
+
+Chạy tay: tab **Actions > Cucumber and Playwright Tests > Run workflow**, nhập tên lượt chạy và chọn màn hình.
+
+Cài đặt một lần (admin repo):
+
+1. **Settings > Actions > General > Workflow permissions**: chọn **Read and write permissions**.
+2. Chạy workflow một lần để tạo nhánh `gh-pages`.
+3. **Settings > Pages**: Source **Deploy from a branch**, Branch `gh-pages`, thư mục `/ (root)`.
+
+Dựng thử trang trên máy từ các thư mục `artifacts/cucumber-report-<màn hình>/`:
+
+    $env:RUN_NUMBER=1; npm run report
+
 Before hook ghi Test Case ID vào report HTML: Scenario thường lấy ID từ tag (`@AE_...`, `@ED_...`, `@EL_...`), còn Scenario Outline lấy ID từ tên scenario đã nội suy.
 
 ## Sprint 1: Add Employee
