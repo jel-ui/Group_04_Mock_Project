@@ -1,14 +1,11 @@
 import { Given, Then, When } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
-import { config } from '../support/config';
+import { openContext } from '../support/hooks';
+import { openUrl } from '../support/session';
 import { CustomWorld } from '../support/world';
 
 Given('I am logged in and on the Add Employee page', async function (this: CustomWorld) {
-    await this.loginPage.open();
-    await this.loginPage.login(config.username, config.password);
-    await this.dashboardPage.expectVisible();
-    await this.dashboardPage.openPIM();
-    await this.addEmployeePage.openFromPimMenu();
+    await openUrl(this.page, '/web/index.php/pim/addEmployee');
     await this.addEmployeePage.expectVisible();
 });
 
@@ -42,6 +39,7 @@ Then('the PIM tab {string} is selected and shows the {string} heading', async fu
 // ---------- Chưa đăng nhập (AE_065) ----------
 
 When('I open the Add Employee page URL without signing in', async function (this: CustomWorld) {
+    await openContext(this, false);
     await this.addEmployeePage.openUrl();
 });
 

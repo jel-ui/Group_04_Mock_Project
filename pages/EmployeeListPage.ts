@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, type Request, type Response } from '@playwright/test';
 import { PAGE_LOAD_TIMEOUT, waitForPageLoad } from '../support/pageLoad';
+import { openUrl } from '../support/session';
 
 function isResultListRequest(request: Request) {
     return request.method() === 'GET' && /\/api\/v2\/pim\/employees\?.*model=detailed/.test(request.url());
@@ -260,7 +261,7 @@ export class EmployeeListPage {
     }
 
     async open() {
-        await this.page.goto('/web/index.php/pim/viewEmployeeList');
+        await openUrl(this.page, '/web/index.php/pim/viewEmployeeList');
         await this.expectVisible();
     }
 

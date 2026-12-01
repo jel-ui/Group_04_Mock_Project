@@ -1,14 +1,10 @@
 import { Given, Then, When } from '@cucumber/cucumber';
-import { config } from '../support/config';
 import { CustomWorld } from '../support/world';
 
 Given('I am logged in and on the Personal Details page of employee {string}', async function (
     this: CustomWorld,
     employeeId: string
 ) {
-    await this.loginPage.open();
-    await this.loginPage.login(config.username, config.password);
-    await this.dashboardPage.expectVisible();
     await this.openPersonalDetails(employeeId);
 });
 

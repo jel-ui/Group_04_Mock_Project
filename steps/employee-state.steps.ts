@@ -2,6 +2,7 @@ import { Then, When } from '@cucumber/cucumber';
 import { expect, type Page } from '@playwright/test';
 import { config } from '../support/config';
 import { LoginPage } from '../pages/LoginPage';
+import { useOwnSession } from '../support/hooks';
 import { CustomWorld } from '../support/world';
 
 async function logOut(page: Page) {
@@ -56,6 +57,8 @@ Then('there is exactly one employee with Employee Id {string}', async function (
 });
 
 When('I log out from a second browser tab', async function (this: CustomWorld) {
+    await useOwnSession(this);
+    await this.personalDetailsPage.expectVisible(this.currentEmployeeId());
     const logoutPage = await this.context.newPage();
     logoutPage.setDefaultTimeout(30_000);
     logoutPage.setDefaultNavigationTimeout(60_000);
@@ -74,6 +77,8 @@ When('I log in again and reopen employee {string}', async function (this: Custom
 });
 
 When('I log out from the current browser tab', async function (this: CustomWorld) {
+    await useOwnSession(this);
+    await this.personalDetailsPage.expectVisible(this.currentEmployeeId());
     await logOut(this.page);
 });
 

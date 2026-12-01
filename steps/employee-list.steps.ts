@@ -2,6 +2,7 @@ import { DataTable, Given, Then, When } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
 import { EmployeeListPage } from '../pages/EmployeeListPage';
 import { config } from '../support/config';
+import { openUrl } from '../support/session';
 import { createScenarioEmployee, deleteAfterScenario, deleteEmployeeId, ensureEmployee } from '../support/pimApi';
 import { PAGE_LOAD_TIMEOUT } from '../support/pageLoad';
 import { CustomWorld } from '../support/world';
@@ -27,11 +28,8 @@ async function resultNames(world: CustomWorld) {
 }
 
 Given('I am logged in and on the Employee List page', async function (this: CustomWorld) {
-    await this.loginPage.open();
-    await this.loginPage.login(config.username, config.password);
-    await this.dashboardPage.expectVisible();
     await this.employeeListPage.loadResults(async () => {
-        await this.dashboardPage.openPIM();
+        await openUrl(this.page, '/web/index.php/pim/viewEmployeeList');
         await this.employeeListPage.expectVisible();
     });
 });

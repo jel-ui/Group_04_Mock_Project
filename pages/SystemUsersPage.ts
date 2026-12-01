@@ -1,5 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 import { waitForPageLoad } from '../support/pageLoad';
+import { openUrl } from '../support/session';
 
 function escapeRegExp(text: string) {
     return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -57,7 +58,7 @@ export class SystemUsersPage {
     // ---------- Thao tác ----------
 
     async open() {
-        await this.page.goto('/web/index.php/admin/viewSystemUsers');
+        await openUrl(this.page, '/web/index.php/admin/viewSystemUsers');
         await waitForPageLoad(this.page, /\/admin\/viewSystemUsers$/, 'System Users');
         await expect(this.heading()).toBeVisible();
     }

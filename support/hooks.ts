@@ -1,6 +1,7 @@
 import { After, AfterAll, Before, BeforeAll, Status, setDefaultTimeout } from '@cucumber/cucumber';
 import { chromium, firefox, webkit, type Browser } from '@playwright/test';
 import { config } from './config';
+import { AUTH_FILE, logIn } from './session';
 import { CustomWorld } from './world';
 
 const browserTypes = { chromium, firefox, webkit };
@@ -12,21 +13,42 @@ export function launchBrowser() {
     return browserTypes[config.browser].launch({ headless: config.headless });
 }
 
-BeforeAll(async function () {
-    browser = await launchBrowser();
-});
-
-Before(async function (this: CustomWorld) {
+export async function openContext(world: CustomWorld, loggedIn: boolean) {
     if (!browser) throw new Error('Browser was not started in BeforeAll.');
-    this.context = await browser.newContext({
+    const context = await browser.newContext({
         baseURL: config.baseUrl,
-        viewport: { width: 1366, height: 768 }
+        viewport: { width: 1366, height: 768 },
+        storageState: loggedIn ? AUTH_FILE : undefined
     });
-    if (config.traceOnFailure) await this.context.tracing.start({ screenshots: true, snapshots: true });
-    const page = await this.context.newPage();
+    if (config.traceOnFailure) await context.tracing.start({ screenshots: true, snapshots: true });
+    const page = await context.newPage();
     page.setDefaultTimeout(config.actionTimeout);
     page.setDefaultNavigationTimeout(config.navigationTimeout);
-    this.initializePages(page);
+    if (world.context) await world.context.close();
+    world.context = context;
+    world.initializePages(page);
+}
+
+export async function useOwnSession(world: CustomWorld) {
+    const url = world.page.url();
+    await openContext(world, false);
+    await logIn(world.page);
+    await world.page.goto(url);
+}
+
+BeforeAll({ timeout: 120_000 }, async function () {
+    browser = await launchBrowser();
+    const context = await browser.newContext({ baseURL: config.baseUrl });
+    try {
+        await logIn(await context.newPage());
+        await context.storageState({ path: AUTH_FILE });
+    } finally {
+        await context.close();
+    }
+});
+
+Before(async function (this: CustomWorld, { pickle }) {
+    await openContext(this, !/features[\\/]login[\\/]/.test(pickle.uri));
 });
 
 // Ghi ID từ tag của Scenario hoặc từ tên đã nội suy của từng dòng Scenario Outline.

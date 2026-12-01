@@ -1,6 +1,7 @@
 import path from 'path';
 import { expect, type Page } from '@playwright/test';
 import { waitForPageLoad } from '../support/pageLoad';
+import { openUrl } from '../support/session';
 
 export class AddEmployeePage {
     constructor(private readonly page: Page) {}
@@ -130,7 +131,7 @@ export class AddEmployeePage {
     // ---------- Thao tác ----------
 
     async open() {
-        await this.page.goto('/web/index.php/pim/addEmployee');
+        await openUrl(this.page, '/web/index.php/pim/addEmployee');
         await this.expectVisible();
     }
 
