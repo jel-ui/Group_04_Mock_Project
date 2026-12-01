@@ -254,6 +254,7 @@ export class PersonalAssetsPage {
     }
 
     async attachmentCount() {
+        await expect(this.attachmentSection().getByText(/Records? Found/)).toBeVisible({ timeout: PAGE_LOAD_TIMEOUT });
         return this.attachmentRows().count();
     }
 

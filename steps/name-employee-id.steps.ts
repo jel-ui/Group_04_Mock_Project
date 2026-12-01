@@ -1,7 +1,7 @@
 import { After, DataTable, Given, Then, When } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
 import { PersonalDetailsPage } from '../pages/PersonalDetailsPage';
-import { CustomWorld } from '../support/world';
+import { CustomWorld, ensureTestEmployee } from '../support/world';
 
 // ---------- Giao diện (ED_01, ED_02) ----------
 
@@ -45,11 +45,8 @@ Then('the employee name in the left column shows the First Name and Last Name', 
 
 // ---------- Employee Id ----------
 
-// Nhân viên A (ED_47-49): mở để tìm hoặc tạo lại nếu đã bị xoá, rồi quay lại nhân viên đang test.
-Given('employee {string} exists', async function (this: CustomWorld, otherEmployeeId: string) {
-    const employeeId = this.currentEmployeeId();
-    await this.openPersonalDetails(otherEmployeeId);
-    await this.openPersonalDetails(employeeId);
+Given('employee {string} exists', async function (otherEmployeeId: string) {
+    await ensureTestEmployee(otherEmployeeId);
 });
 
 // Ghi lại Employee Id gốc để After hook trả lại sau scenario,

@@ -1,5 +1,7 @@
+import path from 'node:path';
 import { Given, Then, When } from '@cucumber/cucumber';
 import { PersonalAssetsPage } from '../pages/PersonalAssetsPage';
+import { addAttachmentIfMissing, deleteAttachments } from '../support/pimApi';
 import { CustomWorld } from '../support/world';
 
 When('I open the profile picture editor', async function (this: CustomWorld) {
@@ -42,22 +44,23 @@ Given('there is no previous attachment with comment {string}', async function (
     this: CustomWorld,
     comment: string
 ) {
-    const assets = new PersonalAssetsPage(this.page);
-    await assets.ensureNoAttachmentWithComment(comment);
-    this.scenarioData['attachment-count-before'] = String(await assets.attachmentCount());
+    if (await deleteAttachments(this.currentEmpNumber(), comment)) await this.personalDetailsPage.reload(this.currentEmployeeId());
+    this.scenarioData['attachment-count-before'] = String(await new PersonalAssetsPage(this.page).attachmentCount());
 });
 
 Given('an attachment with comment {string} exists', async function (this: CustomWorld, comment: string) {
-    await new PersonalAssetsPage(this.page).addAttachmentIfMissing('File_Attachment.txt', comment);
+    const file = path.join(process.cwd(), 'test-data', 'attachments', 'File_Attachment.txt');
+    if (await addAttachmentIfMissing(this.currentEmpNumber(), file, comment)) {
+        await this.personalDetailsPage.reload(this.currentEmployeeId());
+    }
 });
 
 Given('there is no previous attachment with file name {string}', async function (
     this: CustomWorld,
     fileName: string
 ) {
-    const assets = new PersonalAssetsPage(this.page);
-    await assets.ensureNoAttachmentWithFileName(fileName);
-    this.scenarioData['attachment-count-before'] = String(await assets.attachmentCount());
+    if (await deleteAttachments(this.currentEmpNumber(), fileName)) await this.personalDetailsPage.reload(this.currentEmployeeId());
+    this.scenarioData['attachment-count-before'] = String(await new PersonalAssetsPage(this.page).attachmentCount());
 });
 
 When('I open the Attachments form', async function (this: CustomWorld) {

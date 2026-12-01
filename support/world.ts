@@ -7,6 +7,8 @@ import { EmployeeJobPage } from '../pages/EmployeeJobPage';
 import { LoginPage } from '../pages/LoginPage';
 import { PersonalDetailsPage } from '../pages/PersonalDetailsPage';
 import { SystemUsersPage } from '../pages/SystemUsersPage';
+import { ensureSimpleEmployee } from './pimApi';
+import { openUrl } from './session';
 import { testEmployees } from './testData';
 
 export interface EmployeeRecord {
@@ -14,6 +16,11 @@ export interface EmployeeRecord {
     middleName: string;
     lastName: string;
     employeeId: string;
+}
+
+export function ensureTestEmployee(employeeId: string) {
+    const employee = testEmployees[employeeId] ?? { firstName: 'Shii', lastName: employeeId };
+    return ensureSimpleEmployee(employeeId, employee.firstName, employee.lastName);
 }
 
 export class CustomWorld extends World {
@@ -35,6 +42,7 @@ export class CustomWorld extends World {
     scenarioData: Record<string, string> = {};
     // Employee Id của nhân viên đang mở Personal Details.
     employeeId?: string;
+    empNumber?: number;
 
     initializePages(page: Page) {
         this.page = page;
@@ -47,24 +55,22 @@ export class CustomWorld extends World {
         this.personalDetailsPage = new PersonalDetailsPage(page);
     }
 
-    // Tìm nhân viên theo Employee Id ở Employee List; chưa có (bị xoá trên demo) thì tạo lại.
     async openPersonalDetails(employeeId: string) {
-        const employee = testEmployees[employeeId] ?? { firstName: 'Shii', lastName: employeeId };
-
-        await this.employeeListPage.open();
-        if ((await this.employeeListPage.countEmployeesWithId(employeeId)) > 0) {
-            await this.employeeListPage.openEmployee(employeeId);
-        } else {
-            await this.addEmployeePage.open();
-            await this.addEmployeePage.addEmployee(employee.firstName, employee.lastName, employeeId);
-        }
+        const empNumber = await ensureTestEmployee(employeeId);
+        await openUrl(this.page, `/web/index.php/pim/viewPersonalDetails/empNumber/${empNumber}`);
         await this.personalDetailsPage.expectVisible(employeeId);
         this.employeeId = employeeId;
+        this.empNumber = empNumber;
     }
 
     currentEmployeeId() {
         if (!this.employeeId) throw new Error('Personal Details page of an employee was not opened.');
         return this.employeeId;
+    }
+
+    currentEmpNumber() {
+        if (!this.empNumber) throw new Error('Personal Details page of an employee was not opened.');
+        return this.empNumber;
     }
 }
 

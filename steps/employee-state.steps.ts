@@ -86,7 +86,7 @@ When('I open the Personal Details URL for employee {string}', async function (
     this: CustomWorld,
     employeeId: string
 ) {
-    await this.page.goto('/web/index.php/pim/viewPersonalDetails/empNumber/' + employeeId);
+    await this.page.goto('/web/index.php/pim/viewPersonalDetails/empNumber/' + (this.empNumber ?? employeeId));
 });
 
 Then('the Login page is displayed instead of employee details', async function (this: CustomWorld) {
