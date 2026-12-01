@@ -244,10 +244,6 @@ export class EmployeeListPage {
         return this.page.getByRole('button', { name: 'Yes, Delete' });
     }
 
-    deletedToast() {
-        return this.page.getByText('Successfully Deleted', { exact: true });
-    }
-
     rowsForEmployeeId(employeeId: string) {
         return this.page.locator('.oxd-table-card').filter({
             has: this.page.getByRole('cell', { name: employeeId, exact: true })
@@ -281,18 +277,6 @@ export class EmployeeListPage {
     async countEmployeesWithId(employeeId: string) {
         await this.searchAllByEmployeeId(employeeId);
         return this.rowsForEmployeeId(employeeId).count();
-    }
-
-    async deleteEmployeesWithId(employeeId: string) {
-        const rows = this.rowsForEmployeeId(employeeId);
-        let remaining = await this.countEmployeesWithId(employeeId);
-        while (remaining > 0) {
-            await this.deleteButtonInRow(rows.first()).click();
-            await this.confirmDeleteButton().click();
-            await expect(this.deletedToast()).toBeVisible({ timeout: 30000 });
-            remaining--;
-            await expect(rows).toHaveCount(remaining, { timeout: 30000 });
-        }
     }
 
     async expectLayoutVisible() {
@@ -350,10 +334,6 @@ export class EmployeeListPage {
 
     async expectEmployeeCount(employeeId: string, count: number) {
         await expect(this.rowsForEmployeeId(employeeId)).toHaveCount(count);
-    }
-
-    async openEmployee(employeeId: string) {
-        await this.rowsForEmployeeId(employeeId).first().click();
     }
 }
 

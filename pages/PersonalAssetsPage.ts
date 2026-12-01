@@ -1,6 +1,6 @@
 import path from 'path';
 import { readFile } from 'node:fs/promises';
-import { expect, type Locator, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { PAGE_LOAD_TIMEOUT, waitForPageLoad } from '../support/pageLoad';
 
 export class PersonalAssetsPage {
@@ -101,10 +101,6 @@ export class PersonalAssetsPage {
 
     private rowsWithComment(comment: string) {
         return this.attachmentRows().filter({ hasText: comment });
-    }
-
-    private rowsWithFileName(fileName: string) {
-        return this.attachmentRows().filter({ hasText: fileName });
     }
 
     private rowAction(comment: string, iconClass: string) {
@@ -216,41 +212,6 @@ export class PersonalAssetsPage {
     async expectAttachmentDeleteMessage() {
         await expect(this.page.locator('.oxd-toast').filter({ hasText: 'Successfully Deleted' }))
             .toBeVisible({ timeout: PAGE_LOAD_TIMEOUT });
-    }
-
-    async hasAttachmentWithComment(comment: string) {
-        return (await this.rowsWithComment(comment).count()) > 0;
-    }
-
-    async ensureNoAttachmentWithComment(comment: string) {
-        await this.removeMatchingAttachmentRows(this.rowsWithComment(comment));
-    }
-
-    async ensureNoAttachmentWithFileName(fileName: string) {
-        await this.removeMatchingAttachmentRows(this.rowsWithFileName(fileName));
-    }
-
-    private async removeMatchingAttachmentRows(matchingRows: Locator) {
-        const count = await matchingRows.count();
-        if (count === 0) return;
-
-        for (let index = 0; index < count; index++) {
-            await matchingRows.nth(index).locator('.oxd-checkbox-wrapper').click();
-        }
-
-        await this.clickDeleteSelected();
-        await this.confirmAttachmentDeletion(true);
-        await expect(matchingRows).toHaveCount(0, { timeout: PAGE_LOAD_TIMEOUT });
-    }
-
-    async addAttachmentIfMissing(fileName: string, comment: string) {
-        if (await this.hasAttachmentWithComment(comment)) return;
-
-        await this.openAttachmentForm();
-        await this.uploadAttachment(fileName);
-        await this.enterAttachmentComment(comment);
-        await this.saveAttachment();
-        await expect(this.rowsWithComment(comment)).toHaveCount(1, { timeout: PAGE_LOAD_TIMEOUT });
     }
 
     async attachmentCount() {

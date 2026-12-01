@@ -23,10 +23,11 @@ Framework kiểm thử UI cho OrangeHRM dùng Cucumber (Gherkin) + Playwright + 
 - support/
   - `config.ts`: đọc URL, browser, headless, tài khoản từ biến môi trường.
   - `world.ts`: CustomWorld, khởi tạo các Page Object, mở Personal Details theo Employee Id.
-  - `hooks.ts`: mở/đóng browser, chụp ảnh cuối mỗi scenario, ghi Test Case ID (`AE_...`, `ED_...`) vào report.
+  - `hooks.ts`: mở/đóng browser, đăng nhập một lần rồi dùng lại phiên (`test-results/auth.json`), chụp ảnh cuối mỗi scenario, ghi Test Case ID (`AE_...`, `ED_...`) vào report.
+  - `session.ts`: đăng nhập bằng UI, mở trang theo URL (bị đẩy về Login thì đăng nhập lại).
   - `pageLoad.ts`: chờ trang load xong trước khi kiểm tra.
   - `testData.ts`: Employee Id ngẫu nhiên và nhân viên test của Personal Details, Employee List.
-  - `pimApi.ts`: tạo và xoá nhân viên test của Employee List bằng API.
+  - `pimApi.ts`: chuẩn bị và dọn dữ liệu test bằng API (nhân viên, tài khoản, file đính kèm).
 - test-data/: `photos/` (Add Employee), `attachments/` và `profile-pictures/` (Personal Details).
 - test-results/: báo cáo HTML sau khi chạy.
 
@@ -122,7 +123,7 @@ Các trường hợp có cùng luồng được gom bằng `Scenario Outline` v�
 | Điều hướng và Employee List | `add-employee/employee-navigation.feature` | AE_001, AE_018, AE_037, AE_062–AE_063 |
 | Chưa đăng nhập mở Add Employee | `login/login.feature` | AE_065 |
 
-Dữ liệu test cố định lấy theo test case. Để chạy lại nhiều lần trên demo dùng chung, scenario nào tạo Employee Id hoặc Username cố định sẽ dọn trước bằng step `Given no employee uses Employee Id "..."` / `Given no user account uses Username "..."` (tìm và xoá bản ghi trùng ngay trên giao diện: PIM > Employee List hoặc Admin > System Users). Ảnh và file mẫu dùng cho các case upload nằm trong `test-data/photos/`.
+Dữ liệu test cố định lấy theo test case. Để chạy lại nhiều lần trên demo dùng chung, scenario nào tạo Employee Id hoặc Username cố định sẽ dọn trước bằng step `Given no employee uses Employee Id "..."` / `Given no user account uses Username "..."` (xoá bản ghi trùng bằng API). Ảnh và file mẫu dùng cho các case upload nằm trong `test-data/photos/`.
 
 Test case không ghi Employee Id thì giữ Id gợi ý, nhưng trước khi nhập sẽ chạy `Given the suggested Employee Id is not used yet`: nếu Id gợi ý đã có người dùng thì tải lại form lấy Id mới (tối đa 3 lần).
 
