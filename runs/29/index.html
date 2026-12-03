@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run #29 · OrangeHRM Test Runs</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--border:#e3e6ea;--text:#191919;--muted:#5f6670;--accent:#1b64be;--good:#0aac23;--good-text:#006c10;--bad:#dc3c3d;--bad-text:#b42324;--warn:#fbb315;--warn-text:#8a5a00;--skip:#b4b9c0;--good-bg:#e6f6e9;--bad-bg:#fdecec;--warn-bg:#fff5dc;--code:#f1f3f5}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--surface:#191919;--border:#2e3034;--text:#efefef;--muted:#a3a8ae;--accent:#6aabf1;--good:#0aac23;--good-text:#5fd170;--bad:#dc3c3d;--bad-text:#f17b7c;--warn:#fbb315;--warn-text:#fbc54b;--skip:#5a5f66;--good-bg:#13301a;--bad-bg:#3a1819;--warn-bg:#382c0e;--code:#232528}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:20px}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 12px}
+.sub{color:var(--muted);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.tile .label{color:var(--muted);font-size:12px}.tile .value{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.badge.passed{background:var(--good-bg);color:var(--good-text)}.badge.failed{background:var(--bad-bg);color:var(--bad-text)}.badge.incomplete,.badge.flaky{background:var(--warn-bg);color:var(--warn-text)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:12px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.num{text-align:right;white-space:nowrap}
+.pass{color:var(--good-text)}.fail{color:var(--bad-text)}.muted{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{border:1px solid var(--border);border-radius:6px;padding:0 6px;font-size:12px;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+select{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font:inherit}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px;min-width:120px;background:var(--surface)}
+.bar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;white-space:nowrap;z-index:2}
+pre{background:var(--code);border-radius:6px;padding:10px;overflow-x:auto;font-size:12px;margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
+.problem{border-top:1px solid var(--border);padding:14px 0}.problem:first-of-type{border-top:0;padding-top:0}
+.problem-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.problem img{max-width:100%;width:420px;border:1px solid var(--border);border-radius:6px;margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;font-size:13px}
+.back{display:inline-block;margin-bottom:12px;font-size:13px}
+@media (max-width:640px){.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← All runs</a>
+<header><div><h1>Run #29 <span class="badge failed">✕ Failed</span></h1><div class="sub">Update Employee List notes in README</div></div></header>
+<div class="card"><div class="table-wrap"><table>
+<tr><th>Date</th><td>01 Dec 2026, 14:54 (GMT+7)</td></tr>
+<tr><th>Scope</th><td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div></td></tr>
+<tr><th>Trigger</th><td>Push by shiina-ch</td></tr>
+<tr><th>Branch</th><td>main · <a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/09713e88f8e9062fef6e3cd50afa10c32c49daa2">09713e8</a></td></tr>
+<tr><th>CI</th><td><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/46602209923">Open on GitHub Actions</a> (traces and full artifacts)</td></tr>
+</table></div></div>
+<div class="tiles">
+<div class="tile"><div class="label">Scenarios</div><div class="value">266</div></div>
+<div class="tile"><div class="label">Passed</div><div class="value pass">247</div><div class="sub">1 on retry</div></div>
+<div class="tile"><div class="label">Failed</div><div class="value fail">19</div></div>
+<div class="tile"><div class="label">Pass rate</div><div class="value">92.9%</div></div>
+<div class="tile"><div class="label">Duration</div><div class="value">39m 59s</div><div class="sub">Screens run in parallel</div></div>
+</div>
+<div class="card"><h2>Results by screen</h2>
+<div class="legend"><span><i style="background:var(--good)"></i>Passed</span><span><i style="background:var(--bad)"></i>Failed</span><span><i style="background:var(--skip)"></i>Skipped</span></div>
+<div class="table-wrap"><table><thead><tr><th>Screen</th><th>Result</th><th class="num">Passed</th><th class="num">Failed</th><th class="num">Skipped</th><th class="num hide-sm">On retry</th><th class="num hide-sm">Duration</th><th>Report</th></tr></thead><tbody><tr>
+<td><b>Login</b></td>
+<td><div class="bar" role="img" aria-label="5 passed, 0 failed, 0 skipped"><span style="width:100%;background:var(--good)"></span></div></td>
+<td class="num pass">5</td><td class="num fail">0</td><td class="num">0</td><td class="num hide-sm">0</td>
+<td class="num hide-sm">44s</td>
+<td><a href="login.html">Open report</a></td>
+</tr><tr>
+<td><b>Add Employee</b></td>
+<td><div class="bar" role="img" aria-label="63 passed, 1 failed, 0 skipped"><span style="width:98.4375%;background:var(--good)"></span><span style="width:1.5625%;background:var(--bad)"></span></div></td>
+<td class="num pass">63</td><td class="num fail">1</td><td class="num">0</td><td class="num hide-sm">0</td>
+<td class="num hide-sm">26m 30s</td>
+<td><a href="add-employee.html">Open report</a></td>
+</tr><tr>
+<td><b>Personal Details</b></td>
+<td><div class="bar" role="img" aria-label="135 passed, 0 failed, 0 skipped"><span style="width:100%;background:var(--good)"></span></div></td>
+<td class="num pass">135</td><td class="num fail">0</td><td class="num">0</td><td class="num hide-sm">1</td>
+<td class="num hide-sm">39m 59s</td>
+<td><a href="personal-details.html">Open report</a></td>
+</tr><tr>
+<td><b>Employee List</b></td>
+<td><div class="bar" role="img" aria-label="44 passed, 18 failed, 0 skipped"><span style="width:70.96774193548387%;background:var(--good)"></span><span style="width:29.03225806451613%;background:var(--bad)"></span></div></td>
+<td class="num pass">44</td><td class="num fail">18</td><td class="num">0</td><td class="num hide-sm">0</td>
+<td class="num hide-sm">18m 47s</td>
+<td><a href="employee-list.html">Open report</a></td>
+</tr></tbody></table></div></div>
+<div class="card"><h2>Failed scenarios (19)</h2><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>AE_024 - First Name contains a space</b><span class="chip">Add Employee</span></div>
+<div class="sub" style="margin-top:4px">Failed step: I am logged in and on the Add Employee page</div>
+<pre>locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByPlaceholder(&#39;Username&#39;)
+    at LoginPage.enterUsername (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/pages/LoginPage.ts:17:54)
+    at LoginPage.login (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/pages/LoginPage.ts:29:20)
+    at CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee.steps.ts:8:26)</pre>
+<a href="screenshots/add-employee-AE_024_-_First_Name_contains_a_space.png"><img src="screenshots/add-employee-AE_024_-_First_Name_contains_a_space.png" alt="Screenshot of AE_024 - First Name contains a space" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="add-employee.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_019 - Show past employees when Include is Past Employees Only</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56421&quot; exists</div>
+<pre>Error: [API] GET /pim/employees?limit=50&amp;includeEmployees=currentAndPast&amp;employeeId=56421: HTTP 401 {&quot;error&quot;:{&quot;status&quot;:401,&quot;message&quot;:&quot;Session expired&quot;}}
+    at call (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:26:31)
+    at async deleteEmployeeId (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:47:64)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:59:5)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:40:5)</pre>
+<a href="screenshots/employee-list-EL_019_-_Show_past_employees_when_Include_is_Past_Employees_Only.png"><img src="screenshots/employee-list-EL_019_-_Show_past_employees_when_Include_is_Past_Employees_Only.png" alt="Screenshot of EL_019 - Show past employees when Include is Past Employees Only" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_020 - Show no results when no past employee matches the search</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;12345&quot; exists</div>
+<pre>Error: [API] GET /pim/employees?limit=50&amp;includeEmployees=currentAndPast&amp;employeeId=12345: HTTP 401 {&quot;error&quot;:{&quot;status&quot;:401,&quot;message&quot;:&quot;Session expired&quot;}}
+    at call (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:26:31)
+    at async deleteEmployeeId (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:47:64)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:59:5)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:40:5)</pre>
+<a href="screenshots/employee-list-EL_020_-_Show_no_results_when_no_past_employee_matches_the_search.png"><img src="screenshots/employee-list-EL_020_-_Show_no_results_when_no_past_employee_matches_the_search.png" alt="Screenshot of EL_020 - Show no results when no past employee matches the search" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_021 - Show both current and past employees</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56421&quot; exists</div>
+<pre>Error: [API] GET /pim/employees?limit=50&amp;includeEmployees=currentAndPast&amp;employeeId=56421: HTTP 401 {&quot;error&quot;:{&quot;status&quot;:401,&quot;message&quot;:&quot;Session expired&quot;}}
+    at call (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:26:31)
+    at async deleteEmployeeId (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:47:64)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:59:5)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:40:5)</pre>
+<a href="screenshots/employee-list-EL_021_-_Show_both_current_and_past_employees.png"><img src="screenshots/employee-list-EL_021_-_Show_both_current_and_past_employees.png" alt="Screenshot of EL_021 - Show both current and past employees" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_022 - Apply Include filter only after clicking Search</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56421&quot; exists</div>
+<pre>Error: [API] GET /pim/employees?limit=50&amp;includeEmployees=currentAndPast&amp;employeeId=56421: HTTP 401 {&quot;error&quot;:{&quot;status&quot;:401,&quot;message&quot;:&quot;Session expired&quot;}}
+    at call (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:26:31)
+    at async deleteEmployeeId (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:47:64)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:59:5)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:40:5)</pre>
+<a href="screenshots/employee-list-EL_022_-_Apply_Include_filter_only_after_clicking_Search.png"><img src="screenshots/employee-list-EL_022_-_Apply_Include_filter_only_after_clicking_Search.png" alt="Screenshot of EL_022 - Apply Include filter only after clicking Search" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_025 - Choose a Supervisor from suggestions</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56420&quot; exists</div>
+<pre>Error: [API] GET /pim/employees?limit=50&amp;includeEmployees=currentAndPast&amp;employeeId=12345: HTTP 401 {&quot;error&quot;:{&quot;status&quot;:401,&quot;message&quot;:&quot;Session expired&quot;}}
+    at call (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:26:31)
+    at async deleteEmployeeId (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:47:64)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:59:5)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:57:46)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:40:5)</pre>
+<a href="screenshots/employee-list-EL_025_-_Choose_a_Supervisor_from_suggestions.png"><img src="screenshots/employee-list-EL_025_-_Choose_a_Supervisor_from_suggestions.png" alt="Screenshot of EL_025 - Choose a Supervisor from suggestions" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_026 - Search by a Supervisor selected from suggestions</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56420&quot; exists</div>
+<pre>Error: [API] GET /pim/employees?limit=50&amp;includeEmployees=currentAndPast&amp;employeeId=12345: HTTP 401 {&quot;error&quot;:{&quot;status&quot;:401,&quot;message&quot;:&quot;Session expired&quot;}}
+    at call (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:26:31)
+    at async deleteEmployeeId (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:47:64)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:59:5)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:57:46)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:40:5)</pre>
+<a href="screenshots/employee-list-EL_026_-_Search_by_a_Supervisor_selected_from_suggestions.png"><img src="screenshots/employee-list-EL_026_-_Search_by_a_Supervisor_selected_from_suggestions.png" alt="Screenshot of EL_026 - Search by a Supervisor selected from suggestions" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_028 - Show Invalid when typed Supervisor Name is not selected</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56420&quot; exists</div>
+<pre>Error: [API] GET /pim/employees?limit=50&amp;includeEmployees=currentAndPast&amp;employeeId=12345: HTTP 401 {&quot;error&quot;:{&quot;status&quot;:401,&quot;message&quot;:&quot;Session expired&quot;}}
+    at call (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:26:31)
+    at async deleteEmployeeId (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:47:64)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:59:5)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:57:46)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:40:5)</pre>
+<a href="screenshots/employee-list-EL_028_-_Show_Invalid_when_typed_Supervisor_Name_is_not_selected.png"><img src="screenshots/employee-list-EL_028_-_Show_Invalid_when_typed_Supervisor_Name_is_not_selected.png" alt="Screenshot of EL_028 - Show Invalid when typed Supervisor Name is not selected" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_035 - Reset the Supervisor Name filter</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56420&quot; exists</div>
+<pre>Error: [API] GET /pim/employees?limit=50&amp;includeEmployees=currentAndPast&amp;employeeId=12345: HTTP 401 {&quot;error&quot;:{&quot;status&quot;:401,&quot;message&quot;:&quot;Session expired&quot;}}
+    at call (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:26:31)
+    at async deleteEmployeeId (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:47:64)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:59:5)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:57:46)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:40:5)</pre>
+<a href="screenshots/employee-list-EL_035_-_Reset_the_Supervisor_Name_filter.png"><img src="screenshots/employee-list-EL_035_-_Reset_the_Supervisor_Name_filter.png" alt="Screenshot of EL_035 - Reset the Supervisor Name filter" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_036 - Show Job Title options in alphabetical order</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the Job Title options are sorted alphabetically and can be scrolled</div>
+<pre>Error: expect(received).toBe(expected) // Object.is equality
+Expected: &quot;-- Select --&quot;
+Received: &quot;No Records Found&quot;
+    at captureRawStack (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/node_modules/playwright-core/lib/coreBundle.js:9282:17)
+    at callMatcherAsStep (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/node_modules/playwright/lib/matchers/expect.js:13316:57)
+    at Object.toBe (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/node_modules/playwright/lib/matchers/expect.js:13308:23)
+    at CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:279:24)</pre>
+<a href="screenshots/employee-list-EL_036_-_Show_Job_Title_options_in_alphabetical_order.png"><img src="screenshots/employee-list-EL_036_-_Show_Job_Title_options_in_alphabetical_order.png" alt="Screenshot of EL_036 - Show Job Title options in alphabetical order" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_037 - Filter employees by Job Title</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;12345&quot; exists</div>
+<pre>Error: [API] GET /pim/employees?limit=50&amp;includeEmployees=currentAndPast&amp;employeeId=12345: HTTP 401 {&quot;error&quot;:{&quot;status&quot;:401,&quot;message&quot;:&quot;Session expired&quot;}}
+    at call (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:26:31)
+    at async deleteEmployeeId (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:47:64)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:59:5)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:40:5)</pre>
+<a href="screenshots/employee-list-EL_037_-_Filter_employees_by_Job_Title.png"><img src="screenshots/employee-list-EL_037_-_Filter_employees_by_Job_Title.png" alt="Screenshot of EL_037 - Filter employees by Job Title" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_038 - Save a selected Job Title and keep it after reload</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: a new test employee &quot;56422&quot;</div>
+<pre>Error: [API] GET /pim/employees?limit=50&amp;includeEmployees=currentAndPast&amp;employeeId=56422: HTTP 401 {&quot;error&quot;:{&quot;status&quot;:401,&quot;message&quot;:&quot;Session expired&quot;}}
+    at call (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:26:31)
+    at async deleteEmployeeId (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:47:64)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:59:5)
+    at async createScenarioEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:105:28)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:44:5)</pre>
+<a href="screenshots/employee-list-EL_038_-_Save_a_selected_Job_Title_and_keep_it_after_reload.png"><img src="screenshots/employee-list-EL_038_-_Save_a_selected_Job_Title_and_keep_it_after_reload.png" alt="Screenshot of EL_038 - Save a selected Job Title and keep it after reload" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_039 - Do not save typed Job Title text without selecting an option</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: a new test employee &quot;56422&quot;</div>
+<pre>Error: [API] GET /pim/employees?limit=50&amp;includeEmployees=currentAndPast&amp;employeeId=56422: HTTP 401 {&quot;error&quot;:{&quot;status&quot;:401,&quot;message&quot;:&quot;Session expired&quot;}}
+    at call (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:26:31)
+    at async deleteEmployeeId (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:47:64)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:59:5)
+    at async createScenarioEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:105:28)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:44:5)</pre>
+<a href="screenshots/employee-list-EL_039_-_Do_not_save_typed_Job_Title_text_without_selecting_an_option.png"><img src="screenshots/employee-list-EL_039_-_Do_not_save_typed_Job_Title_text_without_selecting_an_option.png" alt="Screenshot of EL_039 - Do not save typed Job Title text without selecting an option" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_042 - Filter by a parent Sub Unit and its children</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56420&quot; exists</div>
+<pre>Error: [API] GET /pim/employees?limit=50&amp;includeEmployees=currentAndPast&amp;employeeId=12345: HTTP 401 {&quot;error&quot;:{&quot;status&quot;:401,&quot;message&quot;:&quot;Session expired&quot;}}
+    at call (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:26:31)
+    at async deleteEmployeeId (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:47:64)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:59:5)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:57:46)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:40:5)</pre>
+<a href="screenshots/employee-list-EL_042_-_Filter_by_a_parent_Sub_Unit_and_its_children.png"><img src="screenshots/employee-list-EL_042_-_Filter_by_a_parent_Sub_Unit_and_its_children.png" alt="Screenshot of EL_042 - Filter by a parent Sub Unit and its children" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_043 - Filter by one child Sub Unit only</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56420&quot; exists</div>
+<pre>Error: [API] GET /pim/employees?limit=50&amp;includeEmployees=currentAndPast&amp;employeeId=12345: HTTP 401 {&quot;error&quot;:{&quot;status&quot;:401,&quot;message&quot;:&quot;Session expired&quot;}}
+    at call (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:26:31)
+    at async deleteEmployeeId (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:47:64)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:59:5)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:57:46)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:40:5)</pre>
+<a href="screenshots/employee-list-EL_043_-_Filter_by_one_child_Sub_Unit_only.png"><img src="screenshots/employee-list-EL_043_-_Filter_by_one_child_Sub_Unit_only.png" alt="Screenshot of EL_043 - Filter by one child Sub Unit only" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_044 - Save a selected Sub Unit and keep it after reload</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: a new test employee &quot;56422&quot;</div>
+<pre>Error: [API] GET /pim/employees?limit=50&amp;includeEmployees=currentAndPast&amp;employeeId=56422: HTTP 401 {&quot;error&quot;:{&quot;status&quot;:401,&quot;message&quot;:&quot;Session expired&quot;}}
+    at call (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:26:31)
+    at async deleteEmployeeId (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:47:64)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:59:5)
+    at async createScenarioEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:105:28)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:44:5)</pre>
+<a href="screenshots/employee-list-EL_044_-_Save_a_selected_Sub_Unit_and_keep_it_after_reload.png"><img src="screenshots/employee-list-EL_044_-_Save_a_selected_Sub_Unit_and_keep_it_after_reload.png" alt="Screenshot of EL_044 - Save a selected Sub Unit and keep it after reload" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_045 - Do not save typed Sub Unit text without selecting an option</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: a new test employee &quot;56422&quot;</div>
+<pre>Error: [API] GET /pim/employees?limit=50&amp;includeEmployees=currentAndPast&amp;employeeId=56422: HTTP 401 {&quot;error&quot;:{&quot;status&quot;:401,&quot;message&quot;:&quot;Session expired&quot;}}
+    at call (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:26:31)
+    at async deleteEmployeeId (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:47:64)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:59:5)
+    at async createScenarioEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:105:28)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:44:5)</pre>
+<a href="screenshots/employee-list-EL_045_-_Do_not_save_typed_Sub_Unit_text_without_selecting_an_option.png"><img src="screenshots/employee-list-EL_045_-_Do_not_save_typed_Sub_Unit_text_without_selecting_an_option.png" alt="Screenshot of EL_045 - Do not save typed Sub Unit text without selecting an option" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_049 - Edit an employee from Employee List</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: a new test employee &quot;56422&quot;</div>
+<pre>Error: [API] GET /pim/employees?limit=50&amp;includeEmployees=currentAndPast&amp;employeeId=56422: HTTP 401 {&quot;error&quot;:{&quot;status&quot;:401,&quot;message&quot;:&quot;Session expired&quot;}}
+    at call (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:26:31)
+    at async deleteEmployeeId (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:47:64)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:59:5)
+    at async createScenarioEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:105:28)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:44:5)</pre>
+<a href="screenshots/employee-list-EL_049_-_Edit_an_employee_from_Employee_List.png"><img src="screenshots/employee-list-EL_049_-_Edit_an_employee_from_Employee_List.png" alt="Screenshot of EL_049 - Edit an employee from Employee List" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_050 - Delete an employee from Employee List</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: a new test employee &quot;56422&quot;</div>
+<pre>Error: [API] GET /pim/employees?limit=50&amp;includeEmployees=currentAndPast&amp;employeeId=56422: HTTP 401 {&quot;error&quot;:{&quot;status&quot;:401,&quot;message&quot;:&quot;Session expired&quot;}}
+    at call (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:26:31)
+    at async deleteEmployeeId (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:47:64)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:59:5)
+    at async createScenarioEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:105:28)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:44:5)</pre>
+<a href="screenshots/employee-list-EL_050_-_Delete_an_employee_from_Employee_List.png"><img src="screenshots/employee-list-EL_050_-_Delete_an_employee_from_Employee_List.png" alt="Screenshot of EL_050 - Delete an employee from Employee List" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div></div>
+<div class="card"><h2>Passed on retry (1)</h2><div class="problem">
+<div class="problem-head"><span class="badge flaky">↻ Passed on retry</span><b>ED_024 - Require a First Name (only spaces)</b><span class="chip">Personal Details</span></div>
+
+
+
+<div class="links"><a href="personal-details.html">Cucumber report</a></div>
+</div></div>
+</div>
+<script>
+document.querySelectorAll('a.trace').forEach(function(a){
+  var url=new URL(a.dataset.trace,location.href).href;
+  if(location.protocol.indexOf('http')===0)a.href='https://trace.playwright.dev/?trace='+encodeURIComponent(url);
+  a.target='_blank';a.rel='noopener';
+});</script>
+</body>
+</html>

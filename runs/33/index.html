@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run #33 · OrangeHRM Test Runs</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--border:#e3e6ea;--text:#191919;--muted:#5f6670;--accent:#1b64be;--good:#0aac23;--good-text:#006c10;--bad:#dc3c3d;--bad-text:#b42324;--warn:#fbb315;--warn-text:#8a5a00;--skip:#b4b9c0;--good-bg:#e6f6e9;--bad-bg:#fdecec;--warn-bg:#fff5dc;--code:#f1f3f5}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--surface:#191919;--border:#2e3034;--text:#efefef;--muted:#a3a8ae;--accent:#6aabf1;--good:#0aac23;--good-text:#5fd170;--bad:#dc3c3d;--bad-text:#f17b7c;--warn:#fbb315;--warn-text:#fbc54b;--skip:#5a5f66;--good-bg:#13301a;--bad-bg:#3a1819;--warn-bg:#382c0e;--code:#232528}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:20px}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 12px}
+.sub{color:var(--muted);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.tile .label{color:var(--muted);font-size:12px}.tile .value{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.badge.passed{background:var(--good-bg);color:var(--good-text)}.badge.failed{background:var(--bad-bg);color:var(--bad-text)}.badge.incomplete,.badge.flaky{background:var(--warn-bg);color:var(--warn-text)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:12px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.num{text-align:right;white-space:nowrap}
+.pass{color:var(--good-text)}.fail{color:var(--bad-text)}.muted{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{border:1px solid var(--border);border-radius:6px;padding:0 6px;font-size:12px;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+select{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font:inherit}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px;min-width:120px;background:var(--surface)}
+.bar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;white-space:nowrap;z-index:2}
+pre{background:var(--code);border-radius:6px;padding:10px;overflow-x:auto;font-size:12px;margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
+.problem{border-top:1px solid var(--border);padding:14px 0}.problem:first-of-type{border-top:0;padding-top:0}
+.problem-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.problem img{max-width:100%;width:420px;border:1px solid var(--border);border-radius:6px;margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;font-size:13px}
+.back{display:inline-block;margin-bottom:12px;font-size:13px}
+@media (max-width:640px){.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← All runs</a>
+<header><div><h1>Run #33 <span class="badge failed">✕ Failed</span></h1><div class="sub">Ignore accents when checking the sort order</div></div></header>
+<div class="card"><div class="table-wrap"><table>
+<tr><th>Date</th><td>01 Dec 2026, 20:29 (GMT+7)</td></tr>
+<tr><th>Scope</th><td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div></td></tr>
+<tr><th>Trigger</th><td>Push by shiina-ch</td></tr>
+<tr><th>Branch</th><td>main · <a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/cd6bdab0bac4784b2093d061f7352f7431d99670">cd6bdab</a></td></tr>
+<tr><th>CI</th><td><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/46656852899">Open on GitHub Actions</a> (traces and full artifacts)</td></tr>
+</table></div></div>
+<div class="tiles">
+<div class="tile"><div class="label">Scenarios</div><div class="value">266</div></div>
+<div class="tile"><div class="label">Passed</div><div class="value pass">246</div><div class="sub">3 on retry</div></div>
+<div class="tile"><div class="label">Failed</div><div class="value fail">20</div></div>
+<div class="tile"><div class="label">Pass rate</div><div class="value">92.5%</div></div>
+<div class="tile"><div class="label">Duration</div><div class="value">24m 13s</div><div class="sub">Screens run in parallel</div></div>
+</div>
+<div class="card"><h2>Results by screen</h2>
+<div class="legend"><span><i style="background:var(--good)"></i>Passed</span><span><i style="background:var(--bad)"></i>Failed</span><span><i style="background:var(--skip)"></i>Skipped</span></div>
+<div class="table-wrap"><table><thead><tr><th>Screen</th><th>Result</th><th class="num">Passed</th><th class="num">Failed</th><th class="num">Skipped</th><th class="num hide-sm">On retry</th><th class="num hide-sm">Duration</th><th>Report</th></tr></thead><tbody><tr>
+<td><b>Login</b></td>
+<td><div class="bar" role="img" aria-label="5 passed, 0 failed, 0 skipped"><span style="width:100%;background:var(--good)"></span></div></td>
+<td class="num pass">5</td><td class="num fail">0</td><td class="num">0</td><td class="num hide-sm">0</td>
+<td class="num hide-sm">23s</td>
+<td><a href="login.html">Open report</a></td>
+</tr><tr>
+<td><b>Add Employee</b></td>
+<td><div class="bar" role="img" aria-label="64 passed, 0 failed, 0 skipped"><span style="width:100%;background:var(--good)"></span></div></td>
+<td class="num pass">64</td><td class="num fail">0</td><td class="num">0</td><td class="num hide-sm">1</td>
+<td class="num hide-sm">11m 11s</td>
+<td><a href="add-employee.html">Open report</a></td>
+</tr><tr>
+<td><b>Personal Details</b></td>
+<td><div class="bar" role="img" aria-label="132 passed, 3 failed, 0 skipped"><span style="width:97.77777777777777%;background:var(--good)"></span><span style="width:2.2222222222222223%;background:var(--bad)"></span></div></td>
+<td class="num pass">132</td><td class="num fail">3</td><td class="num">0</td><td class="num hide-sm">2</td>
+<td class="num hide-sm">23m 54s</td>
+<td><a href="personal-details.html">Open report</a></td>
+</tr><tr>
+<td><b>Employee List</b></td>
+<td><div class="bar" role="img" aria-label="45 passed, 17 failed, 0 skipped"><span style="width:72.58064516129032%;background:var(--good)"></span><span style="width:27.419354838709676%;background:var(--bad)"></span></div></td>
+<td class="num pass">45</td><td class="num fail">17</td><td class="num">0</td><td class="num hide-sm">0</td>
+<td class="num hide-sm">10m 12s</td>
+<td><a href="employee-list.html">Open report</a></td>
+</tr></tbody></table></div></div>
+<div class="card"><h2>Failed scenarios (20)</h2><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>ED_080 - Save a Nationality selected from the dropdown</b><span class="chip">Personal Details</span></div>
+<div class="sub" style="margin-top:4px">Failed step: I select &quot;Afghan&quot; in the &quot;Nationality&quot; dropdown</div>
+<pre>locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole(&#39;option&#39;, { name: &#39;Afghan&#39;, exact: true })
+    at PersonalDetailsPage.selectOption (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/pages/PersonalDetailsPage.ts:125:76)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/other-details.steps.ts:83:5)</pre>
+<a href="screenshots/personal-details-ED_080_-_Save_a_Nationality_selected_from_the_dropdown.png"><img src="screenshots/personal-details-ED_080_-_Save_a_Nationality_selected_from_the_dropdown.png" alt="Screenshot of ED_080 - Save a Nationality selected from the dropdown" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="personal-details.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>ED_085 - Cycle through Nationalities that start with the same letter</b><span class="chip">Personal Details</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the keyboard selection cycles through:</div>
+<pre>Error: Expected keyboard selections Afghan -&gt; Albanian, received Albanian -&gt; Algerian.
+    at CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/other-details.steps.ts:124:15)</pre>
+<a href="screenshots/personal-details-ED_085_-_Cycle_through_Nationalities_that_start_with_the_same_letter.png"><img src="screenshots/personal-details-ED_085_-_Cycle_through_Nationalities_that_start_with_the_same_letter.png" alt="Screenshot of ED_085 - Cycle through Nationalities that start with the same letter" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="personal-details.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>ED_086 - Keep the typed Nationality when the placeholder cannot be selected</b><span class="chip">Personal Details</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the &quot;Nationality&quot; dropdown shows &quot;Afghan&quot;</div>
+<pre>Error: expect(locator).toHaveText(expected) failed
+Locator:  locator(&#39;form&#39;).first().locator(&#39;.oxd-input-group&#39;).filter({ has: locator(&#39;label&#39;).getByText(&#39;Nationality&#39;, { exact: true }) }).locator(&#39;.oxd-select-text-input&#39;)
+Expected: &quot;Afghan&quot;
+Received: &quot;Albanian&quot;
+Timeout:  5000ms
+Call log:
+  - Expect &quot;toHaveText&quot; locator(&#39;form&#39;).first().locator(&#39;.oxd-input-group&#39;).filter({ has: locator(&#39;label&#39;).getByText(&#39;Nationality&#39;, { exact: true }) }).locator(&#39;.oxd-select-text-input&#39;) with timeout 5000ms
+  - waiting for locator(&#39;form&#39;).first().locator(&#39;.oxd-input-group&#39;).filter({ has: locator(&#39;label&#39;).getByText(&#39;Nationality&#39;, { exact: true }) }).locator(&#39;.oxd-select-text-input&#39;)</pre>
+<a href="screenshots/personal-details-ED_086_-_Keep_the_typed_Nationality_when_the_placeholder_cannot_be_selected.png"><img src="screenshots/personal-details-ED_086_-_Keep_the_typed_Nationality_when_the_placeholder_cannot_be_selected.png" alt="Screenshot of ED_086 - Keep the typed Nationality when the placeholder cannot be selected" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="personal-details.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_002 - Show Employee Name suggestions matching typed text</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56419&quot; exists</div>
+<pre>Error: [API] &quot;Development&quot; was not found in /admin/subunits.
+    at idOf (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:54:22)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:139:43)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:38:5)</pre>
+<a href="screenshots/employee-list-EL_002_-_Show_Employee_Name_suggestions_matching_typed_text.png"><img src="screenshots/employee-list-EL_002_-_Show_Employee_Name_suggestions_matching_typed_text.png" alt="Screenshot of EL_002 - Show Employee Name suggestions matching typed text" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_003 - Search for an Employee Name selected from suggestions</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56419&quot; exists</div>
+<pre>Error: [API] &quot;Development&quot; was not found in /admin/subunits.
+    at idOf (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:54:22)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:139:43)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:38:5)</pre>
+<a href="screenshots/employee-list-EL_003_-_Search_for_an_Employee_Name_selected_from_suggestions.png"><img src="screenshots/employee-list-EL_003_-_Search_for_an_Employee_Name_selected_from_suggestions.png" alt="Screenshot of EL_003 - Search for an Employee Name selected from suggestions" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_008 - Search by an existing Employee Id</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56419&quot; exists</div>
+<pre>Error: [API] &quot;Development&quot; was not found in /admin/subunits.
+    at idOf (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:54:22)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:139:43)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:38:5)</pre>
+<a href="screenshots/employee-list-EL_008_-_Search_by_an_existing_Employee_Id.png"><img src="screenshots/employee-list-EL_008_-_Search_by_an_existing_Employee_Id.png" alt="Screenshot of EL_008 - Search by an existing Employee Id" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_012 - Show the Employment Status dropdown options</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the dropdown options include:</div>
+<pre>Error: expect(received).toEqual(expected) // deep equality
+Expected: ArrayContaining [&quot;Full-Time Contract&quot;, &quot;Full-Time Permanent&quot;, &quot;Full-Time Probation&quot;, &quot;Part-Time Contract&quot;, &quot;Part-Time Internship&quot;]
+Received: [&quot;-- Select --&quot;, &quot;Freelance&quot;, &quot;Full-Time Contract&quot;, &quot;Full-Time Permanent&quot;, &quot;Full-Time Probation&quot;]
+Call Log:
+- Timeout 5000ms exceeded while waiting on the predicate
+    at captureRawStack (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/node_modules/playwright-core/lib/coreBundle.js:9282:17)
+    at callMatcherAsStep (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/node_modules/playwright/lib/matchers/expect.js:13316:57)
+    at Object.toEqual (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/node_modules/playwright/lib/matchers/expect.js:13308:23)</pre>
+<a href="screenshots/employee-list-EL_012_-_Show_the_Employment_Status_dropdown_options.png"><img src="screenshots/employee-list-EL_012_-_Show_the_Employment_Status_dropdown_options.png" alt="Screenshot of EL_012 - Show the Employment Status dropdown options" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_013 - Filter employees by Employment Status</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56419&quot; exists</div>
+<pre>Error: [API] &quot;Development&quot; was not found in /admin/subunits.
+    at idOf (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:54:22)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:139:43)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:38:5)</pre>
+<a href="screenshots/employee-list-EL_013_-_Filter_employees_by_Employment_Status.png"><img src="screenshots/employee-list-EL_013_-_Filter_employees_by_Employment_Status.png" alt="Screenshot of EL_013 - Filter employees by Employment Status" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_014 - Show no results for an Employment Status that no matching employee has</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56419&quot; exists</div>
+<pre>Error: [API] &quot;Development&quot; was not found in /admin/subunits.
+    at idOf (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:54:22)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:139:43)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:38:5)</pre>
+<a href="screenshots/employee-list-EL_014_-_Show_no_results_for_an_Employment_Status_that_no_matching_employee_has.png"><img src="screenshots/employee-list-EL_014_-_Show_no_results_for_an_Employment_Status_that_no_matching_employee_has.png" alt="Screenshot of EL_014 - Show no results for an Employment Status that no matching employee has" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_020 - Show no results when no past employee matches the search</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56419&quot; exists</div>
+<pre>Error: [API] &quot;Development&quot; was not found in /admin/subunits.
+    at idOf (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:54:22)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:139:43)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:38:5)</pre>
+<a href="screenshots/employee-list-EL_020_-_Show_no_results_when_no_past_employee_matches_the_search.png"><img src="screenshots/employee-list-EL_020_-_Show_no_results_when_no_past_employee_matches_the_search.png" alt="Screenshot of EL_020 - Show no results when no past employee matches the search" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_025 - Choose a Supervisor from suggestions</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56420&quot; exists</div>
+<pre>Error: [API] &quot;Development&quot; was not found in /admin/subunits.
+    at idOf (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:54:22)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:139:43)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:125:46)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:38:5)</pre>
+<a href="screenshots/employee-list-EL_025_-_Choose_a_Supervisor_from_suggestions.png"><img src="screenshots/employee-list-EL_025_-_Choose_a_Supervisor_from_suggestions.png" alt="Screenshot of EL_025 - Choose a Supervisor from suggestions" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_026 - Search by a Supervisor selected from suggestions</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56420&quot; exists</div>
+<pre>Error: [API] &quot;Development&quot; was not found in /admin/subunits.
+    at idOf (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:54:22)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:139:43)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:125:46)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:38:5)</pre>
+<a href="screenshots/employee-list-EL_026_-_Search_by_a_Supervisor_selected_from_suggestions.png"><img src="screenshots/employee-list-EL_026_-_Search_by_a_Supervisor_selected_from_suggestions.png" alt="Screenshot of EL_026 - Search by a Supervisor selected from suggestions" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_028 - Show Invalid when typed Supervisor Name is not selected</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56420&quot; exists</div>
+<pre>Error: [API] &quot;Development&quot; was not found in /admin/subunits.
+    at idOf (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:54:22)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:139:43)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:125:46)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:38:5)</pre>
+<a href="screenshots/employee-list-EL_028_-_Show_Invalid_when_typed_Supervisor_Name_is_not_selected.png"><img src="screenshots/employee-list-EL_028_-_Show_Invalid_when_typed_Supervisor_Name_is_not_selected.png" alt="Screenshot of EL_028 - Show Invalid when typed Supervisor Name is not selected" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_035 - Reset the Supervisor Name filter</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56420&quot; exists</div>
+<pre>Error: [API] &quot;Development&quot; was not found in /admin/subunits.
+    at idOf (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:54:22)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:139:43)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:125:46)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:38:5)</pre>
+<a href="screenshots/employee-list-EL_035_-_Reset_the_Supervisor_Name_filter.png"><img src="screenshots/employee-list-EL_035_-_Reset_the_Supervisor_Name_filter.png" alt="Screenshot of EL_035 - Reset the Supervisor Name filter" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_036 - Show Job Title options in alphabetical order</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the Job Title options are sorted alphabetically and can be scrolled</div>
+<pre>Error: expect(received).toBe(expected) // Object.is equality
+Expected: &quot;-- Select --&quot;
+Received: &quot;No Records Found&quot;
+    at captureRawStack (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/node_modules/playwright-core/lib/coreBundle.js:9282:17)
+    at callMatcherAsStep (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/node_modules/playwright/lib/matchers/expect.js:13316:57)
+    at Object.toBe (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/node_modules/playwright/lib/matchers/expect.js:13308:23)
+    at CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:277:24)</pre>
+<a href="screenshots/employee-list-EL_036_-_Show_Job_Title_options_in_alphabetical_order.png"><img src="screenshots/employee-list-EL_036_-_Show_Job_Title_options_in_alphabetical_order.png" alt="Screenshot of EL_036 - Show Job Title options in alphabetical order" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_037 - Filter employees by Job Title</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56419&quot; exists</div>
+<pre>Error: [API] &quot;Development&quot; was not found in /admin/subunits.
+    at idOf (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:54:22)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:139:43)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:38:5)</pre>
+<a href="screenshots/employee-list-EL_037_-_Filter_employees_by_Job_Title.png"><img src="screenshots/employee-list-EL_037_-_Filter_employees_by_Job_Title.png" alt="Screenshot of EL_037 - Filter employees by Job Title" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_041 - Show Sub Unit options in a hierarchy</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the Sub Unit dropdown shows the hierarchy:</div>
+<pre>Error: expect(received).toEqual(expected) // deep equality
+Expected: ArrayContaining [&quot;OrangeHRM&quot;, &quot;Engineering&quot;, &quot;Development&quot;, &quot;Quality Assurance&quot;, &quot;TechOps&quot;, &quot;Sales &amp; Marketing&quot;, &quot;Sales&quot;, &quot;Marketing&quot;]
+Received: [&quot;-- Select --&quot;, &quot;OrangeHRM 123&quot;, &quot;Administration&quot;, &quot;Sales &amp; Marketing&quot;, &quot;Sales&quot;, &quot;Marketing&quot;, &quot;Client Services&quot;, &quot;Technical Support&quot;, &quot;Finance&quot;, &quot;Human Resources&quot;, …]
+Call Log:
+- Timeout 5000ms exceeded while waiting on the predicate
+    at captureRawStack (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/node_modules/playwright-core/lib/coreBundle.js:9282:17)
+    at callMatcherAsStep (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/node_modules/playwright/lib/matchers/expect.js:13316:57)
+    at Object.toEqual (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/node_modules/playwright/lib/matchers/expect.js:13308:23)</pre>
+<a href="screenshots/employee-list-EL_041_-_Show_Sub_Unit_options_in_a_hierarchy.png"><img src="screenshots/employee-list-EL_041_-_Show_Sub_Unit_options_in_a_hierarchy.png" alt="Screenshot of EL_041 - Show Sub Unit options in a hierarchy" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_042 - Filter by a parent Sub Unit and its children</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56420&quot; exists</div>
+<pre>Error: [API] &quot;Development&quot; was not found in /admin/subunits.
+    at idOf (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:54:22)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:139:43)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:125:46)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:38:5)</pre>
+<a href="screenshots/employee-list-EL_042_-_Filter_by_a_parent_Sub_Unit_and_its_children.png"><img src="screenshots/employee-list-EL_042_-_Filter_by_a_parent_Sub_Unit_and_its_children.png" alt="Screenshot of EL_042 - Filter by a parent Sub Unit and its children" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_043 - Filter by one child Sub Unit only</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: the test employee &quot;56420&quot; exists</div>
+<pre>Error: [API] &quot;Development&quot; was not found in /admin/subunits.
+    at idOf (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:54:22)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:139:43)
+    at async createEmployee (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/support/pimApi.ts:125:46)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:38:5)</pre>
+<a href="screenshots/employee-list-EL_043_-_Filter_by_one_child_Sub_Unit_only.png"><img src="screenshots/employee-list-EL_043_-_Filter_by_one_child_Sub_Unit_only.png" alt="Screenshot of EL_043 - Filter by one child Sub Unit only" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge failed">✕ Failed</span><b>EL_046 - Reset the Sub Unit filter</b><span class="chip">Employee List</span></div>
+<div class="sub" style="margin-top:4px">Failed step: I select &quot;Development&quot; in the &quot;Sub Unit&quot; filter</div>
+<pre>locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator(&#39;.oxd-select-dropdown&#39;).getByRole(&#39;option&#39;).filter({ hasText: /^\s*Development\s*$/ })
+    at EmployeeListPage.selectFilterOption (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/pages/EmployeeListPage.ts:106:107)
+    at async CustomWorld.&lt;anonymous&gt; (/home/runner/work/Group_04_Mock_Project/Group_04_Mock_Project/steps/employee-list.steps.ts:89:5)</pre>
+<a href="screenshots/employee-list-EL_046_-_Reset_the_Sub_Unit_filter.png"><img src="screenshots/employee-list-EL_046_-_Reset_the_Sub_Unit_filter.png" alt="Screenshot of EL_046 - Reset the Sub Unit filter" loading="lazy"></a>
+<div class="links"><span class="muted">Trace removed (only the last 10 runs keep traces)</span><a href="employee-list.html">Cucumber report</a></div>
+</div></div>
+<div class="card"><h2>Passed on retry (3)</h2><div class="problem">
+<div class="problem-head"><span class="badge flaky">↻ Passed on retry</span><b>AE_022 - Show only First Name and Last Name in the profile heading</b><span class="chip">Add Employee</span></div>
+
+
+
+<div class="links"><a href="add-employee.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge flaky">↻ Passed on retry</span><b>ED_025 - Save a valid First Name (emoji is saved as &quot;?&quot;)</b><span class="chip">Personal Details</span></div>
+
+
+
+<div class="links"><a href="personal-details.html">Cucumber report</a></div>
+</div><div class="problem">
+<div class="problem-head"><span class="badge flaky">↻ Passed on retry</span><b>ED_048 - Reject an Employee Id already used by another employee (different letter case)</b><span class="chip">Personal Details</span></div>
+
+
+
+<div class="links"><a href="personal-details.html">Cucumber report</a></div>
+</div></div>
+</div>
+<script>
+document.querySelectorAll('a.trace').forEach(function(a){
+  var url=new URL(a.dataset.trace,location.href).href;
+  if(location.protocol.indexOf('http')===0)a.href='https://trace.playwright.dev/?trace='+encodeURIComponent(url);
+  a.target='_blank';a.rel='noopener';
+});</script>
+</body>
+</html>

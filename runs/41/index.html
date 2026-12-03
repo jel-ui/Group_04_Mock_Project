@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run #41 · OrangeHRM Test Runs</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--border:#e3e6ea;--text:#191919;--muted:#5f6670;--accent:#1b64be;--good:#0aac23;--good-text:#006c10;--bad:#dc3c3d;--bad-text:#b42324;--warn:#fbb315;--warn-text:#8a5a00;--skip:#b4b9c0;--good-bg:#e6f6e9;--bad-bg:#fdecec;--warn-bg:#fff5dc;--code:#f1f3f5}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--surface:#191919;--border:#2e3034;--text:#efefef;--muted:#a3a8ae;--accent:#6aabf1;--good:#0aac23;--good-text:#5fd170;--bad:#dc3c3d;--bad-text:#f17b7c;--warn:#fbb315;--warn-text:#fbc54b;--skip:#5a5f66;--good-bg:#13301a;--bad-bg:#3a1819;--warn-bg:#382c0e;--code:#232528}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:20px}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 12px}
+.sub{color:var(--muted);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.tile .label{color:var(--muted);font-size:12px}.tile .value{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.badge.passed{background:var(--good-bg);color:var(--good-text)}.badge.failed{background:var(--bad-bg);color:var(--bad-text)}.badge.incomplete,.badge.flaky{background:var(--warn-bg);color:var(--warn-text)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:12px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.num{text-align:right;white-space:nowrap}
+.pass{color:var(--good-text)}.fail{color:var(--bad-text)}.muted{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{border:1px solid var(--border);border-radius:6px;padding:0 6px;font-size:12px;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+select{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font:inherit}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px;min-width:120px;background:var(--surface)}
+.bar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;white-space:nowrap;z-index:2}
+pre{background:var(--code);border-radius:6px;padding:10px;overflow-x:auto;font-size:12px;margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
+.problem{border-top:1px solid var(--border);padding:14px 0}.problem:first-of-type{border-top:0;padding-top:0}
+.problem-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.problem img{max-width:100%;width:420px;border:1px solid var(--border);border-radius:6px;margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;font-size:13px}
+.back{display:inline-block;margin-bottom:12px;font-size:13px}
+@media (max-width:640px){.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← All runs</a>
+<header><div><h1>Run #41 <span class="badge incomplete">! Incomplete</span></h1><div class="sub">EL#2</div></div></header>
+<div class="card"><div class="table-wrap"><table>
+<tr><th>Date</th><td>01 Dec 2026, 21:58 (GMT+7)</td></tr>
+<tr><th>Scope</th><td><div class="chips"><span class="chip">Employee List</span></div></td></tr>
+<tr><th>Trigger</th><td>Manual by shiina-ch</td></tr>
+<tr><th>Branch</th><td>main · <a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/3342bffd2249c36aef7cfd5a66804344c6090a3a">3342bff</a></td></tr>
+<tr><th>CI</th><td><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/46673411698">Open on GitHub Actions</a> (traces and full artifacts)</td></tr>
+</table></div></div>
+<div class="tiles">
+<div class="tile"><div class="label">Scenarios</div><div class="value">0</div></div>
+<div class="tile"><div class="label">Passed</div><div class="value pass">0</div><div class="sub">0 on retry</div></div>
+<div class="tile"><div class="label">Failed</div><div class="value fail">0</div></div>
+<div class="tile"><div class="label">Pass rate</div><div class="value">0%</div></div>
+<div class="tile"><div class="label">Duration</div><div class="value">–</div><div class="sub">Screens run in parallel</div></div>
+</div>
+<div class="card"><h2>Results by screen</h2>
+<div class="legend"><span><i style="background:var(--good)"></i>Passed</span><span><i style="background:var(--bad)"></i>Failed</span><span><i style="background:var(--skip)"></i>Skipped</span></div>
+<div class="table-wrap"><table><thead><tr><th>Screen</th><th>Result</th><th class="num">Passed</th><th class="num">Failed</th><th class="num">Skipped</th><th class="num hide-sm">On retry</th><th class="num hide-sm">Duration</th><th>Report</th></tr></thead><tbody><tr>
+<td><b>Employee List</b></td>
+<td><span class="badge incomplete">! No report</span></td>
+<td class="num pass">0</td><td class="num fail">0</td><td class="num">0</td><td class="num hide-sm">0</td>
+<td class="num hide-sm">–</td>
+<td><span class="muted">No report uploaded</span></td>
+</tr></tbody></table></div></div>
+<div class="card"><h2>Failed scenarios (0)</h2><div class="muted">No failed scenarios.</div></div>
+
+</div>
+<script>
+document.querySelectorAll('a.trace').forEach(function(a){
+  var url=new URL(a.dataset.trace,location.href).href;
+  if(location.protocol.indexOf('http')===0)a.href='https://trace.playwright.dev/?trace='+encodeURIComponent(url);
+  a.target='_blank';a.rel='noopener';
+});</script>
+</body>
+</html>

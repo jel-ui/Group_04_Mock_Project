@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrangeHRM Test Runs</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--border:#e3e6ea;--text:#191919;--muted:#5f6670;--accent:#1b64be;--good:#0aac23;--good-text:#006c10;--bad:#dc3c3d;--bad-text:#b42324;--warn:#fbb315;--warn-text:#8a5a00;--skip:#b4b9c0;--good-bg:#e6f6e9;--bad-bg:#fdecec;--warn-bg:#fff5dc;--code:#f1f3f5}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--surface:#191919;--border:#2e3034;--text:#efefef;--muted:#a3a8ae;--accent:#6aabf1;--good:#0aac23;--good-text:#5fd170;--bad:#dc3c3d;--bad-text:#f17b7c;--warn:#fbb315;--warn-text:#fbc54b;--skip:#5a5f66;--good-bg:#13301a;--bad-bg:#3a1819;--warn-bg:#382c0e;--code:#232528}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:20px}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 12px}
+.sub{color:var(--muted);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.tile .label{color:var(--muted);font-size:12px}.tile .value{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.badge.passed{background:var(--good-bg);color:var(--good-text)}.badge.failed{background:var(--bad-bg);color:var(--bad-text)}.badge.incomplete,.badge.flaky{background:var(--warn-bg);color:var(--warn-text)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:12px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.num{text-align:right;white-space:nowrap}
+.pass{color:var(--good-text)}.fail{color:var(--bad-text)}.muted{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{border:1px solid var(--border);border-radius:6px;padding:0 6px;font-size:12px;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+select{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font:inherit}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px;min-width:120px;background:var(--surface)}
+.bar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;white-space:nowrap;z-index:2}
+pre{background:var(--code);border-radius:6px;padding:10px;overflow-x:auto;font-size:12px;margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
+.problem{border-top:1px solid var(--border);padding:14px 0}.problem:first-of-type{border-top:0;padding-top:0}
+.problem-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.problem img{max-width:100%;width:420px;border:1px solid var(--border);border-radius:6px;margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;font-size:13px}
+.back{display:inline-block;margin-bottom:12px;font-size:13px}
+@media (max-width:640px){.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>OrangeHRM Test Runs</h1><div class="sub">Cucumber + Playwright automation · Times in GMT+7</div></div><a class="sub" href="https://github.com/jel-ui/Group_04_Mock_Project">jel-ui/Group_04_Mock_Project</a></header>
+<div class="tiles">
+<div class="tile"><div class="label">Latest run</div><div class="value"><a href="runs/57/index.html">#57</a></div><div class="sub">03 Dec 2026, 15:25</div></div>
+<div class="tile"><div class="label">Result</div><div class="value" style="font-size:18px;margin-top:4px"><span class="badge failed">✕ Failed</span></div></div>
+<div class="tile"><div class="label">Pass rate</div><div class="value">98.1%</div><div class="sub">261 of 266 scenarios</div></div>
+<div class="tile"><div class="label">Failed</div><div class="value fail">5</div><div class="sub">4 passed on retry</div></div>
+</div>
+<div class="card"><h2>Last 20 runs</h2><div class="legend"><span><i style="background:var(--good)"></i>Passed</span><span><i style="background:var(--bad)"></i>Failed</span><span><i style="background:var(--skip)"></i>Skipped</span></div>
+<div class="chart"><svg viewBox="0 0 720 180" role="img" aria-label="Scenarios per run for the last 20 runs"><line x1="36" x2="720" y1="156" y2="156" stroke="var(--border)"/><text x="30" y="160" text-anchor="end" font-size="11" fill="var(--muted)">0</text><line x1="36" x2="720" y1="82" y2="82" stroke="var(--border)"/><text x="30" y="86" text-anchor="end" font-size="11" fill="var(--muted)">133</text><line x1="36" x2="720" y1="8" y2="8" stroke="var(--border)"/><text x="30" y="12" text-anchor="end" font-size="11" fill="var(--muted)">266</text><g class="hit" data-tip="{&quot;run&quot;:38,&quot;name&quot;:&quot;EL&quot;,&quot;date&quot;:&quot;01 Dec 2026, 21:37&quot;,&quot;passed&quot;:0,&quot;failed&quot;:0,&quot;skipped&quot;:0,&quot;flaky&quot;:0,&quot;rate&quot;:0}"><rect x="36" y="0" width="34.2" height="156" fill="transparent"/><text x="53.1" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#38</text></g><g class="hit" data-tip="{&quot;run&quot;:39,&quot;name&quot;:&quot;E-PD&quot;,&quot;date&quot;:&quot;01 Dec 2026, 21:33&quot;,&quot;passed&quot;:135,&quot;failed&quot;:0,&quot;skipped&quot;:0,&quot;flaky&quot;:1,&quot;rate&quot;:100}"><rect x="70.2" y="0" width="34.2" height="156" fill="transparent"/><rect x="77.04" y="82.88721804511277" width="20.52" height="73.11278195488723" rx="3" fill="var(--good)"/><text x="87.30000000000001" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#39</text></g><g class="hit" data-tip="{&quot;run&quot;:40,&quot;name&quot;:&quot;Pick several screens with checkboxes when running the workflow by hand&quot;,&quot;date&quot;:&quot;01 Dec 2026, 21:58&quot;,&quot;passed&quot;:204,&quot;failed&quot;:0,&quot;skipped&quot;:0,&quot;flaky&quot;:1,&quot;rate&quot;:100}"><rect x="104.4" y="0" width="34.2" height="156" fill="transparent"/><rect x="111.24000000000001" y="44.49624060150377" width="20.52" height="111.50375939849623" rx="3" fill="var(--good)"/><text x="121.50000000000001" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#40</text></g><g class="hit" data-tip="{&quot;run&quot;:41,&quot;name&quot;:&quot;EL#2&quot;,&quot;date&quot;:&quot;01 Dec 2026, 21:58&quot;,&quot;passed&quot;:0,&quot;failed&quot;:0,&quot;skipped&quot;:0,&quot;flaky&quot;:0,&quot;rate&quot;:0}"><rect x="138.60000000000002" y="0" width="34.2" height="156" fill="transparent"/><text x="155.70000000000002" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#41</text></g><g class="hit" data-tip="{&quot;run&quot;:42,&quot;name&quot;:&quot;Retry the Chromium install on CI and fall back to no system packages&quot;,&quot;date&quot;:&quot;01 Dec 2026, 22:03&quot;,&quot;passed&quot;:263,&quot;failed&quot;:3,&quot;skipped&quot;:0,&quot;flaky&quot;:3,&quot;rate&quot;:98.9}"><rect x="172.8" y="0" width="34.2" height="156" fill="transparent"/><rect x="179.64000000000001" y="11.66917293233081" width="20.52" height="144.3308270676692" rx="3" fill="var(--good)"/><rect x="179.64000000000001" y="8.66917293233081" width="20.52" height="1" rx="3" fill="var(--bad)"/><text x="189.9" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#42</text></g><g class="hit" data-tip="{&quot;run&quot;:43,&quot;name&quot;:&quot;Manual run&quot;,&quot;date&quot;:&quot;01 Dec 2026, 22:24&quot;,&quot;passed&quot;:264,&quot;failed&quot;:2,&quot;skipped&quot;:0,&quot;flaky&quot;:6,&quot;rate&quot;:99.2}"><rect x="207" y="0" width="34.2" height="156" fill="transparent"/><rect x="213.84" y="11.112781954887225" width="20.52" height="144.88721804511277" rx="3" fill="var(--good)"/><rect x="213.84" y="8.112781954887225" width="20.52" height="1" rx="3" fill="var(--bad)"/><text x="224.1" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#43</text></g><g class="hit" data-tip="{&quot;run&quot;:44,&quot;name&quot;:&quot;Manual run&quot;,&quot;date&quot;:&quot;03 Dec 2026, 07:57&quot;,&quot;passed&quot;:265,&quot;failed&quot;:1,&quot;skipped&quot;:0,&quot;flaky&quot;:2,&quot;rate&quot;:99.6}"><rect x="241.20000000000002" y="0" width="34.2" height="156" fill="transparent"/><rect x="248.04000000000002" y="10.556390977443613" width="20.52" height="145.4436090225564" rx="3" fill="var(--good)"/><rect x="248.04000000000002" y="7.556390977443613" width="20.52" height="1" rx="3" fill="var(--bad)"/><text x="258.3" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#44</text></g><g class="hit" data-tip="{&quot;run&quot;:45,&quot;name&quot;:&quot;f&quot;,&quot;date&quot;:&quot;03 Dec 2026, 08:31&quot;,&quot;passed&quot;:255,&quot;failed&quot;:11,&quot;skipped&quot;:0,&quot;flaky&quot;:5,&quot;rate&quot;:95.9}"><rect x="275.40000000000003" y="0" width="34.2" height="156" fill="transparent"/><rect x="282.24" y="16.120300751879682" width="20.52" height="139.87969924812032" rx="3" fill="var(--good)"/><rect x="282.24" y="9.999999999999982" width="20.52" height="4.120300751879699" rx="3" fill="var(--bad)"/><text x="292.5" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#45</text></g><g class="hit" data-tip="{&quot;run&quot;:46,&quot;name&quot;:&quot;Manual run&quot;,&quot;date&quot;:&quot;03 Dec 2026, 08:50&quot;,&quot;passed&quot;:254,&quot;failed&quot;:12,&quot;skipped&quot;:0,&quot;flaky&quot;:11,&quot;rate&quot;:95.5}"><rect x="309.6" y="0" width="34.2" height="156" fill="transparent"/><rect x="316.44" y="16.676691729323295" width="20.52" height="139.3233082706767" rx="3" fill="var(--good)"/><rect x="316.44" y="9.999999999999988" width="20.52" height="4.6766917293233075" rx="3" fill="var(--bad)"/><text x="326.7" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#46</text></g><g class="hit" data-tip="{&quot;run&quot;:47,&quot;name&quot;:&quot;Remove comments from the code&quot;,&quot;date&quot;:&quot;03 Dec 2026, 09:11&quot;,&quot;passed&quot;:261,&quot;failed&quot;:5,&quot;skipped&quot;:0,&quot;flaky&quot;:1,&quot;rate&quot;:98.1}"><rect x="343.8" y="0" width="34.2" height="156" fill="transparent"/><rect x="350.64" y="12.781954887218035" width="20.52" height="143.21804511278197" rx="3" fill="var(--good)"/><rect x="350.64" y="9.781954887218035" width="20.52" height="1" rx="3" fill="var(--bad)"/><text x="360.9" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#47</text></g><g class="hit" data-tip="{&quot;run&quot;:48,&quot;name&quot;:&quot;Tick all four screens by default when running the workflow by hand&quot;,&quot;date&quot;:&quot;03 Dec 2026, 09:30&quot;,&quot;passed&quot;:262,&quot;failed&quot;:4,&quot;skipped&quot;:0,&quot;flaky&quot;:1,&quot;rate&quot;:98.5}"><rect x="378" y="0" width="34.2" height="156" fill="transparent"/><rect x="384.84" y="12.225563909774422" width="20.52" height="143.77443609022558" rx="3" fill="var(--good)"/><rect x="384.84" y="9.225563909774422" width="20.52" height="1" rx="3" fill="var(--bad)"/><text x="395.09999999999997" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#48</text></g><g class="hit" data-tip="{&quot;run&quot;:49,&quot;name&quot;:&quot;final-test&quot;,&quot;date&quot;:&quot;03 Dec 2026, 09:31&quot;,&quot;passed&quot;:0,&quot;failed&quot;:0,&quot;skipped&quot;:0,&quot;flaky&quot;:0,&quot;rate&quot;:0}"><rect x="412.20000000000005" y="0" width="34.2" height="156" fill="transparent"/><text x="429.3" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#49</text></g><g class="hit" data-tip="{&quot;run&quot;:50,&quot;name&quot;:&quot;Update default values (untick all screen) in playwright.yml&quot;,&quot;date&quot;:&quot;03 Dec 2026, 09:53&quot;,&quot;passed&quot;:262,&quot;failed&quot;:4,&quot;skipped&quot;:0,&quot;flaky&quot;:1,&quot;rate&quot;:98.5}"><rect x="446.40000000000003" y="0" width="34.2" height="156" fill="transparent"/><rect x="453.24" y="12.225563909774422" width="20.52" height="143.77443609022558" rx="3" fill="var(--good)"/><rect x="453.24" y="9.225563909774422" width="20.52" height="1" rx="3" fill="var(--bad)"/><text x="463.5" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#50</text></g><g class="hit" data-tip="{&quot;run&quot;:51,&quot;name&quot;:&quot;final-test#02&quot;,&quot;date&quot;:&quot;03 Dec 2026, 10:23&quot;,&quot;passed&quot;:131,&quot;failed&quot;:0,&quot;skipped&quot;:0,&quot;flaky&quot;:2,&quot;rate&quot;:100}"><rect x="480.6" y="0" width="34.2" height="156" fill="transparent"/><rect x="487.44" y="85.11278195488721" width="20.52" height="70.88721804511279" rx="3" fill="var(--good)"/><text x="497.7" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#51</text></g><g class="hit" data-tip="{&quot;run&quot;:52,&quot;name&quot;:&quot;final-test#03&quot;,&quot;date&quot;:&quot;03 Dec 2026, 10:56&quot;,&quot;passed&quot;:261,&quot;failed&quot;:5,&quot;skipped&quot;:0,&quot;flaky&quot;:9,&quot;rate&quot;:98.1}"><rect x="514.8000000000001" y="0" width="34.2" height="156" fill="transparent"/><rect x="521.6400000000001" y="12.781954887218035" width="20.52" height="143.21804511278197" rx="3" fill="var(--good)"/><rect x="521.6400000000001" y="9.781954887218035" width="20.52" height="1" rx="3" fill="var(--bad)"/><text x="531.9000000000001" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#52</text></g><g class="hit" data-tip="{&quot;run&quot;:53,&quot;name&quot;:&quot;final-test#03&quot;,&quot;date&quot;:&quot;03 Dec 2026, 11:32&quot;,&quot;passed&quot;:265,&quot;failed&quot;:1,&quot;skipped&quot;:0,&quot;flaky&quot;:2,&quot;rate&quot;:99.6}"><rect x="549" y="0" width="34.2" height="156" fill="transparent"/><rect x="555.84" y="10.556390977443613" width="20.52" height="145.4436090225564" rx="3" fill="var(--good)"/><rect x="555.84" y="7.556390977443613" width="20.52" height="1" rx="3" fill="var(--bad)"/><text x="566.1" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#53</text></g><g class="hit" data-tip="{&quot;run&quot;:54,&quot;name&quot;:&quot;final-test#04&quot;,&quot;date&quot;:&quot;03 Dec 2026, 11:46&quot;,&quot;passed&quot;:264,&quot;failed&quot;:2,&quot;skipped&quot;:0,&quot;flaky&quot;:2,&quot;rate&quot;:99.2}"><rect x="583.2" y="0" width="34.2" height="156" fill="transparent"/><rect x="590.0400000000001" y="11.112781954887225" width="20.52" height="144.88721804511277" rx="3" fill="var(--good)"/><rect x="590.0400000000001" y="8.112781954887225" width="20.52" height="1" rx="3" fill="var(--bad)"/><text x="600.3000000000001" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#54</text></g><g class="hit" data-tip="{&quot;run&quot;:55,&quot;name&quot;:&quot;final-test#05&quot;,&quot;date&quot;:&quot;03 Dec 2026, 12:06&quot;,&quot;passed&quot;:266,&quot;failed&quot;:0,&quot;skipped&quot;:0,&quot;flaky&quot;:4,&quot;rate&quot;:100}"><rect x="617.4000000000001" y="0" width="34.2" height="156" fill="transparent"/><rect x="624.2400000000001" y="10" width="20.52" height="146" rx="3" fill="var(--good)"/><text x="634.5000000000001" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#55</text></g><g class="hit" data-tip="{&quot;run&quot;:56,&quot;name&quot;:&quot;Add BA PIM and manual tester documents&quot;,&quot;date&quot;:&quot;03 Dec 2026, 15:11&quot;,&quot;passed&quot;:265,&quot;failed&quot;:1,&quot;skipped&quot;:0,&quot;flaky&quot;:1,&quot;rate&quot;:99.6}"><rect x="651.6" y="0" width="34.2" height="156" fill="transparent"/><rect x="658.44" y="10.556390977443613" width="20.52" height="145.4436090225564" rx="3" fill="var(--good)"/><rect x="658.44" y="7.556390977443613" width="20.52" height="1" rx="3" fill="var(--bad)"/><text x="668.7" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#56</text></g><g class="hit" data-tip="{&quot;run&quot;:57,&quot;name&quot;:&quot;Replace BA and manual tester documents&quot;,&quot;date&quot;:&quot;03 Dec 2026, 15:25&quot;,&quot;passed&quot;:261,&quot;failed&quot;:5,&quot;skipped&quot;:0,&quot;flaky&quot;:4,&quot;rate&quot;:98.1}"><rect x="685.8000000000001" y="0" width="34.2" height="156" fill="transparent"/><rect x="692.6400000000001" y="12.781954887218035" width="20.52" height="143.21804511278197" rx="3" fill="var(--good)"/><rect x="692.6400000000001" y="9.781954887218035" width="20.52" height="1" rx="3" fill="var(--bad)"/><text x="702.9000000000001" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">#57</text></g></svg><div class="tip"></div></div></div>
+<div class="card"><h2>All runs</h2>
+<div class="filters"><select id="f-screen" aria-label="Screen"><option value="">All screens</option><option value="login">Login</option><option value="add-employee">Add Employee</option><option value="personal-details">Personal Details</option><option value="employee-list">Employee List</option></select>
+<select id="f-status" aria-label="Result"><option value="">All results</option><option value="passed">Passed</option><option value="failed">Failed</option><option value="incomplete">Incomplete</option></select></div>
+<div class="table-wrap"><table id="runs"><thead><tr><th>Run</th><th>Scope</th><th>Date</th><th>Result</th><th class="num hide-sm">Duration</th><th class="hide-sm">Branch</th><th>Links</th></tr></thead><tbody><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/57/index.html"><b>Run #57</b></a><div class="sub">Replace BA and manual tester documents</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">03 Dec 2026, 15:25<div class="sub">Push · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="261 passed, 5 failed, 0 skipped"><span style="width:98.1203007518797%;background:var(--good)"></span><span style="width:1.8796992481203008%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">261 passed</span> · <span class="fail">5 failed</span></div></td>
+<td class="num hide-sm">17m 56s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/155c4c72be02eb67152ccf1f4eeb953046df897c">155c4c7</a></div></td>
+<td style="white-space:nowrap"><a href="runs/57/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/47066302395">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/56/index.html"><b>Run #56</b></a><div class="sub">Add BA PIM and manual tester documents</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">03 Dec 2026, 15:11<div class="sub">Push · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="265 passed, 1 failed, 0 skipped"><span style="width:99.62406015037594%;background:var(--good)"></span><span style="width:0.37593984962406013%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">265 passed</span> · <span class="fail">1 failed</span></div></td>
+<td class="num hide-sm">13m 32s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/12f60c2c88de610ebe30e32ddd6ab5f1f84e9047">12f60c2</a></div></td>
+<td style="white-space:nowrap"><a href="runs/56/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/47064219478">GitHub Actions</a></div></td>
+</tr><tr data-status="passed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/55/index.html"><b>Run #55</b></a><div class="sub">final-test#05</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">03 Dec 2026, 12:06<div class="sub">Manual · shiina-ch</div></td>
+<td><span class="badge passed">✓ Passed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="266 passed, 0 failed, 0 skipped"><span style="width:100%;background:var(--good)"></span></div></div><div class="sub"><span class="pass">266 passed</span> · <span class="fail">0 failed</span></div></td>
+<td class="num hide-sm">13m 15s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/64a1ae2c7973e91906bc580c38257fb3e86c8a1c">64a1ae2</a></div></td>
+<td style="white-space:nowrap"><a href="runs/55/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/47040066611">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/54/index.html"><b>Run #54</b></a><div class="sub">final-test#04</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">03 Dec 2026, 11:46<div class="sub">Manual · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="264 passed, 2 failed, 0 skipped"><span style="width:99.24812030075188%;background:var(--good)"></span><span style="width:0.7518796992481203%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">264 passed</span> · <span class="fail">2 failed</span></div></td>
+<td class="num hide-sm">14m 57s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/64a1ae2c7973e91906bc580c38257fb3e86c8a1c">64a1ae2</a></div></td>
+<td style="white-space:nowrap"><a href="runs/54/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/47037697484">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/53/index.html"><b>Run #53</b></a><div class="sub">final-test#03</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">03 Dec 2026, 11:32<div class="sub">Manual · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="265 passed, 1 failed, 0 skipped"><span style="width:99.62406015037594%;background:var(--good)"></span><span style="width:0.37593984962406013%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">265 passed</span> · <span class="fail">1 failed</span></div></td>
+<td class="num hide-sm">6m 02s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/64a1ae2c7973e91906bc580c38257fb3e86c8a1c">64a1ae2</a></div></td>
+<td style="white-space:nowrap"><a href="runs/53/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/47035906659">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/52/index.html"><b>Run #52</b></a><div class="sub">final-test#03</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">03 Dec 2026, 10:56<div class="sub">Manual · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="261 passed, 5 failed, 0 skipped"><span style="width:98.1203007518797%;background:var(--good)"></span><span style="width:1.8796992481203008%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">261 passed</span> · <span class="fail">5 failed</span></div></td>
+<td class="num hide-sm">9m 07s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/64a1ae2c7973e91906bc580c38257fb3e86c8a1c">64a1ae2</a></div></td>
+<td style="white-space:nowrap"><a href="runs/52/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/47031447657">GitHub Actions</a></div></td>
+</tr><tr data-status="passed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/51/index.html"><b>Run #51</b></a><div class="sub">final-test#02</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">131 scenarios</div></td>
+<td style="white-space:nowrap">03 Dec 2026, 10:23<div class="sub">Manual · shiina-ch</div></td>
+<td><span class="badge passed">✓ Passed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="131 passed, 0 failed, 0 skipped"><span style="width:100%;background:var(--good)"></span></div></div><div class="sub"><span class="pass">131 passed</span> · <span class="fail">0 failed</span></div></td>
+<td class="num hide-sm">6m 13s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/64a1ae2c7973e91906bc580c38257fb3e86c8a1c">64a1ae2</a></div></td>
+<td style="white-space:nowrap"><a href="runs/51/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/47027152468">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/50/index.html"><b>Run #50</b></a><div class="sub">Update default values (untick all screen) in playwright.yml</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">03 Dec 2026, 09:53<div class="sub">Push · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="262 passed, 4 failed, 0 skipped"><span style="width:98.49624060150376%;background:var(--good)"></span><span style="width:1.5037593984962405%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">262 passed</span> · <span class="fail">4 failed</span></div></td>
+<td class="num hide-sm">8m 49s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/64a1ae2c7973e91906bc580c38257fb3e86c8a1c">64a1ae2</a></div></td>
+<td style="white-space:nowrap"><a href="runs/50/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/47023301904">GitHub Actions</a></div></td>
+</tr><tr data-status="incomplete" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/49/index.html"><b>Run #49</b></a><div class="sub">final-test</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">0 scenarios</div></td>
+<td style="white-space:nowrap">03 Dec 2026, 09:31<div class="sub">Manual · shiina-ch</div></td>
+<td><span class="badge incomplete">! Incomplete</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="0 passed, 0 failed, 0 skipped"></div></div><div class="sub"><span class="pass">0 passed</span> · <span class="fail">0 failed</span></div></td>
+<td class="num hide-sm">–</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/2df3da296f4807e003015420838d06142c58f96c">2df3da2</a></div></td>
+<td style="white-space:nowrap"><a href="runs/49/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/47020227378">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/48/index.html"><b>Run #48</b></a><div class="sub">Tick all four screens by default when running the workflow by hand</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">03 Dec 2026, 09:30<div class="sub">Push · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="262 passed, 4 failed, 0 skipped"><span style="width:98.49624060150376%;background:var(--good)"></span><span style="width:1.5037593984962405%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">262 passed</span> · <span class="fail">4 failed</span></div></td>
+<td class="num hide-sm">6m 60s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/2df3da296f4807e003015420838d06142c58f96c">2df3da2</a></div></td>
+<td style="white-space:nowrap"><a href="runs/48/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/47020169757">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/47/index.html"><b>Run #47</b></a><div class="sub">Remove comments from the code</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">03 Dec 2026, 09:11<div class="sub">Push · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="261 passed, 5 failed, 0 skipped"><span style="width:98.1203007518797%;background:var(--good)"></span><span style="width:1.8796992481203008%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">261 passed</span> · <span class="fail">5 failed</span></div></td>
+<td class="num hide-sm">6m 47s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/7b28ef0658fb32e190830f3ad9e9ea454f61d83c">7b28ef0</a></div></td>
+<td style="white-space:nowrap"><a href="runs/47/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/47017614281">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/46/index.html"><b>Run #46</b></a><div class="sub">Manual run</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">03 Dec 2026, 08:50<div class="sub">Manual · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="254 passed, 12 failed, 0 skipped"><span style="width:95.48872180451127%;background:var(--good)"></span><span style="width:4.511278195488721%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">254 passed</span> · <span class="fail">12 failed</span></div></td>
+<td class="num hide-sm">12m 05s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/601a866a4f6a93a0be23ec20ce3f1b44d975f92b">601a866</a></div></td>
+<td style="white-space:nowrap"><a href="runs/46/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/47014814974">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/45/index.html"><b>Run #45</b></a><div class="sub">f</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">03 Dec 2026, 08:31<div class="sub">Manual · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="255 passed, 11 failed, 0 skipped"><span style="width:95.86466165413535%;background:var(--good)"></span><span style="width:4.135338345864661%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">255 passed</span> · <span class="fail">11 failed</span></div></td>
+<td class="num hide-sm">8m 57s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/601a866a4f6a93a0be23ec20ce3f1b44d975f92b">601a866</a></div></td>
+<td style="white-space:nowrap"><a href="runs/45/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/47012223816">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/44/index.html"><b>Run #44</b></a><div class="sub">Manual run</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">03 Dec 2026, 07:57<div class="sub">Manual · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="265 passed, 1 failed, 0 skipped"><span style="width:99.62406015037594%;background:var(--good)"></span><span style="width:0.37593984962406013%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">265 passed</span> · <span class="fail">1 failed</span></div></td>
+<td class="num hide-sm">17m 09s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/601a866a4f6a93a0be23ec20ce3f1b44d975f92b">601a866</a></div></td>
+<td style="white-space:nowrap"><a href="runs/44/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/47007468026">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/43/index.html"><b>Run #43</b></a><div class="sub">Manual run</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">01 Dec 2026, 22:24<div class="sub">Manual · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="264 passed, 2 failed, 0 skipped"><span style="width:99.24812030075188%;background:var(--good)"></span><span style="width:0.7518796992481203%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">264 passed</span> · <span class="fail">2 failed</span></div></td>
+<td class="num hide-sm">11m 29s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/601a866a4f6a93a0be23ec20ce3f1b44d975f92b">601a866</a></div></td>
+<td style="white-space:nowrap"><a href="runs/43/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/46678568497">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/42/index.html"><b>Run #42</b></a><div class="sub">Retry the Chromium install on CI and fall back to no system packages</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">01 Dec 2026, 22:03<div class="sub">Push · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="263 passed, 3 failed, 0 skipped"><span style="width:98.87218045112782%;background:var(--good)"></span><span style="width:1.1278195488721803%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">263 passed</span> · <span class="fail">3 failed</span></div></td>
+<td class="num hide-sm">17m 04s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/601a866a4f6a93a0be23ec20ce3f1b44d975f92b">601a866</a></div></td>
+<td style="white-space:nowrap"><a href="runs/42/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/46674477372">GitHub Actions</a></div></td>
+</tr><tr data-status="incomplete" data-screens="employee-list">
+<td><a href="runs/41/index.html"><b>Run #41</b></a><div class="sub">EL#2</div></td>
+<td><div class="chips"><span class="chip">Employee List</span></div><div class="sub">0 scenarios</div></td>
+<td style="white-space:nowrap">01 Dec 2026, 21:58<div class="sub">Manual · shiina-ch</div></td>
+<td><span class="badge incomplete">! Incomplete</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="0 passed, 0 failed, 0 skipped"></div></div><div class="sub"><span class="pass">0 passed</span> · <span class="fail">0 failed</span></div></td>
+<td class="num hide-sm">–</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/3342bffd2249c36aef7cfd5a66804344c6090a3a">3342bff</a></div></td>
+<td style="white-space:nowrap"><a href="runs/41/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/46673411698">GitHub Actions</a></div></td>
+</tr><tr data-status="incomplete" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/40/index.html"><b>Run #40</b></a><div class="sub">Pick several screens with checkboxes when running the workflow by hand</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">204 scenarios</div></td>
+<td style="white-space:nowrap">01 Dec 2026, 21:58<div class="sub">Push · shiina-ch</div></td>
+<td><span class="badge incomplete">! Incomplete</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="204 passed, 0 failed, 0 skipped"><span style="width:100%;background:var(--good)"></span></div></div><div class="sub"><span class="pass">204 passed</span> · <span class="fail">0 failed</span></div></td>
+<td class="num hide-sm">15m 48s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/3342bffd2249c36aef7cfd5a66804344c6090a3a">3342bff</a></div></td>
+<td style="white-space:nowrap"><a href="runs/40/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/46669844437">GitHub Actions</a></div></td>
+</tr><tr data-status="passed" data-screens="personal-details">
+<td><a href="runs/39/index.html"><b>Run #39</b></a><div class="sub">E-PD</div></td>
+<td><div class="chips"><span class="chip">Personal Details</span></div><div class="sub">135 scenarios</div></td>
+<td style="white-space:nowrap">01 Dec 2026, 21:33<div class="sub">Manual · shiina-ch</div></td>
+<td><span class="badge passed">✓ Passed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="135 passed, 0 failed, 0 skipped"><span style="width:100%;background:var(--good)"></span></div></div><div class="sub"><span class="pass">135 passed</span> · <span class="fail">0 failed</span></div></td>
+<td class="num hide-sm">8m 43s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/cc82b0bc41dadd2d1c80ccc5e6092388202a3770">cc82b0b</a></div></td>
+<td style="white-space:nowrap"><a href="runs/39/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/46668598196">GitHub Actions</a></div></td>
+</tr><tr data-status="incomplete" data-screens="employee-list">
+<td><a href="runs/38/index.html"><b>Run #38</b></a><div class="sub">EL</div></td>
+<td><div class="chips"><span class="chip">Employee List</span></div><div class="sub">0 scenarios</div></td>
+<td style="white-space:nowrap">01 Dec 2026, 21:37<div class="sub">Manual · shiina-ch</div></td>
+<td><span class="badge incomplete">! Incomplete</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="0 passed, 0 failed, 0 skipped"></div></div><div class="sub"><span class="pass">0 passed</span> · <span class="fail">0 failed</span></div></td>
+<td class="num hide-sm">–</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/cc82b0bc41dadd2d1c80ccc5e6092388202a3770">cc82b0b</a></div></td>
+<td style="white-space:nowrap"><a href="runs/38/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/46668517067">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/37/index.html"><b>Run #37</b></a><div class="sub">Raise the step timeout to 90s, read WORKERS from .env and document parallel runs</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">131 scenarios</div></td>
+<td style="white-space:nowrap">01 Dec 2026, 21:17<div class="sub">Push · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="129 passed, 2 failed, 0 skipped"><span style="width:98.47328244274809%;background:var(--good)"></span><span style="width:1.5267175572519083%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">129 passed</span> · <span class="fail">2 failed</span></div></td>
+<td class="num hide-sm">6m 45s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/cc82b0bc41dadd2d1c80ccc5e6092388202a3770">cc82b0b</a></div></td>
+<td style="white-space:nowrap"><a href="runs/37/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/46665540253">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/36/index.html"><b>Run #36</b></a><div class="sub">Run Add Employee and Personal Details with 3 workers</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">01 Dec 2026, 20:53<div class="sub">Push · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="252 passed, 14 failed, 0 skipped"><span style="width:94.73684210526315%;background:var(--good)"></span><span style="width:5.263157894736842%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">252 passed</span> · <span class="fail">14 failed</span></div></td>
+<td class="num hide-sm">11m 20s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/c6512844d00a1427da28058ca55d86dd020b0726">c651284</a></div></td>
+<td style="white-space:nowrap"><a href="runs/36/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/46661181542">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/34/index.html"><b>Run #34</b></a><div class="sub">Run smoke scenarios from the workflow and drop tag scripts</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">01 Dec 2026, 20:38<div class="sub">Push · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="245 passed, 21 failed, 0 skipped"><span style="width:92.10526315789474%;background:var(--good)"></span><span style="width:7.894736842105263%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">245 passed</span> · <span class="fail">21 failed</span></div></td>
+<td class="num hide-sm">27m 37s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/a28f68cf10f98123b77fd0f78ca4326d04b1213a">a28f68c</a></div></td>
+<td style="white-space:nowrap"><a href="runs/34/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/46658466156">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/33/index.html"><b>Run #33</b></a><div class="sub">Ignore accents when checking the sort order</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">01 Dec 2026, 20:29<div class="sub">Push · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="246 passed, 20 failed, 0 skipped"><span style="width:92.4812030075188%;background:var(--good)"></span><span style="width:7.518796992481203%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">246 passed</span> · <span class="fail">20 failed</span></div></td>
+<td class="num hide-sm">24m 13s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/cd6bdab0bac4784b2093d061f7352f7431d99670">cd6bdab</a></div></td>
+<td style="white-space:nowrap"><a href="runs/33/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/46656852899">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/32/index.html"><b>Run #32</b></a><div class="sub">Wait for Personal Details data before editing</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">01 Dec 2026, 19:38<div class="sub">Push · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="250 passed, 16 failed, 0 skipped"><span style="width:93.98496240601504%;background:var(--good)"></span><span style="width:6.015037593984962%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">250 passed</span> · <span class="fail">16 failed</span></div></td>
+<td class="num hide-sm">14m 50s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/4db228fcf20587c0ec53c34a91f1c0e67d1c7990">4db228f</a></div></td>
+<td style="white-space:nowrap"><a href="runs/32/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/46648064121">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/31/index.html"><b>Run #31</b></a><div class="sub">Remove UI code for cleaning test data</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">01 Dec 2026, 19:13<div class="sub">Push · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="259 passed, 7 failed, 0 skipped"><span style="width:97.36842105263158%;background:var(--good)"></span><span style="width:2.631578947368421%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">259 passed</span> · <span class="fail">7 failed</span></div></td>
+<td class="num hide-sm">20m 02s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/d2c77021c7f06fe81af99a779d674f230e5dad3d">d2c7702</a></div></td>
+<td style="white-space:nowrap"><a href="runs/31/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/46643979924">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/30/index.html"><b>Run #30</b></a><div class="sub">Change Joseph Evans Employee Id to 56419</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">01 Dec 2026, 18:57<div class="sub">Push · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="260 passed, 6 failed, 0 skipped"><span style="width:97.74436090225564%;background:var(--good)"></span><span style="width:2.2556390977443606%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">260 passed</span> · <span class="fail">6 failed</span></div></td>
+<td class="num hide-sm">40m 27s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/511d9e46120ffc208e6ed4606185c6204e773a15">511d9e4</a></div></td>
+<td style="white-space:nowrap"><a href="runs/30/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/46641275181">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/29/index.html"><b>Run #29</b></a><div class="sub">Update Employee List notes in README</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">266 scenarios</div></td>
+<td style="white-space:nowrap">01 Dec 2026, 14:54<div class="sub">Push · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="247 passed, 19 failed, 0 skipped"><span style="width:92.85714285714286%;background:var(--good)"></span><span style="width:7.142857142857142%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">247 passed</span> · <span class="fail">19 failed</span></div></td>
+<td class="num hide-sm">39m 59s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/09713e88f8e9062fef6e3cd50afa10c32c49daa2">09713e8</a></div></td>
+<td style="white-space:nowrap"><a href="runs/29/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/46602209923">GitHub Actions</a></div></td>
+</tr><tr data-status="failed" data-screens="login,add-employee,personal-details,employee-list">
+<td><a href="runs/28/index.html"><b>Run #28</b></a><div class="sub">Add HTML page for CI test runs on GitHub Pages</div></td>
+<td><div class="chips"><span class="chip">Login</span><span class="chip">Add Employee</span><span class="chip">Personal Details</span><span class="chip">Employee List</span></div><div class="sub">174 scenarios</div></td>
+<td style="white-space:nowrap">01 Dec 2026, 14:01<div class="sub">Push · shiina-ch</div></td>
+<td><span class="badge failed">✕ Failed</span><div style="margin-top:6px"><div class="bar" role="img" aria-label="167 passed, 7 failed, 0 skipped"><span style="width:95.97701149425288%;background:var(--good)"></span><span style="width:4.022988505747127%;background:var(--bad)"></span></div></div><div class="sub"><span class="pass">167 passed</span> · <span class="fail">7 failed</span></div></td>
+<td class="num hide-sm">59m 32s</td>
+<td class="hide-sm">main<div class="sub"><a href="https://github.com/jel-ui/Group_04_Mock_Project/commit/d36e91e02a2292f7cb44c3b1bf76ac24f020659d">d36e91e</a></div></td>
+<td style="white-space:nowrap"><a href="runs/28/index.html">Details</a><div><a href="https://github.com/jel-ui/Group_04_Mock_Project/actions/runs/46594968147">GitHub Actions</a></div></td>
+</tr></tbody></table></div>
+</div>
+</div>
+<script>
+document.querySelectorAll('.chart').forEach(function(chart){
+  var tip=chart.querySelector('.tip');
+  chart.querySelectorAll('.hit').forEach(function(g){
+    g.addEventListener('mousemove',function(e){
+      var d=JSON.parse(g.dataset.tip),box=chart.getBoundingClientRect();
+      tip.innerHTML='<b>Run #'+d.run+'</b> · '+d.date+'<br>'+d.name.replace(/[<>&]/g,'')+'<br>Passed '+d.passed+' · Failed '+d.failed+' · Skipped '+d.skipped+'<br>Pass rate '+d.rate+'%';
+      tip.style.display='block';
+      var x=e.clientX-box.left+12;if(x+tip.offsetWidth>box.width)x=e.clientX-box.left-tip.offsetWidth-12;
+      tip.style.left=Math.max(x,0)+'px';tip.style.top=Math.max(e.clientY-box.top-tip.offsetHeight-8,0)+'px';
+    });
+    g.addEventListener('mouseleave',function(){tip.style.display='none'});
+    g.addEventListener('click',function(){location.href='runs/'+JSON.parse(g.dataset.tip).run+'/index.html'});
+    g.style.cursor='pointer';
+  });
+});
+var screenSel=document.getElementById('f-screen'),statusSel=document.getElementById('f-status');
+function applyFilter(){
+  document.querySelectorAll('#runs tbody tr').forEach(function(tr){
+    var okScreen=!screenSel.value||tr.dataset.screens.split(',').indexOf(screenSel.value)>=0;
+    var okStatus=!statusSel.value||tr.dataset.status===statusSel.value;
+    tr.hidden=!(okScreen&&okStatus);
+  });
+}
+screenSel.addEventListener('change',applyFilter);statusSel.addEventListener('change',applyFilter);</script>
+</body>
+</html>
