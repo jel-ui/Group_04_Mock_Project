@@ -1,6 +1,5 @@
 import { config as loadEnv } from 'dotenv';
 
-// Đọc biến môi trường từ file .env (nếu có). Trên CI dùng GitHub Secrets.
 loadEnv({ quiet: true });
 
 export type BrowserName = 'chromium' | 'firefox' | 'webkit';
@@ -44,9 +43,7 @@ export const config = {
     actionTimeout: milliseconds('ACTION_TIMEOUT', 30_000),
     navigationTimeout: milliseconds('NAVIGATION_TIMEOUT', 60_000),
     pageLoadTimeout: milliseconds('PAGE_LOAD_TIMEOUT', 60_000),
-    // Lưu trace của scenario fail vào test-results/traces
     traceOnFailure: process.env.TRACE_ON_FAILURE?.trim().toLowerCase() === 'true',
-    // Getter để chỉ báo lỗi thiếu tài khoản khi test thực sự cần đăng nhập.
     get username() {
         return required('ORANGEHRM_USERNAME');
     },

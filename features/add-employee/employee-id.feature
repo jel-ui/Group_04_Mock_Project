@@ -13,7 +13,6 @@ Feature: Employee Id
     Then the "Employee Id" field shows the "Employee Id already exists" error
     And the employee form remains unsaved
 
-#---------- Employee Id ----------
   @positive
   Scenario Outline: <TC ID> - Save an employee with a custom Employee Id (<Case>)
     Given no employee uses Employee Id "<Employee Id>"

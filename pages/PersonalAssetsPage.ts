@@ -6,8 +6,6 @@ import { PAGE_LOAD_TIMEOUT, waitForPageLoad } from '../support/pageLoad';
 export class PersonalAssetsPage {
     constructor(private readonly page: Page) {}
 
-    // ---------- Profile picture ----------
-
     profilePictureEditor() {
         return this.page.getByRole('heading', { name: 'Change Profile Picture', exact: true });
     }
@@ -64,8 +62,6 @@ export class PersonalAssetsPage {
         await expect(image).toHaveAttribute('src', /\/pim\/viewPhoto\/empNumber\/\d+/);
     }
 
-    // ---------- Gender ----------
-
     private genderOption(label: string) {
         return this.page.locator('.oxd-radio-wrapper').filter({
             has: this.genderRadio(label)
@@ -88,8 +84,6 @@ export class PersonalAssetsPage {
     async expectGenderNotSelected(label: string) {
         await expect(this.genderRadio(label)).not.toBeChecked();
     }
-
-    // ---------- Attachments ----------
 
     attachmentSection() {
         return this.page.locator('.orangehrm-attachment');
@@ -134,7 +128,6 @@ export class PersonalAssetsPage {
         await expect(this.addAttachmentHeading()).toBeVisible({ timeout: PAGE_LOAD_TIMEOUT });
     }
 
-    // Linux không biết MIME của .gitignore, gửi text/plain như trên Windows.
     async uploadAttachment(fileName: string) {
         const filePath = path.join(process.cwd(), 'test-data', 'attachments', fileName);
         if (!fileName.endsWith('.gitignore')) {

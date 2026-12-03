@@ -5,7 +5,6 @@ Feature: Personal Details
     Background:
       Given I am logged in and on the Personal Details page of employee "56415"
 
-  #---------- Giao diện ----------
     Scenario: ED_001 - Display all Personal Details fields and sections
       Then the Personal Details form shows the fields:
         | Employee Full Name      |
@@ -36,7 +35,6 @@ Feature: Personal Details
       And the Gender "Male" option is not selected
       And the Gender "Female" option is not selected
 
-  #---------- First Name, Last Name ----------
     @positive
     Scenario Outline: <TC ID> - Save a valid <Field> (<Case>)
       When I enter "<Value>" in the "<Field>" field
@@ -79,7 +77,6 @@ Feature: Personal Details
         | ED_024 | First Name |
         | ED_039 | Last Name  |
 
-  #---------- Middle Name ----------
     @positive @smoke
     Scenario: ED_028 - Save a valid Middle Name that is not shown in the left column
       When I enter "Van" in the "Middle Name" field
@@ -104,7 +101,6 @@ Feature: Personal Details
         | ED_031 | digits and special chars | Tuan124@$ | Tuan124@$   |
         | ED_032 | emoji is saved as "?"    | Thi😀      | Thi?        |
 
-  #---------- Giới hạn 30 ký tự của họ tên ----------
     @positive @boundary
     Scenario Outline: <TC ID> - Save a <Field> with exactly 30 characters
       When I enter 30 "<Character>" characters in the "<Field>" field
@@ -132,7 +128,6 @@ Feature: Personal Details
         | ED_034 | Middle Name | B         |
         | ED_042 | Last Name   | C         |
 
-  #---------- Employee Id ----------
     @positive
     Scenario Outline: <TC ID> - Save Employee Id (<Case>)
       When I change the Employee Id to "<Employee Id>"
@@ -170,7 +165,6 @@ Feature: Personal Details
         | TC ID  | Case                  | Existing Id | Employee Id |
         | ED_048 | different letter case | AB1234      | ab1234      |
 
-      # Site vẫn lưu Employee Id trùng y hệt, không báo lỗi.
       @known-defect
       Examples:
         | TC ID  | Case       | Existing Id | Employee Id |
@@ -239,7 +233,6 @@ Feature: Personal Details
     Background:
       Given I am logged in and on the Personal Details page of employee "56412"
 
-    #---------- Driver's License Number ----------
     @positive
     Scenario Outline: <TC ID> - Save Driver's License Number (<Case>)
       When I enter "<License Number>" in the "Driver's License Number" field
@@ -285,7 +278,6 @@ Feature: Personal Details
       Then the "Driver's License Number" field shows the "Should not exceed 30 characters" error
       And the personal details are not saved
 
-    #---------- License Expiry Date ----------
     @positive
     Scenario: ED_069 - Pick today as the License Expiry Date from the calendar
       When I pick Today from the "License Expiry Date" calendar
@@ -489,7 +481,6 @@ Feature: Personal Details
       Then the Gender "Female" option is selected
       And the Gender "Male" option is not selected
 
-    #---------- Add valid attachments ----------
     @positive
     Scenario Outline: <TC ID> - Add a valid <File Type> attachment
       Given there is no previous attachment with comment "<Comment>"
@@ -594,7 +585,6 @@ Feature: Personal Details
       Then the Attachments form is closed
       And the attachment list has the same number of records as before adding
 
-    #---------- Attachment comments ----------
     @positive
     Scenario: ED_124 - Save a valid attachment comment
       Given there is no previous attachment with comment "ahihi đồ ngốc"

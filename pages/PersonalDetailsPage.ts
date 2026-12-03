@@ -3,7 +3,6 @@ import { PAGE_LOAD_TIMEOUT, waitForPageLoad } from '../support/pageLoad';
 import { openUrl } from '../support/session';
 import { expectToast, selectOption, toast } from './Form';
 
-// Tên field trên màn hình -> thuộc tính name của input họ tên.
 const NAME_INPUTS: Record<string, string> = {
     'First Name': 'firstName',
     'Middle Name': 'middleName',
@@ -13,13 +12,10 @@ const NAME_INPUTS: Record<string, string> = {
 export class PersonalDetailsPage {
     constructor(private readonly page: Page) {}
 
-    // ---------- Locator ----------
-
     heading() {
         return this.page.getByRole('heading', { name: 'Personal Details', exact: true });
     }
 
-    // Form đầu tiên là Personal Details, bên dưới còn form Custom Fields.
     form() {
         return this.page.locator('form').first();
     }
@@ -27,7 +23,6 @@ export class PersonalDetailsPage {
     fieldBox(label: string) {
         const nameInput = NAME_INPUTS[label];
         if (nameInput) {
-            // First/Middle/Last Name không có label riêng, mỗi ô là một input-group nằm dưới "Employee Full Name".
             return this.form().locator('.--name-grouped-field > .oxd-input-group').filter({
                 has: this.page.locator(`input[name="${nameInput}"]`)
             });
@@ -41,7 +36,6 @@ export class PersonalDetailsPage {
         return this.form().locator('label').getByText(label, { exact: true });
     }
 
-    // Tên nhân viên ở cột trái (First + Last Name).
     employeeName() {
         return this.page.locator('.orangehrm-edit-employee-name h6');
     }
@@ -73,8 +67,6 @@ export class PersonalDetailsPage {
     formLoader() {
         return this.page.locator('.oxd-form-loader');
     }
-
-    // ---------- Thao tác ----------
 
     private detailsLoaded(empNumber: number | string) {
         return this.page.waitForResponse(
@@ -166,8 +158,6 @@ export class PersonalDetailsPage {
         await this.saveButton().click();
     }
 
-    // ---------- Kiểm tra ----------
-
     async expectToast(message: string) {
         await expectToast(this.page, message);
     }
@@ -201,7 +191,6 @@ export class PersonalDetailsPage {
         await expect(this.dropdown(label)).toHaveText(option);
     }
 
-    // Employee Full Name gồm 3 ô First, Middle, Last Name; các field khác kiểm tra label.
     async expectFieldDisplayed(label: string) {
         await expect(this.fieldLabel(label)).toBeVisible();
         if (label === 'Employee Full Name') {
@@ -218,22 +207,16 @@ export class PersonalDetailsPage {
         await expect(this.customFieldsSaveButton()).toBeVisible();
     }
 
-    // Tên ở cột trái là First + Last Name, không có Middle Name.
     async expectEmployeeNameIsFirstAndLast() {
         const firstName = await this.input('First Name').inputValue();
         const lastName = await this.input('Last Name').inputValue();
         await expect(this.employeeName()).toHaveText(`${firstName} ${lastName}`);
     }
 
-    // ---------- Ngày tháng ----------
-
-    // Format ngày do Admin cài đặt và có thể bị đổi trên demo, nên đọc từ placeholder của ô ngày.
     async dateFormat() {
         return (await this.input('Date of Birth').getAttribute('placeholder')) ?? 'yyyy-mm-dd';
     }
 
-    // Data ngày trong test case viết theo yyyy-dd-mm (theo BA), đổi sang format web đang dùng.
-    // Chuỗi không đúng dạng (data sai định dạng) thì giữ nguyên.
     async toSiteDate(date: string) {
         const parts = date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
         if (!parts) return date;

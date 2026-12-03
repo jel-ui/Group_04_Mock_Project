@@ -32,15 +32,12 @@ export class CustomWorld extends World {
     employeeListPage!: EmployeeListPage;
     employeeJobPage!: EmployeeJobPage;
     systemUsersPage!: SystemUsersPage;
-    // Bảng kết quả được ghi lại để kiểm tra không đổi (EL_16, EL_22, EL_24).
     notedResults?: { records: string; ids: string[]; searchCount: () => number };
     employeeUnderTest?: EmployeeRecord;
     createdLoginDetails?: { username: string; password: string };
-    // Employee Id gợi ý được ghi lại trước khi lưu (AE_034).
     notedEmployeeId?: string;
     personalDetailsPage!: PersonalDetailsPage;
     scenarioData: Record<string, string> = {};
-    // Employee Id của nhân viên đang mở Personal Details.
     employeeId?: string;
     empNumber?: number;
 

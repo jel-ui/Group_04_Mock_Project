@@ -13,7 +13,6 @@ Then('the {string} field shows the {string} error', async function (
     label: string,
     message: string
 ) {
-    // Chưa mở Personal Details thì đang ở form Add Employee (Sprint 1).
     if (!this.employeeId) return this.addEmployeePage.expectFieldError(label, message);
     await this.personalDetailsPage.expectFieldError(label, message);
 });
@@ -24,8 +23,6 @@ Then('the {string} field has the value {string}', async function (this: CustomWo
     await this.personalDetailsPage.expectFieldValue(label, value);
 });
 
-// Ghi lại Employee Id gốc để After hook trả lại sau scenario,
-// vì step mở Personal Details tìm nhân viên test theo Employee Id.
 When('I change the Employee Id to {string}', async function (this: CustomWorld, employeeId: string) {
     employeeId = workerId(employeeId);
     if (!this.employeeId) {
@@ -45,12 +42,10 @@ After(async function (this: CustomWorld) {
     const url = this.scenarioData['employee-url'];
     if (originalId === undefined || !url || !this.context) return;
 
-    // Dùng tab mới để ảnh chụp cuối scenario vẫn là màn hình lúc test kết thúc.
     const restorePage = await this.context.newPage();
     try {
         const personalDetails = new PersonalDetailsPage(restorePage);
         await restorePage.goto(url);
-        // First Name bắt buộc nên có giá trị khi dữ liệu đã tải xong.
         await expect(personalDetails.input('First Name')).not.toHaveValue('', { timeout: 60_000 });
         if ((await personalDetails.input('Employee Id').inputValue()) !== originalId) {
             await personalDetails.fillField('Employee Id', originalId);

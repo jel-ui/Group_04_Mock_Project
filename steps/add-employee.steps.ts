@@ -23,8 +23,6 @@ Then('the Add Employee page is visible', async function (this: CustomWorld) {
     await this.addEmployeePage.expectVisible();
 });
 
-// ---------- Tab PIM (AE_001) ----------
-
 When('I open the PIM menu', async function (this: CustomWorld) {
     await this.dashboardPage.openPIM();
 });
@@ -40,8 +38,6 @@ Then('the PIM tab {string} is selected and shows the {string} heading', async fu
 ) {
     await this.dashboardPage.expectPimTabSelected(tabName, heading);
 });
-
-// ---------- Chưa đăng nhập (AE_065) ----------
 
 When('I open the Add Employee page URL without signing in', async function (this: CustomWorld) {
     await openContext(this, false);
@@ -81,7 +77,6 @@ Then('the success toast is shown', async function (this: CustomWorld) {
     await this.addEmployeePage.expectSuccessToast();
 });
 
-// Sau khi dọn thì tải lại form để Employee Id gợi ý là mới nhất.
 Given('no employee uses Employee Id {string}', async function (this: CustomWorld, employeeId: string) {
     await deleteEmployeeId(employeeId);
     await this.addEmployeePage.open();
@@ -96,7 +91,6 @@ Given('an employee with Employee Id {string} exists', async function (this: Cust
     await this.addEmployeePage.open();
 });
 
-// Bảng dọc, giá trị cố định. Không có dòng Employee Id thì giữ Id hệ thống gợi ý.
 When('I enter employee details:', async function (this: CustomWorld, table: DataTable) {
     const data = table.rowsHash();
     await this.addEmployeePage.enterEmployeeDetails(data);
@@ -109,8 +103,6 @@ When('I enter employee details:', async function (this: CustomWorld, table: Data
     };
 });
 
-// Dùng cho Scenario Outline validation: giá trị viết trong ngoặc kép để giữ được dấu cách.
-// "" nghĩa là không nhập (Employee Id thì giữ Id gợi ý).
 When('I enter First Name {string}, Last Name {string} and Employee Id {string}', async function (
     this: CustomWorld,
     firstName: string,
@@ -144,7 +136,6 @@ When('I upload the profile photo {string}', async function (this: CustomWorld, f
     await this.addEmployeePage.uploadPhoto(fileName);
 });
 
-// fields: danh sách tên field cách nhau bằng dấu phẩy, ví dụ "First Name, Last Name".
 Then('the fields {string} show the {string} error', async function (
     this: CustomWorld,
     fields: string,
@@ -167,8 +158,6 @@ Then('the suggested Employee Id is greater than the noted one', async function (
     expect(Number(newEmployeeId)).toBeGreaterThan(Number(this.notedEmployeeId));
 });
 
-// ---------- Employee Id duy nhất cho dữ liệu test ----------
-
 Given('I have an unused Employee Id', async function (this: CustomWorld) {
     let employeeId = '';
     for (let attempt = 0; attempt < 3 && !employeeId; attempt++) {
@@ -179,10 +168,6 @@ Given('I have an unused Employee Id', async function (this: CustomWorld) {
     await this.addEmployeePage.employeeIdInput().fill(employeeId);
 });
 
-// ---------- Giao diện form (AE_002 - AE_064) ----------
-
-// Bảng: | Field | Required |, Required là yes/no.
-// Kiểm tra hết các dòng rồi mới báo lỗi, để báo cáo thấy đủ mọi field lệch với test case.
 Then('the form fields are shown:', async function (this: CustomWorld, table: DataTable) {
     const rows = table.hashes();
     for (const row of rows) {
@@ -218,7 +203,6 @@ Then('Create Login Details is turned off', async function (this: CustomWorld) {
     await this.addEmployeePage.expectCreateLoginDetailsOff();
 });
 
-// names: danh sách cách nhau bằng dấu phẩy, ví dụ "Cancel, Save".
 Then('the buttons {string} are shown', async function (this: CustomWorld, names: string) {
     for (const name of names.split(',').map((item) => item.trim())) {
         await this.addEmployeePage.expectButtonShown(name);
@@ -243,7 +227,6 @@ Then('the Status {string} is selected', async function (this: CustomWorld, statu
     await this.addEmployeePage.expectStatusSelected(status);
 });
 
-// Test case không ghi nguyên văn dòng gợi ý nên chỉ kiểm tra phần nội dung chính.
 Then('the password hint mentions {string}', async function (this: CustomWorld, text: string) {
     await this.addEmployeePage.expectTextShown(text, false);
 });
@@ -356,7 +339,6 @@ Then('the saved employee photo is shown', async function (this: CustomWorld) {
     await this.addEmployeePage.expectSavedProfilePhotoShown();
 });
 
-// Kiểm tra Status của tài khoản ở Admin > User Management (AE_054, AE_055, AE_049).
 Then('the user {string} has status {string} in User Management', async function (
     this: CustomWorld,
     username: string,

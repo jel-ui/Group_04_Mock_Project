@@ -18,8 +18,6 @@ Feature: Create Login Details
     When I turn on Create Login Details
     Then the Status "Enabled" is selected
 
-# ---------- Create Login Details ----------
-
   @positive
   Scenario Outline: <TC ID> - Create an employee account (<Case>)
     Given no user account uses Username "<Username>"

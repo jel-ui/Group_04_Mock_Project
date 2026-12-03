@@ -46,8 +46,7 @@ Feature: Add Employee form
     And I save the employee
     Then the employee profile shows the submitted details
     And the "Employee Id" field has the value ""
-#---------- Validation tên và Employee Id ----------
-  # Mỗi dòng Examples là một lần chạy riêng, ID được đưa vào tên scenario để truy vết.
+
   Scenario Outline: <TC ID> - <Case>
     When I enter First Name <First Name>, Last Name <Last Name> and Employee Id <Employee Id>
     And I save the employee
@@ -72,8 +71,6 @@ Feature: Add Employee form
       | AE_027 | First Name has 31 characters | "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" | "Len"                             | ""          | First Name   | Should not exceed 30 characters |
       | AE_032 | Last Name has 31 characters  | "QALast"                          | "ccccccccccccccccccccccccccccccc" | ""          | Last Name    | Should not exceed 30 characters |
 
-#---------- Giao diện form ----------
-  # Giữ đúng Expected của TC: nếu DOM khác thì scenario FAIL và thông báo lỗi ghi rõ khác biệt.
   Scenario: AE_002 - Show the form layout, defaults and photo hint
     Then the profile photo picker is shown
     And the suggested Employee Id is filled in
@@ -83,7 +80,6 @@ Feature: Add Employee form
     And the text "Accepts jpg, .png, .gif up to 1MB. Recommended dimensions: 200px X 200px" is shown
     And the fields "First Name, Middle Name, Last Name, Employee Id" are visible
 
-  # Tự tạo nhân viên có Middle Name (dữ liệu của AE_017) để chạy độc lập.
   Scenario: AE_022 - Show only First Name and Last Name in the profile heading
     Given I have an unused Employee Id
     When I enter employee details:
@@ -102,8 +98,6 @@ Feature: Add Employee form
     And the "First Name" field has the value "Le"
     And the employee form remains unsaved
 
-#---------- Dữ liệu tên hợp lệ ----------
-  # Các giá trị khác nhau dùng chung luồng lưu hồ sơ.
   @positive
   Scenario Outline: <TC ID> - <Case>
     Given I have an unused Employee Id
@@ -120,8 +114,6 @@ Feature: Add Employee form
       | AE_024 | First Name contains a space            | wang ming  |             | Test      |
       | AE_019 | Names contain Vietnamese diacritics    | Lê Minh    |             | Hưng      |
 
-# ---------- Giới hạn 30 ký tự của họ tên ----------
-  # AE_027 và AE_032 kiểm tra trường hợp vượt giới hạn; AE_026, AE_028 và AE_031 kiểm tra đúng 30 ký tự.
   @boundary
   Scenario Outline: <TC ID> - <Case>
     Given I have an unused Employee Id

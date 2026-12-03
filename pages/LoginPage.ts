@@ -31,7 +31,6 @@ export class LoginPage {
         await this.clickLoginAndWaitForResult();
     }
 
-    // chờ server trả kết quả login (trang load lại) rồi mới check
     async clickLoginAndWaitForResult() {
         const reloaded = this.page.waitForEvent('framenavigated', {
             predicate: (frame) => frame === this.page.mainFrame(),

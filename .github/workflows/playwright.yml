@@ -56,7 +56,6 @@ jobs:
       BASE_URL: https://opensource-demo.orangehrmlive.com
       BROWSER: chromium
       HEADLESS: 'true'
-      # Khai báo trong Settings > Secrets and variables > Actions của repo
       ORANGEHRM_USERNAME: ${{ secrets.ORANGEHRM_USERNAME }}
       ORANGEHRM_PASSWORD: ${{ secrets.ORANGEHRM_PASSWORD }}
     steps:

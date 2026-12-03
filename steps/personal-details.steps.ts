@@ -29,8 +29,6 @@ Then('the personal details are not saved', async function (this: CustomWorld) {
     await this.personalDetailsPage.expectNoSuccessToast();
 });
 
-// ---------- Giao diện (ED_01, ED_02) ----------
-
 Then('the Personal Details form shows the fields:', async function (this: CustomWorld, fields: DataTable) {
     for (const [label] of fields.raw()) {
         await this.personalDetailsPage.expectFieldDisplayed(label);
@@ -45,7 +43,6 @@ Then('the Personal Details and Custom Fields sections each have a Save button', 
     await this.personalDetailsPage.expectSaveButtons();
 });
 
-// ED_02: hồ sơ mới tạo, Employee Id tự sinh theo timestamp (theo Phụ lục A của BA), tối đa 10 ký tự.
 When('I add a new employee {string} {string} with a generated Employee Id', async function (
     this: CustomWorld,
     firstName: string,
@@ -63,13 +60,9 @@ Then('the "Employee Id" field has the generated Employee Id', async function (th
     await this.personalDetailsPage.expectFieldValue('Employee Id', this.scenarioData['generated-employee-id']);
 });
 
-// ---------- Họ tên ----------
-
 Then('the employee name in the left column shows the First Name and Last Name', async function (this: CustomWorld) {
     await this.personalDetailsPage.expectEmployeeNameIsFirstAndLast();
 });
-
-// ---------- Employee Id ----------
 
 Given('employee {string} exists', async function (otherEmployeeId: string) {
     await ensureTestEmployee(otherEmployeeId);
@@ -80,9 +73,6 @@ Then('the Employee Id {string} is kept after reloading the page', async function
     await this.personalDetailsPage.reload(this.employeeId);
 });
 
-// ---------- Save thất bại (ED_102) ----------
-
-// Đưa dropdown về giá trị cần cho điều kiện trước; chỉ lưu khi đang khác.
 Given('the {string} dropdown is saved as {string}', async function (this: CustomWorld, label: string, option: string) {
     const page = this.personalDetailsPage;
     if ((await page.dropdown(label).innerText()).trim() === option) return;
@@ -91,8 +81,6 @@ Given('the {string} dropdown is saved as {string}', async function (this: Custom
     await page.expectToast('Successfully Updated');
     await page.reload(this.currentEmployeeId());
 });
-
-// ---------- Other Id, Driver's License Number ----------
 
 When('I enter {string} in the {string} field', async function (this: CustomWorld, value: string, label: string) {
     await this.personalDetailsPage.fillField(label, workerId(value));
@@ -116,7 +104,6 @@ Then('the {string} field has {int} {string} characters', async function (
     await this.personalDetailsPage.expectFieldValue(label, character.repeat(count));
 });
 
-// Nhân viên phụ (ED_58, ED_66): lưu giá trị cho nhân viên khác rồi quay lại nhân viên đang test.
 Given('employee {string} has {string} saved as {string}', async function (
     this: CustomWorld,
     otherEmployeeId: string,
@@ -132,8 +119,6 @@ Given('employee {string} has {string} saved as {string}', async function (
 
     await this.openPersonalDetails(employeeId);
 });
-
-// ---------- Ngày (License Expiry Date, Date of Birth) ----------
 
 When('I enter the date {string} in the {string} field', async function (this: CustomWorld, date: string, label: string) {
     await this.personalDetailsPage.fillDate(label, date);
@@ -162,8 +147,6 @@ Then("the {string} field has today's date", async function (this: CustomWorld, l
 Then('the {string} field shows the invalid date format error', async function (this: CustomWorld, label: string) {
     await this.personalDetailsPage.expectInvalidDateError(label);
 });
-
-// ---------- Nationality, Marital Status ----------
 
 When('I select {string} in the {string} dropdown', async function (this: CustomWorld, option: string, label: string) {
     await this.personalDetailsPage.selectOption(label, option);
@@ -409,7 +392,6 @@ async function logOut(page: Page) {
 }
 
 function firstNameInput(page: Page) {
-    // Locator này giống locator First Name đã dùng trong project Sprint 1.
     return page.getByRole('textbox', { name: 'First Name', exact: true });
 }
 
@@ -468,8 +450,6 @@ When('I log in again and reopen employee {string}', async function (this: Custom
     const loginPage = new LoginPage(this.page);
     await loginPage.open();
     await loginPage.login(config.username, config.password);
-    // OrangeHRM may return to the originally requested Personal Details URL after login.
-    // Navigate through Employee List directly instead of requiring Dashboard as the landing page.
     await this.openPersonalDetails(employeeId);
 });
 
@@ -490,6 +470,5 @@ Then('the Login page is displayed instead of employee details', async function (
     await expect(this.page).toHaveURL(/\/auth\/login$/, { timeout: 60_000 });
     await this.loginPage.expectVisible();
     await expect(this.personalDetailsPage.heading()).toHaveCount(0);
-    // The Login page correctly contains a login form; verify the employee form is absent instead.
     await expect(firstNameInput(this.page)).toHaveCount(0);
 });

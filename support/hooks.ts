@@ -68,7 +68,6 @@ Before(async function (this: CustomWorld, { pickle }) {
 });
 
 After(async function (this: CustomWorld, { pickle, result }) {
-    // Chụp một ảnh cuối mỗi scenario để giảm tải so với chụp sau từng step.
     if (this.page && !this.page.isClosed()) {
         try {
             const screenshot = await this.page.screenshot({
