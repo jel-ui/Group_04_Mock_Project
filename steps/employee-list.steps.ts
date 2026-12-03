@@ -269,7 +269,10 @@ Then('the selected dropdown option is {string}', async function (this: CustomWor
 });
 
 Then('the Job Title options are sorted alphabetically and can be scrolled', async function (this: CustomWorld) {
-    const options = (await this.employeeListPage.dropdownOptions().allInnerTexts()).map((text) => text.trim());
+    const dropdownOptions = this.employeeListPage.dropdownOptions();
+    await expect(dropdownOptions.filter({ hasText: 'No Records Found' })).toHaveCount(0);
+    await expect.poll(() => dropdownOptions.count()).toBeGreaterThan(1);
+    const options = (await dropdownOptions.allInnerTexts()).map((text) => text.trim());
     expect(options[0]).toBe('-- Select --');
     const titles = options.slice(1);
     expect(titles).toEqual([...titles].sort((left, right) => left.localeCompare(right)));
