@@ -12,18 +12,23 @@ on:
       smoke:
         description: Smoke (1 scenario per screen)
         type: boolean
+        default: false
       login:
         description: Login
         type: boolean
+        default: true
       add-employee:
         description: Add Employee
         type: boolean
+        default: true
       personal-details:
         description: Personal Details
         type: boolean
+        default: true
       employee-list:
         description: Employee List
         type: boolean
+        default: true
 jobs:
   screens:
     runs-on: ubuntu-latest
