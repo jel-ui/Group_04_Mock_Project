@@ -16,19 +16,19 @@ on:
       login:
         description: Login
         type: boolean
-        default: true
+        default: false
       add-employee:
         description: Add Employee
         type: boolean
-        default: true
+        default: false
       personal-details:
         description: Personal Details
         type: boolean
-        default: true
+        default: false
       employee-list:
         description: Employee List
         type: boolean
-        default: true
+        default: false
 jobs:
   screens:
     runs-on: ubuntu-latest
